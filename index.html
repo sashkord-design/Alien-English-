@@ -162,7 +162,7 @@
             }
         }
 
-        /* PROLOGUE BLACKOUT & TITLE CURTAIN */
+        /* PROLOGUE & CHAPTER BLACKOUT TITLE CURTAIN */
         .prologue-curtain {
             position: fixed;
             inset: 0;
@@ -188,6 +188,14 @@
             transition: opacity 3s ease-in-out;
         }
 
+        .prologue-curtain.chapter-fade-in {
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .prologue-curtain.chapter-fade-out {
+            transition: opacity 1.5s ease-in-out;
+        }
+
         .prologue-title-card {
             position: relative;
             display: inline-flex;
@@ -207,6 +215,18 @@
 
         .prologue-title-card.title-fading-out {
             transition: opacity 0.5s ease-in-out, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            opacity: 0;
+            transform: scale(0.98);
+        }
+
+        .prologue-title-card.chapter-title-in {
+            transition: opacity 0.8s ease-in-out, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .prologue-title-card.chapter-title-out {
+            transition: opacity 1.5s ease-in-out, transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
             opacity: 0;
             transform: scale(0.98);
         }
@@ -255,12 +275,11 @@
         }
 
         .bg-clouds-page {
-            background-color: #2b4c6f;
-            background-image: url('Background1.webp');
+            background-color: #c88d7c;
+            background-image: url('Background3.webp'), url('Background3.png'), url('Background3.jpg'), url('Background3.jpeg');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
-            filter: saturate(0.8) brightness(1.02);
             opacity: 0;
         }
 
@@ -298,7 +317,7 @@
 
         .retro-board.blurred-bg .bg-clouds-page {
             transform: scale(1.08);
-            filter: blur(8px) saturate(0.8) brightness(0.9);
+            filter: blur(8px) brightness(0.9);
         }
 
         .content-wrap {
@@ -343,7 +362,7 @@
             z-index: 2;
         }
 
-        /* 1. INTRO SCREEN */
+        /* 1. INTRO SCREEN & STORY FRAME LAYOUT */
         .intro-screen {
             width: 100%;
             max-width: 368px;
@@ -458,7 +477,7 @@
             font-weight: 800;
             color: var(--ink-dark);
             letter-spacing: 0.04em;
-            min-width: 14px;
+            min-width: 28px;
             text-align: center;
         }
 
@@ -534,7 +553,7 @@
             z-index: 1;
         }
 
-        /* 2. SCAN WORKSPACE */
+        /* 2. WORD / SCENE PAGE WITH PROLOGUE FRAME STRUCTURE */
         .scan-workspace {
             width: 100%;
             max-width: 368px;
@@ -542,151 +561,19 @@
             display: none;
             flex-direction: column;
             align-items: center;
-            justify-content: flex-end;
-            padding: 10px 12px 10px;
-            gap: 10px;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 2px 12px 4px;
         }
 
-        .riddle-box {
-            width: 100%;
-            flex: 1;
-            min-height: 92px;
-            max-height: 170px;
-            background-image: url('frame.png');
-            background-size: cover;
-            background-position: center;
-            border: 2px solid var(--ink-dark);
-            border-radius: 14px;
-            overflow: hidden;
-            padding: 16px 18px;
-            text-align: center;
-            margin-bottom: 4px;
-            box-shadow: 2px 3px 0px var(--ink-dark);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .riddle-text {
-            font-size: 16px;
-            line-height: 1.38;
-            font-weight: 700;
-            color: var(--ink-dark);
-        }
-
-        .cards-grid {
+        .scan-bottom-actions {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 10px;
             width: 100%;
-            margin-bottom: 4px;
-            opacity: 1;
+            max-width: 280px;
             flex-shrink: 0;
-        }
-
-        .card-slot {
-            perspective: 800px;
-            height: 112px;
-        }
-
-        .mini-cube-wrapper {
-            width: 100%;
-            height: 100%;
-            position: relative;
-            transform-style: preserve-3d;
-            -webkit-transform-style: preserve-3d;
-            animation: mini-levitate 4s ease-in-out infinite;
-            cursor: pointer;
-        }
-
-        @keyframes mini-levitate {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-3px); }
-        }
-
-        .mini-cube {
-            width: 100%;
-            height: 100%;
-            position: absolute;
-            transform-style: preserve-3d;
-            -webkit-transform-style: preserve-3d;
-            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        .card-slot.flipped .mini-cube {
-            transform: rotateY(180deg);
-        }
-
-        .mini-face {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-            background-image: url('frame.png');
-            background-size: cover;
-            background-position: center;
-            border: 2px solid var(--ink-dark);
-            border-radius: 12px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 8px 10px;
-            text-align: center;
-            box-shadow: 2px 3px 0px var(--ink-dark);
-        }
-
-        .mini-face-back {
-            transform: rotateY(180deg);
-        }
-
-        .card-emoji { font-size: 24px; margin-bottom: 3px; }
-        .card-title { font-size: 13px; font-weight: 700; color: var(--ink-dark); }
-
-        .card-slot.wrong .mini-face-back span {
-            color: var(--wrong-text);
-            font-weight: 800;
-            font-size: 11px;
-            line-height: 1.25;
-            text-align: center;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-        }
-
-        .card-slot:not(.wrong) .mini-face-back span {
-            font-size: 11.5px;
-            line-height: 1.32;
-            font-weight: 600;
-            color: var(--ink-dark);
-            text-align: center;
-        }
-
-        .card-slot.correct .mini-face-back div {
-            color: var(--correct-text);
-        }
-
-        .action-row {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-            width: 100%;
-            flex-shrink: 0;
-            opacity: 1;
-            visibility: hidden;
-            transform: translateX(-110%);
-            pointer-events: none;
-            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.65s;
-            will-change: transform;
-        }
-
-        .action-row.visible {
-            visibility: visible;
-            transform: translateX(0);
-            pointer-events: auto;
-            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0s;
+            padding: 2px 0 2px;
         }
 
         .btn-action {
@@ -696,17 +583,17 @@
             background-size: cover;
             background-position: center;
             border: 2px solid var(--ink-dark);
-            border-radius: 14px;
+            border-radius: 12px;
             overflow: hidden;
             color: var(--ink-dark);
-            padding: 12px 10px;
+            padding: 10px 10px;
             font-size: 11.5px;
             font-weight: 800;
             letter-spacing: 0.04em;
             text-transform: uppercase;
             cursor: pointer;
             width: 100%;
-            box-shadow: 2px 3px 0px var(--ink-dark);
+            box-shadow: 2px 2px 0px var(--ink-dark);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1156,6 +1043,39 @@
             background: transparent;
             border: none;
         }
+
+        /* 5. CHAPTER 1 SCREEN */
+        .chapter1-screen {
+            width: 100%;
+            max-width: 368px;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 2px 12px 4px;
+        }
+
+        .chapter1-card {
+            width: 100%;
+            background-image: url('frame.png');
+            background-size: cover;
+            background-position: center;
+            border: 2px solid var(--ink-dark);
+            border-radius: 14px;
+            padding: 14px 16px;
+            box-shadow: 2px 3px 0px var(--ink-dark);
+            text-align: center;
+        }
+
+        .chapter1-label {
+            font-size: 15px;
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--ink-dark);
+        }
     </style>
 </head>
 <body>
@@ -1173,10 +1093,10 @@
         <button class="splash-start-btn" id="splashStartBtn" onclick="enterFromSplash(this)"><span>to start</span></button>
     </div>
 
-    <!-- Prologue Blackout & Title Transition Overlay -->
+    <!-- Prologue & Chapter Blackout Title Overlay -->
     <div class="prologue-curtain" id="prologueCurtain">
         <div class="prologue-title-card" id="prologueTitleCard">
-            <span class="prologue-comic-text">Prologue</span>
+            <span class="prologue-comic-text" id="curtainTitleText">Prologue</span>
         </div>
     </div>
 
@@ -1218,75 +1138,22 @@
                 </div>
             </div>
 
-            <!-- Screen 2: Hand-Drawn Mini-Cube Quiz Choices -->
+            <!-- Screen 2: Evening Sky Page with Prologue Frame Layout & 4-Page Narrative -->
             <div class="scan-workspace page-slide pos-right" id="scanWorkspace" style="display: none;">
-                <div class="riddle-box">
-                    <div class="riddle-text">The fruit that fell on Alan’s head</div>
-                </div>
+                <div class="intro-frame-box" id="scanImageFrame"></div>
 
-                <div class="cards-grid" id="cardsGrid">
-                    <!-- Card 0: Plum -->
-                    <div class="card-slot" id="card0" data-correct="false">
-                        <div class="mini-cube-wrapper" onclick="handleCardTap(this.parentElement)">
-                            <div class="mini-cube">
-                                <div class="mini-face">
-                                    <div class="card-emoji">🍑</div>
-                                    <div class="card-title">Plum</div>
-                                </div>
-                                <div class="mini-face mini-face-back">
-                                    <span>Scan error</span>
-                                </div>
-                            </div>
-                        </div>
+                <div class="narrative-box" id="scanNarrativeBox">
+                    <div class="narrative-body">
+                        <p class="narrative-text" id="scanNarrativeText"></p>
                     </div>
-
-                    <!-- Card 1: Orange -->
-                    <div class="card-slot" id="card1" data-correct="false">
-                        <div class="mini-cube-wrapper" onclick="handleCardTap(this.parentElement)">
-                            <div class="mini-cube">
-                                <div class="mini-face">
-                                    <div class="card-emoji">🍊</div>
-                                    <div class="card-title">Orange</div>
-                                </div>
-                                <div class="mini-face mini-face-back">
-                                    <span>Scan error</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Card 2: Pear -->
-                    <div class="card-slot" id="card2" data-correct="false">
-                        <div class="mini-cube-wrapper" onclick="handleCardTap(this.parentElement)">
-                            <div class="mini-cube">
-                                <div class="mini-face">
-                                    <div class="card-emoji">🍐</div>
-                                    <div class="card-title">Pear</div>
-                                </div>
-                                <div class="mini-face mini-face-back">
-                                    <span>Scan error</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Card 3: Apple -->
-                    <div class="card-slot" id="card3" data-correct="true">
-                        <div class="mini-cube-wrapper" onclick="handleCardTap(this.parentElement)">
-                            <div class="mini-cube">
-                                <div class="mini-face">
-                                    <div class="card-emoji">🍎</div>
-                                    <div class="card-title">Apple</div>
-                                </div>
-                                <div class="mini-face mini-face-back">
-                                    <div style="font-weight: 800; font-size: 13px; letter-spacing: 0.05em;">APPLE</div>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="narrative-pager">
+                        <button class="mini-text-arrow" id="scanPrevBtn" onclick="cycleScanNarrativeText(-1)" aria-label="Previous part"><span>‹</span></button>
+                        <span class="narrative-page-indicator" id="scanPageIndicator">1 / 4</span>
+                        <button class="mini-text-arrow" id="scanNextBtn" onclick="cycleScanNarrativeText(1)" aria-label="Next part"><span>›</span></button>
                     </div>
                 </div>
 
-                <div class="action-row" id="actionRow">
+                <div class="scan-bottom-actions">
                     <button class="btn-action" id="backToSplashBtn" onclick="returnToSplash()"><span>Back</span></button>
                     <button class="btn-action" id="goCubeBtn" onclick="openRankVault()"><span>Go to Cube</span></button>
                 </div>
@@ -1338,6 +1205,18 @@
                 </div>
             </div>
 
+            <!-- Screen 5: Chapter 1 Page -->
+            <div class="chapter1-screen page-slide pos-right" id="chapter1Screen" style="display: none;">
+                <div class="intro-frame-box"></div>
+                <div class="chapter1-card">
+                    <div class="chapter1-label">Chapter 1</div>
+                </div>
+                <div class="scan-bottom-actions">
+                    <button class="btn-action" onclick="returnFromChapter1ToScan()"><span>Back</span></button>
+                    <button class="btn-action" onclick="openRankVaultFromChapter1()"><span>Go to Cube</span></button>
+                </div>
+            </div>
+
         </div>
 
         <!-- Fullscreen WebGL Stage for 4-Part Fracture & Reassemble -->
@@ -1386,7 +1265,7 @@
         }
 
         let isSolved = false;
-        let unlockedCategories = new Set();
+        let unlockedCategories = new Set(['NATURE']);
         let hasEngravedFirstNature = false;
         let isCategoryTransitioning = false;
         let letterRevealTimer = null;
@@ -1402,12 +1281,13 @@
         let inspectMorphRaf = null;
         let vaultMiniCubes = [];
         let narrativeIndex = 0;
+        let scanNarrativeIndex = 0;
         let visitedPrologueSlides = new Set([0]);
         let hasCompletedFirstPrologue = false;
         let transitionTimer = null;
         let isTransitioning = false;
 
-        const PAGE_IDS = ['introScreen', 'scanWorkspace', 'rankVault', 'memoryVault'];
+        const PAGE_IDS = ['introScreen', 'scanWorkspace', 'rankVault', 'memoryVault', 'chapter1Screen'];
 
         const CUBE_FACES_CATEGORIES = {
             4: { center: 'NATURE', tl: 'FAMILY', tr: 'BODY', bl: 'FOOD', br: 'HOUSE' },
@@ -1436,6 +1316,13 @@
             }
         ];
 
+        const SCAN_NARRATIVE_PAGES = [
+            "Alan left the capsule, which fell among tall trees. Luckily, he was not hurt, so he took his backpack and went deeper into the forest.",
+            "Soon, he came out into a field and saw a huge red sky—the sun was going down toward the horizon. Alan heard the sound of the river and decided to walk down to the water.",
+            "As he came closer, he saw two people—one small and one big. They looked like him, only the color of their skin was different. They also looked like each other, and Alan guessed they were a father and his little daughter.",
+            "Alan stood behind a tree, took a small stone cube out of his backpack—a device that could remember sounds and images—and began to listen to what the two were talking about."
+        ];
+
         const preloadedImageCache = new Map();
 
         function preloadSingleImage(src) {
@@ -1457,7 +1344,9 @@
                 'start page.jpg',
                 'Background0.jpeg',
                 'Background0.webp',
-                'Background1.webp',
+                'Background3.webp',
+                'Background3.png',
+                'Background3.jpg',
                 'Background2.webp',
                 'frame.png',
                 'Cube1_3.webp',
@@ -1619,6 +1508,22 @@
             btn.disabled = !hasCompletedFirstPrologue;
         }
 
+        function resetCurtainClasses(curtain, titleCard) {
+            curtain.classList.remove(
+                'curtain-exit',
+                'curtain-visible',
+                'chapter-fade-in',
+                'chapter-fade-out'
+            );
+            titleCard.classList.remove(
+                'title-visible',
+                'title-fading-out',
+                'chapter-title-in',
+                'chapter-title-out'
+            );
+            titleCard.style.display = '';
+        }
+
         /*
          * Splash -> Prologue sequence:
          * 0.0s .. 2.0s: fade to black (2s)
@@ -1632,8 +1537,9 @@
             const splash = document.getElementById('startSplash');
             const curtain = document.getElementById('prologueCurtain');
             const titleCard = document.getElementById('prologueTitleCard');
+            const titleText = document.getElementById('curtainTitleText');
             const board = document.getElementById('retroBoard');
-            if (!splash || !curtain || !titleCard) return;
+            if (!splash || !curtain || !titleCard || !titleText) return;
 
             if (btn && btn.disabled) return;
             if (btn) {
@@ -1656,13 +1562,11 @@
                 board.classList.remove('clouds-bg', 'vault-bg', 'blurred-bg');
                 setSoloPage('introScreen');
 
+                titleText.textContent = 'Prologue';
                 curtain.style.display = 'flex';
-                curtain.classList.remove('curtain-exit', 'curtain-visible');
+                resetCurtainClasses(curtain, titleCard);
                 curtain.style.transition = 'none';
-
-                titleCard.classList.remove('title-visible', 'title-fading-out');
                 titleCard.style.transition = 'none';
-
                 curtain.offsetHeight;
 
                 requestAnimationFrame(() => {
@@ -1692,9 +1596,7 @@
 
                 const t4 = setTimeout(() => {
                     curtain.style.display = 'none';
-                    curtain.classList.remove('curtain-exit');
-                    titleCard.classList.remove('title-fading-out');
-                    titleCard.style.display = '';
+                    resetCurtainClasses(curtain, titleCard);
                 }, 9550);
 
                 prologueTimers.push(t1, t2, t3, t4);
@@ -1718,13 +1620,9 @@
             }
             isTransitioning = false;
 
-            if (curtain) {
+            if (curtain && titleCard) {
                 curtain.style.display = 'none';
-                curtain.classList.remove('curtain-visible', 'curtain-exit');
-            }
-            if (titleCard) {
-                titleCard.classList.remove('title-visible', 'title-fading-out');
-                titleCard.style.display = '';
+                resetCurtainClasses(curtain, titleCard);
             }
             if (btn) {
                 btn.disabled = false;
@@ -1784,6 +1682,26 @@
             if (nextIdx < 0 || nextIdx >= PROLOGUE_SLIDES.length) return;
             narrativeIndex = nextIdx;
             updateNarrativeView();
+        }
+
+        function updateScanNarrativeView() {
+            const textEl = document.getElementById('scanNarrativeText');
+            const indicatorEl = document.getElementById('scanPageIndicator');
+            const prevBtn = document.getElementById('scanPrevBtn');
+            const nextBtn = document.getElementById('scanNextBtn');
+            const pageText = SCAN_NARRATIVE_PAGES[scanNarrativeIndex] || '';
+
+            if (textEl) textEl.textContent = pageText;
+            if (indicatorEl) indicatorEl.textContent = `${scanNarrativeIndex + 1} / ${SCAN_NARRATIVE_PAGES.length}`;
+            if (prevBtn) prevBtn.disabled = scanNarrativeIndex === 0;
+            if (nextBtn) nextBtn.disabled = scanNarrativeIndex === SCAN_NARRATIVE_PAGES.length - 1;
+        }
+
+        function cycleScanNarrativeText(delta) {
+            const nextIdx = scanNarrativeIndex + delta;
+            if (nextIdx < 0 || nextIdx >= SCAN_NARRATIVE_PAGES.length) return;
+            scanNarrativeIndex = nextIdx;
+            updateScanNarrativeView();
         }
 
         function getCategoryWords() {
@@ -1866,6 +1784,14 @@
             }, 315);
         }
 
+        /*
+         * Go to chapter 1 transition:
+         * 0.0s .. 1.5s: fade to black (1.5s)
+         * 1.5s .. 2.3s: fade in "chapter 1"
+         * 2.3s .. 4.3s: hold "chapter 1" (2s)
+         * 4.3s .. 5.8s: fade out "chapter 1" (1.5s)
+         * 5.8s .. 7.3s: fade out black curtain to reveal new page (1.5s)
+         */
         function startScan(btn) {
             if (isTransitioning) return;
             if (!hasCompletedFirstPrologue && visitedPrologueSlides.size < PROLOGUE_SLIDES.length) {
@@ -1874,57 +1800,99 @@
             }
             hasCompletedFirstPrologue = true;
 
-            const intro = document.getElementById('introScreen');
-            const workspace = document.getElementById('scanWorkspace');
+            const curtain = document.getElementById('prologueCurtain');
+            const titleCard = document.getElementById('prologueTitleCard');
+            const titleText = document.getElementById('curtainTitleText');
             const board = document.getElementById('retroBoard');
 
-            if (btn) btn.classList.add('pressed');
+            if (!curtain || !titleCard || !titleText) return;
 
-            setTimeout(() => {
+            if (btn) btn.classList.add('pressed');
+            isTransitioning = true;
+            clearPrologueTimers();
+
+            scanNarrativeIndex = 0;
+            updateScanNarrativeView();
+
+            const t0 = setTimeout(() => {
                 if (btn) btn.classList.remove('pressed');
-                board.classList.remove('vault-bg');
-                board.classList.add('clouds-bg');
-                transitionPage(intro, workspace, 'forward');
+
+                titleText.textContent = 'chapter 1';
+                curtain.style.display = 'flex';
+                resetCurtainClasses(curtain, titleCard);
+                curtain.style.transition = 'none';
+                titleCard.style.transition = 'none';
+                curtain.offsetHeight;
+
+                requestAnimationFrame(() => {
+                    curtain.classList.add('chapter-fade-in');
+                    curtain.classList.add('curtain-visible');
+                });
+
+                // 1.5s: screen is black -> fade in "chapter 1"
+                const t1 = setTimeout(() => {
+                    titleCard.classList.add('chapter-title-in');
+                }, 1500);
+
+                // 4.3s (1.5s fade-in + 0.8s + 2.0s hold): fade out "chapter 1" over 1.5s
+                const t2 = setTimeout(() => {
+                    titleCard.classList.remove('chapter-title-in');
+                    titleCard.classList.add('chapter-title-out');
+                }, 4300);
+
+                // 5.8s: "chapter 1" has faded out over 1.5s -> switch to new page under black curtain & fade out curtain over 1.5s
+                const t3 = setTimeout(() => {
+                    board.classList.remove('vault-bg', 'blurred-bg');
+                    board.classList.add('clouds-bg');
+                    setSoloPage('scanWorkspace');
+
+                    curtain.classList.remove('chapter-fade-in');
+                    curtain.classList.add('chapter-fade-out');
+                    curtain.classList.remove('curtain-visible');
+                }, 5800);
+
+                // 7.35s: curtain fade-out complete
+                const t4 = setTimeout(() => {
+                    curtain.style.display = 'none';
+                    resetCurtainClasses(curtain, titleCard);
+                    isTransitioning = false;
+                }, 7350);
+
+                prologueTimers.push(t1, t2, t3, t4);
             }, 80);
+
+            prologueTimers.push(t0);
         }
 
-        function handleCardTap(slot) {
-            if (isSolved) return;
+        function returnFromChapter1ToScan() {
+            if (isTransitioning) return;
+            const ch1 = document.getElementById('chapter1Screen');
+            const scan = document.getElementById('scanWorkspace');
+            const board = document.getElementById('retroBoard');
+            board.classList.remove('vault-bg', 'blurred-bg');
+            board.classList.add('clouds-bg');
+            transitionPage(ch1, scan, 'backward');
+        }
 
-            const slotEl = slot.closest('.card-slot');
-            const isCorrect = slotEl.dataset.correct === 'true';
+        function openRankVaultFromChapter1() {
+            if (isTransitioning) return;
+            const ch1 = document.getElementById('chapter1Screen');
+            const rankVault = document.getElementById('rankVault');
+            const board = document.getElementById('retroBoard');
 
-            if (isCorrect) {
-                isSolved = true;
-                unlockedCategories.add('NATURE');
-                slotEl.classList.add('correct', 'flipped');
+            resetInspectionImmediate();
+            stopSplitAnimation();
+            stopVaultSpinning();
+            disposeVaultMiniCubes();
 
-                const otherExamples = [
-                    "I eat a fresh apple every morning.",
-                    "She cut the apple into four equal pieces.",
-                    "This green apple tastes quite sour."
-                ];
+            board.classList.remove('clouds-bg', 'blurred-bg');
+            board.classList.add('vault-bg');
+            rankVault.classList.remove('defocused');
 
-                let exIdx = 0;
-                document.querySelectorAll('.card-slot').forEach((otherSlot) => {
-                    if (otherSlot !== slotEl) {
-                        otherSlot.classList.remove('wrong');
-                        otherSlot.querySelector('.mini-face-back span').textContent = otherExamples[exIdx++];
-                        otherSlot.classList.add('flipped');
-                    }
-                });
-
-                const actionRow = document.getElementById('actionRow');
-                actionRow.classList.remove('visible');
-                actionRow.offsetHeight;
-                requestAnimationFrame(() => {
-                    actionRow.classList.add('visible');
-                });
-            } else {
-                const willFlip = !slotEl.classList.contains('flipped');
-                slotEl.classList.toggle('flipped', willFlip);
-                slotEl.classList.toggle('wrong', willFlip);
-            }
+            transitionPage(ch1, rankVault, 'forward', () => {
+                initCategoryCube();
+                triggerCategoryEntrySequence(false);
+            });
         }
 
         function stopVaultSpinning() {
@@ -3461,8 +3429,6 @@
             const dx = slotCenterX - screenCenterX;
             const dy = slotCenterY - screenCenterY;
 
-            // Match visual cube size between 128px mini-stage (fov 36, z 5.25, size 1.96)
-            // and 264px inspection stage (fov 38, z 5.5, size 1.98)
             const miniFov = THREE.MathUtils.degToRad(36);
             const inspFov = THREE.MathUtils.degToRad(38);
             const miniPxPerUnit = rect.height / (2 * Math.tan(miniFov * 0.5) * 5.25);
@@ -3704,6 +3670,7 @@
 
         preloadAllAssets();
         updateNarrativeView();
+        updateScanNarrativeView();
     </script>
 </body>
 </html>
