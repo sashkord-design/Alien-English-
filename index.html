@@ -1318,9 +1318,9 @@
 
         const SCAN_NARRATIVE_PAGES = [
             "Alan left the capsule, which fell among tall trees. Luckily, he was not hurt, so he took his backpack and went deeper into the forest.",
-            "Soon, he came out into a field and saw a huge red sky—the sun was going down toward the horizon. Alan heard the sound of the river and decided to walk down to the water.",
+            "Soon, he came out into an open green field and saw a huge red sky—the sun was going down toward the horizon. Alan heard the sound of the river and decided to walk down to the water.",
             "As he came closer, he saw two people—one small and one big. They looked like him, only the color of their skin was different. They also looked like each other, and Alan guessed they were a father and his little daughter.",
-            "Alan stood behind a tree, took a small stone cube out of his backpack—a device that could remember sounds and images—and began to listen to what the two were talking about."
+            "Alan hid behind a tree so they could not see him, took a small stone cube out of his backpack—a device that could remember sounds and images—and began to listen to what they were talking about."
         ];
 
         const preloadedImageCache = new Map();
@@ -1524,15 +1524,6 @@
             titleCard.style.display = '';
         }
 
-        /*
-         * Splash -> Prologue sequence:
-         * 0.0s .. 2.0s: fade to black (2s)
-         * 2.0s .. 4.0s: fade in "Prologue" (2s)
-         * 4.0s .. 5.0s: hold "Prologue" (1s)
-         * 5.0s .. 5.5s: fade out "Prologue" (0.5s)
-         * 5.5s .. 6.5s: full blackness hold (1s after "Prologue" disappears)
-         * 6.5s .. 9.5s: fade out black curtain to reveal second page (3s)
-         */
         function enterFromSplash(btn) {
             const splash = document.getElementById('startSplash');
             const curtain = document.getElementById('prologueCurtain');
@@ -1781,12 +1772,12 @@
         }
 
         /*
-         * Go to chapter 1 transition:
+         * Go to chapter 1 transition ("chapter 1" disappears 1s earlier):
          * 0.0s .. 1.5s: fade to black (1.5s)
          * 1.5s .. 3.0s: fade in "chapter 1" (1.5s)
-         * 3.0s .. 5.0s: hold "chapter 1" (2.0s)
-         * 5.0s .. 6.5s: fade out "chapter 1" (1.5s)
-         * 6.5s .. 8.0s: fade out black curtain to reveal new page (1.5s)
+         * 3.0s .. 4.0s: hold "chapter 1" (1.0s)
+         * 4.0s .. 5.5s: fade out "chapter 1" (1.5s)
+         * 5.5s .. 7.0s: fade out black curtain to reveal new page (1.5s)
          */
         function startScan(btn) {
             if (isTransitioning) return;
@@ -1828,13 +1819,13 @@
                     titleCard.classList.add('chapter-title-in');
                 }, 1500);
 
-                // 5.0s (1.5s fade-in + 2.0s hold): fade out "chapter 1" over 1.5s
+                // 4.0s (1s earlier than before): fade out "chapter 1" over 1.5s
                 const t2 = setTimeout(() => {
                     titleCard.classList.remove('chapter-title-in');
                     titleCard.classList.add('chapter-title-out');
-                }, 5000);
+                }, 4000);
 
-                // 6.5s: "chapter 1" has faded out -> switch to new page & fade out black curtain over 1.5s
+                // 5.5s: "chapter 1" has faded out -> switch to new page & fade out black curtain over 1.5s
                 const t3 = setTimeout(() => {
                     board.classList.remove('vault-bg', 'blurred-bg');
                     board.classList.add('clouds-bg');
@@ -1843,14 +1834,14 @@
                     curtain.classList.remove('chapter-fade-in');
                     curtain.classList.add('chapter-fade-out');
                     curtain.classList.remove('curtain-visible');
-                }, 6500);
+                }, 5500);
 
-                // 8.0s: fade out from darkness complete
+                // 7.0s: fade out from darkness complete
                 const t4 = setTimeout(() => {
                     curtain.style.display = 'none';
                     resetCurtainClasses(curtain, titleCard);
                     isTransitioning = false;
-                }, 8050);
+                }, 7050);
 
                 prologueTimers.push(t1, t2, t3, t4);
             }, 60);
@@ -2757,8 +2748,8 @@
                 bctx.strokeStyle = k % 2 === 0 ? 'rgb(154, 154, 154)' : 'rgb(84, 84, 84)';
                 bctx.lineWidth = scale;
                 bctx.beginPath();
-                ctx.moveTo(sx, sy);
-                ctx.lineTo(sx + dx, sy + dy);
+                bctx.moveTo(sx, sy);
+                bctx.lineTo(sx + dx, sy + dy);
                 bctx.stroke();
             }
         }
