@@ -220,7 +220,7 @@
         }
 
         .prologue-title-card.chapter-title-in {
-            transition: opacity 0.8s ease-in-out, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: opacity 1.5s ease-in-out, transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
             opacity: 1;
             transform: scale(1);
         }
@@ -1148,7 +1148,7 @@
                     </div>
                     <div class="narrative-pager">
                         <button class="mini-text-arrow" id="scanPrevBtn" onclick="cycleScanNarrativeText(-1)" aria-label="Previous part"><span>‹</span></button>
-                        <span class="narrative-page-indicator" id="scanPageIndicator">1 / 4</span>
+                        <span class="narrative-page-indicator" id="scanPageIndicator">1</span>
                         <button class="mini-text-arrow" id="scanNextBtn" onclick="cycleScanNarrativeText(1)" aria-label="Next part"><span>›</span></button>
                     </div>
                 </div>
@@ -1565,12 +1565,9 @@
                 titleText.textContent = 'Prologue';
                 curtain.style.display = 'flex';
                 resetCurtainClasses(curtain, titleCard);
-                curtain.style.transition = 'none';
-                titleCard.style.transition = 'none';
                 curtain.offsetHeight;
 
                 requestAnimationFrame(() => {
-                    curtain.style.transition = 'opacity 2s ease-in-out';
                     curtain.classList.add('curtain-visible');
                 });
 
@@ -1579,7 +1576,6 @@
                     splash.classList.add('slide-out');
                     if (btn) btn.disabled = false;
 
-                    titleCard.style.transition = 'opacity 2s ease-in-out, transform 2s cubic-bezier(0.22, 1, 0.36, 1)';
                     titleCard.classList.add('title-visible');
                 }, 2000);
 
@@ -1692,7 +1688,7 @@
             const pageText = SCAN_NARRATIVE_PAGES[scanNarrativeIndex] || '';
 
             if (textEl) textEl.textContent = pageText;
-            if (indicatorEl) indicatorEl.textContent = `${scanNarrativeIndex + 1} / ${SCAN_NARRATIVE_PAGES.length}`;
+            if (indicatorEl) indicatorEl.textContent = `${scanNarrativeIndex + 1}`;
             if (prevBtn) prevBtn.disabled = scanNarrativeIndex === 0;
             if (nextBtn) nextBtn.disabled = scanNarrativeIndex === SCAN_NARRATIVE_PAGES.length - 1;
         }
@@ -1787,10 +1783,10 @@
         /*
          * Go to chapter 1 transition:
          * 0.0s .. 1.5s: fade to black (1.5s)
-         * 1.5s .. 2.3s: fade in "chapter 1"
-         * 2.3s .. 4.3s: hold "chapter 1" (2s)
-         * 4.3s .. 5.8s: fade out "chapter 1" (1.5s)
-         * 5.8s .. 7.3s: fade out black curtain to reveal new page (1.5s)
+         * 1.5s .. 3.0s: fade in "chapter 1" (1.5s)
+         * 3.0s .. 5.0s: hold "chapter 1" (2.0s)
+         * 5.0s .. 6.5s: fade out "chapter 1" (1.5s)
+         * 6.5s .. 8.0s: fade out black curtain to reveal new page (1.5s)
          */
         function startScan(btn) {
             if (isTransitioning) return;
@@ -1818,10 +1814,8 @@
                 if (btn) btn.classList.remove('pressed');
 
                 titleText.textContent = 'chapter 1';
-                curtain.style.display = 'flex';
                 resetCurtainClasses(curtain, titleCard);
-                curtain.style.transition = 'none';
-                titleCard.style.transition = 'none';
+                curtain.style.display = 'flex';
                 curtain.offsetHeight;
 
                 requestAnimationFrame(() => {
@@ -1829,18 +1823,18 @@
                     curtain.classList.add('curtain-visible');
                 });
 
-                // 1.5s: screen is black -> fade in "chapter 1"
+                // 1.5s: fade in "chapter 1" over 1.5s
                 const t1 = setTimeout(() => {
                     titleCard.classList.add('chapter-title-in');
                 }, 1500);
 
-                // 4.3s (1.5s fade-in + 0.8s + 2.0s hold): fade out "chapter 1" over 1.5s
+                // 5.0s (1.5s fade-in + 2.0s hold): fade out "chapter 1" over 1.5s
                 const t2 = setTimeout(() => {
                     titleCard.classList.remove('chapter-title-in');
                     titleCard.classList.add('chapter-title-out');
-                }, 4300);
+                }, 5000);
 
-                // 5.8s: "chapter 1" has faded out over 1.5s -> switch to new page under black curtain & fade out curtain over 1.5s
+                // 6.5s: "chapter 1" has faded out -> switch to new page & fade out black curtain over 1.5s
                 const t3 = setTimeout(() => {
                     board.classList.remove('vault-bg', 'blurred-bg');
                     board.classList.add('clouds-bg');
@@ -1849,17 +1843,17 @@
                     curtain.classList.remove('chapter-fade-in');
                     curtain.classList.add('chapter-fade-out');
                     curtain.classList.remove('curtain-visible');
-                }, 5800);
+                }, 6500);
 
-                // 7.35s: curtain fade-out complete
+                // 8.0s: fade out from darkness complete
                 const t4 = setTimeout(() => {
                     curtain.style.display = 'none';
                     resetCurtainClasses(curtain, titleCard);
                     isTransitioning = false;
-                }, 7350);
+                }, 8050);
 
                 prologueTimers.push(t1, t2, t3, t4);
-            }, 80);
+            }, 60);
 
             prologueTimers.push(t0);
         }
@@ -2762,7 +2756,7 @@
 
                 bctx.strokeStyle = k % 2 === 0 ? 'rgb(154, 154, 154)' : 'rgb(84, 84, 84)';
                 bctx.lineWidth = scale;
-                ctx.beginPath();
+                bctx.beginPath();
                 ctx.moveTo(sx, sy);
                 ctx.lineTo(sx + dx, sy + dy);
                 bctx.stroke();
