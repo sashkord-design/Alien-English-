@@ -605,6 +605,226 @@
             box-shadow: 1px 1px 0px var(--ink-dark);
         }
 
+        /* 2.2 LESSON 1 (5-QUESTION INTERACTIVE EXERCISE SCREEN) */
+        .lesson1-screen {
+            width: 100%;
+            max-width: 368px;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 12px 8px;
+            position: relative;
+        }
+
+        .lesson1-content {
+            width: 100%;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .lesson1-content.hidden-step {
+            opacity: 0;
+            transform: translateY(8px);
+            pointer-events: none;
+            display: none;
+        }
+
+        .lesson1-question-box {
+            position: relative;
+            width: 100%;
+            min-height: 92px;
+            background-color: #f8fafc;
+            background-image: url('frame.png');
+            background-size: cover;
+            background-position: center;
+            border: 2px solid var(--ink-dark);
+            border-radius: 14px;
+            overflow: hidden;
+            padding: 14px 16px;
+            box-shadow: 2px 3px 0px var(--ink-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .lesson1-question-box::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-color: rgba(255, 255, 255, 0.78);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .lesson1-step-tag {
+            position: relative;
+            z-index: 1;
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #475569;
+        }
+
+        .lesson1-question-text {
+            position: relative;
+            z-index: 1;
+            font-size: 14px;
+            line-height: 1.45;
+            font-weight: 700;
+            color: var(--ink-dark);
+            text-align: center;
+        }
+
+        .lesson1-options-list {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .lesson1-option-box {
+            position: relative;
+            width: 100%;
+            min-height: 50px;
+            background-color: #fef9c3;
+            background-image: url('frame.png');
+            background-size: cover;
+            background-position: center;
+            border: 2px solid var(--ink-dark);
+            border-radius: 12px;
+            overflow: hidden;
+            padding: 11px 16px;
+            box-shadow: 2px 2px 0px var(--ink-dark);
+            color: var(--ink-dark);
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.35;
+            text-align: left;
+            cursor: pointer;
+            transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .lesson1-option-box::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-color: rgba(255, 255, 255, 0.72);
+            pointer-events: none;
+            z-index: 0;
+            transition: background-color 0.2s ease;
+        }
+
+        .lesson1-option-box span {
+            position: relative;
+            z-index: 1;
+            display: block;
+        }
+
+        .lesson1-option-box:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px var(--ink-dark);
+        }
+
+        .lesson1-option-box.wrong::before {
+            background-color: rgba(239, 68, 68, 0.78);
+        }
+
+        .lesson1-option-box.wrong {
+            border-color: #991b1b;
+            color: #ffffff;
+        }
+
+        .lesson1-option-box.correct::before {
+            background-color: rgba(34, 197, 94, 0.82);
+        }
+
+        .lesson1-option-box.correct {
+            border-color: #166534;
+            color: #ffffff;
+        }
+
+        .lesson1-reward-banner {
+            position: relative;
+            width: 100%;
+            background-color: #fef08a;
+            background-image: url('frame.png');
+            background-size: cover;
+            background-position: center;
+            border: 2px solid var(--ink-dark);
+            border-radius: 14px;
+            overflow: hidden;
+            padding: 18px 18px;
+            box-shadow: 2px 3px 0px var(--ink-dark);
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.96);
+            transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            display: none;
+        }
+
+        .lesson1-reward-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-color: rgba(254, 240, 138, 0.85);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .lesson1-reward-banner.visible {
+            display: block;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .lesson1-reward-banner.fading-out {
+            opacity: 0;
+            transform: scale(0.96);
+        }
+
+        .lesson1-reward-text {
+            position: relative;
+            z-index: 1;
+            font-size: 14px;
+            line-height: 1.5;
+            font-weight: 800;
+            color: var(--ink-dark);
+        }
+
+        .lesson1-bottom-slot {
+            width: 100%;
+            max-width: 260px;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .lesson1-go-cube-btn {
+            opacity: 0;
+            transform: translateY(8px);
+            pointer-events: none;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .lesson1-go-cube-btn.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
         /* 2.5 SINGLE LARGE CATEGORY CUBE VAULT */
         .rank-vault {
             display: none;
@@ -1138,7 +1358,7 @@
                 </div>
             </div>
 
-            <!-- Screen 2: Evening Sky Page with Prologue Frame Layout & 4-Page Narrative -->
+            <!-- Screen 2: Chapter 1 Page with Prologue Frame Layout & 4-Page Narrative -->
             <div class="scan-workspace page-slide pos-right" id="scanWorkspace" style="display: none;">
                 <div class="intro-frame-box" id="scanImageFrame"></div>
 
@@ -1155,7 +1375,31 @@
 
                 <div class="scan-bottom-actions">
                     <button class="btn-action" id="backToSplashBtn" onclick="returnToSplash()"><span>Back</span></button>
-                    <button class="btn-action" id="goCubeBtn" onclick="openRankVault()"><span>Go to Cube</span></button>
+                    <button class="btn-action" id="toLesson1Btn" onclick="openLesson1()"><span>to lesson 1</span></button>
+                </div>
+            </div>
+
+            <!-- Screen 2.2: Lesson 1 (5 Question Pages) -->
+            <div class="lesson1-screen page-slide pos-right" id="lesson1Screen" style="display: none;">
+                <div class="lesson1-content" id="lesson1Content">
+                    <div class="lesson1-question-box">
+                        <span class="lesson1-step-tag" id="lesson1StepTag">Question 1 / 5</span>
+                        <p class="lesson1-question-text" id="lesson1QuestionText"></p>
+                    </div>
+
+                    <div class="lesson1-options-list" id="lesson1OptionsList">
+                        <button class="lesson1-option-box" id="lesson1Opt0" onclick="selectLesson1Option(0)"><span></span></button>
+                        <button class="lesson1-option-box" id="lesson1Opt1" onclick="selectLesson1Option(1)"><span></span></button>
+                        <button class="lesson1-option-box" id="lesson1Opt2" onclick="selectLesson1Option(2)"><span></span></button>
+                    </div>
+                </div>
+
+                <div class="lesson1-reward-banner" id="lesson1RewardBanner">
+                    <p class="lesson1-reward-text">Congratulations! You have unlocked a new category and added several words to it!</p>
+                </div>
+
+                <div class="lesson1-bottom-slot">
+                    <button class="btn-action lesson1-go-cube-btn" id="lesson1GoCubeBtn" onclick="openRankVaultFromLesson1()"><span>go to cube</span></button>
                 </div>
             </div>
 
@@ -1273,6 +1517,9 @@
         let rushStepTimer = null;
         let splitAnimRaf = null;
         let prologueTimers = [];
+        let lesson1Timers = [];
+        let lesson1StepIndex = 0;
+        let lesson1Advancing = false;
 
         let vaultSpinRaf = null;
         let activePickedSlot = null;
@@ -1287,7 +1534,55 @@
         let transitionTimer = null;
         let isTransitioning = false;
 
-        const PAGE_IDS = ['introScreen', 'scanWorkspace', 'rankVault', 'memoryVault', 'chapter1Screen'];
+        const PAGE_IDS = ['introScreen', 'scanWorkspace', 'lesson1Screen', 'rankVault', 'memoryVault', 'chapter1Screen'];
+
+        const LESSON_1_QUESTIONS = [
+            {
+                question: "Where did Alan go after he left the capsule?",
+                options: [
+                    "a) into a tall forest",
+                    "b) into a big city",
+                    "c) into a small boat"
+                ],
+                correctIndex: 0
+            },
+            {
+                question: "The sun was going down toward the __________, and the sky was red.",
+                options: [
+                    "a) horizon",
+                    "b) backpack",
+                    "c) river"
+                ],
+                correctIndex: 0
+            },
+            {
+                question: "Alan hid behind a tree because he wanted to __________.",
+                options: [
+                    "a) swim in the cold water",
+                    "b) listen to the father and daughter",
+                    "c) sleep in the grass"
+                ],
+                correctIndex: 1
+            },
+            {
+                question: "What did Alan take out of his backpack?",
+                options: [
+                    "a) a small stone cube",
+                    "b) a red map",
+                    "c) a big box of food"
+                ],
+                correctIndex: 0
+            },
+            {
+                question: "The small one was a __________, and the big one was her __________.",
+                options: [
+                    "a) daughter ... father",
+                    "b) river ... tree",
+                    "c) cube ... sky"
+                ],
+                correctIndex: 0
+            }
+        ];
 
         const CUBE_FACES_CATEGORIES = {
             4: { center: 'NATURE', tl: 'FAMILY', tr: 'BODY', bl: 'FOOD', br: 'HOUSE' },
@@ -1498,6 +1793,154 @@
             prologueTimers = [];
         }
 
+        function clearLesson1Timers() {
+            lesson1Timers.forEach((id) => clearTimeout(id));
+            lesson1Timers = [];
+        }
+
+        function renderLesson1Step(stepIdx) {
+            lesson1StepIndex = stepIdx;
+            lesson1Advancing = false;
+            const item = LESSON_1_QUESTIONS[stepIdx];
+            if (!item) return;
+
+            const stepTag = document.getElementById('lesson1StepTag');
+            const questionText = document.getElementById('lesson1QuestionText');
+            if (stepTag) stepTag.textContent = `Question ${stepIdx + 1} / ${LESSON_1_QUESTIONS.length}`;
+            if (questionText) questionText.textContent = item.question;
+
+            item.options.forEach((optText, idx) => {
+                const btn = document.getElementById(`lesson1Opt${idx}`);
+                if (!btn) return;
+                btn.classList.remove('wrong', 'correct');
+                btn.disabled = false;
+                const span = btn.querySelector('span');
+                if (span) span.textContent = optText;
+            });
+        }
+
+        function resetLesson1State() {
+            clearLesson1Timers();
+            lesson1StepIndex = 0;
+            lesson1Advancing = false;
+
+            const content = document.getElementById('lesson1Content');
+            const banner = document.getElementById('lesson1RewardBanner');
+            const goCubeBtn = document.getElementById('lesson1GoCubeBtn');
+
+            if (content) {
+                content.classList.remove('hidden-step');
+            }
+            if (banner) {
+                banner.classList.remove('visible', 'fading-out');
+            }
+            if (goCubeBtn) {
+                goCubeBtn.classList.remove('visible');
+            }
+
+            renderLesson1Step(0);
+        }
+
+        function openLesson1() {
+            if (isTransitioning) return;
+            const scan = document.getElementById('scanWorkspace');
+            const lesson1 = document.getElementById('lesson1Screen');
+            const board = document.getElementById('retroBoard');
+
+            resetLesson1State();
+            board.classList.remove('vault-bg', 'blurred-bg');
+            board.classList.add('clouds-bg');
+
+            transitionPage(scan, lesson1, 'forward');
+        }
+
+        function selectLesson1Option(optionIdx) {
+            if (lesson1Advancing) return;
+            const item = LESSON_1_QUESTIONS[lesson1StepIndex];
+            if (!item) return;
+
+            const btn = document.getElementById(`lesson1Opt${optionIdx}`);
+            if (!btn) return;
+
+            if (optionIdx !== item.correctIndex) {
+                btn.classList.add('wrong');
+                return;
+            }
+
+            lesson1Advancing = true;
+            btn.classList.remove('wrong');
+            btn.classList.add('correct');
+
+            for (let i = 0; i < 3; i++) {
+                const otherBtn = document.getElementById(`lesson1Opt${i}`);
+                if (otherBtn) otherBtn.disabled = true;
+            }
+
+            const tNext = setTimeout(() => {
+                if (lesson1StepIndex < LESSON_1_QUESTIONS.length - 1) {
+                    renderLesson1Step(lesson1StepIndex + 1);
+                } else {
+                    showLesson1RewardSequence();
+                }
+            }, 520);
+
+            lesson1Timers.push(tNext);
+        }
+
+        function showLesson1RewardSequence() {
+            const content = document.getElementById('lesson1Content');
+            const banner = document.getElementById('lesson1RewardBanner');
+            const goCubeBtn = document.getElementById('lesson1GoCubeBtn');
+
+            if (content) {
+                content.classList.add('hidden-step');
+            }
+
+            if (banner) {
+                banner.classList.remove('fading-out');
+                banner.classList.add('visible');
+            }
+
+            const tFadeOut = setTimeout(() => {
+                if (banner) {
+                    banner.classList.add('fading-out');
+                }
+            }, 4000);
+
+            const tHideAndShowBtn = setTimeout(() => {
+                if (banner) {
+                    banner.classList.remove('visible', 'fading-out');
+                }
+                if (goCubeBtn) {
+                    goCubeBtn.classList.add('visible');
+                }
+            }, 4400);
+
+            lesson1Timers.push(tFadeOut, tHideAndShowBtn);
+        }
+
+        function openRankVaultFromLesson1() {
+            if (isTransitioning) return;
+            clearLesson1Timers();
+            const lesson1 = document.getElementById('lesson1Screen');
+            const rankVault = document.getElementById('rankVault');
+            const board = document.getElementById('retroBoard');
+
+            resetInspectionImmediate();
+            stopSplitAnimation();
+            stopVaultSpinning();
+            disposeVaultMiniCubes();
+
+            board.classList.remove('clouds-bg', 'blurred-bg');
+            board.classList.add('vault-bg');
+            rankVault.classList.remove('defocused');
+
+            transitionPage(lesson1, rankVault, 'forward', () => {
+                initCategoryCube();
+                triggerCategoryEntrySequence(false);
+            });
+        }
+
         function syncChapterButtonState() {
             const btn = document.getElementById('enterLessonBtn');
             if (!btn) return;
@@ -1601,6 +2044,7 @@
             if (!splash) return;
 
             clearPrologueTimers();
+            clearLesson1Timers();
             if (transitionTimer) {
                 clearTimeout(transitionTimer);
                 transitionTimer = null;
@@ -1771,14 +2215,6 @@
             }, 315);
         }
 
-        /*
-         * Go to chapter 1 transition ("chapter 1" disappears 1s earlier):
-         * 0.0s .. 1.5s: fade to black (1.5s)
-         * 1.5s .. 3.0s: fade in "chapter 1" (1.5s)
-         * 3.0s .. 4.0s: hold "chapter 1" (1.0s)
-         * 4.0s .. 5.5s: fade out "chapter 1" (1.5s)
-         * 5.5s .. 7.0s: fade out black curtain to reveal new page (1.5s)
-         */
         function startScan(btn) {
             if (isTransitioning) return;
             if (!hasCompletedFirstPrologue && visitedPrologueSlides.size < PROLOGUE_SLIDES.length) {
@@ -1814,18 +2250,15 @@
                     curtain.classList.add('curtain-visible');
                 });
 
-                // 1.5s: fade in "chapter 1" over 1.5s
                 const t1 = setTimeout(() => {
                     titleCard.classList.add('chapter-title-in');
                 }, 1500);
 
-                // 4.0s (1s earlier than before): fade out "chapter 1" over 1.5s
                 const t2 = setTimeout(() => {
                     titleCard.classList.remove('chapter-title-in');
                     titleCard.classList.add('chapter-title-out');
                 }, 4000);
 
-                // 5.5s: "chapter 1" has faded out -> switch to new page & fade out black curtain over 1.5s
                 const t3 = setTimeout(() => {
                     board.classList.remove('vault-bg', 'blurred-bg');
                     board.classList.add('clouds-bg');
@@ -1836,7 +2269,6 @@
                     curtain.classList.remove('curtain-visible');
                 }, 5500);
 
-                // 7.0s: fade out from darkness complete
                 const t4 = setTimeout(() => {
                     curtain.style.display = 'none';
                     resetCurtainClasses(curtain, titleCard);
@@ -3656,6 +4088,7 @@
         preloadAllAssets();
         updateNarrativeView();
         updateScanNarrativeView();
+        resetLesson1State();
     </script>
 </body>
 </html>
