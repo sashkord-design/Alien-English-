@@ -619,9 +619,18 @@
             position: relative;
         }
 
-        .lesson1-content {
+        .lesson1-center-stage {
             width: 100%;
             flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .lesson1-content {
+            width: 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -757,7 +766,7 @@
         .lesson1-reward-banner {
             position: relative;
             width: 100%;
-            background-color: #fef08a;
+            background-color: #f8fafc;
             background-image: url('frame.png');
             background-size: cover;
             background-position: center;
@@ -777,7 +786,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background-color: rgba(254, 240, 138, 0.85);
+            background-color: rgba(255, 255, 255, 0.78);
             pointer-events: none;
             z-index: 0;
         }
@@ -1355,7 +1364,16 @@
 
             <!-- Screen 2: Chapter 1 Page with Prologue Frame Layout & 4-Page Narrative -->
             <div class="scan-workspace page-slide pos-right" id="scanWorkspace" style="display: none;">
-                <div class="intro-frame-box" id="scanImageFrame"></div>
+                <div class="intro-frame-box" id="scanImageFrame">
+                    <img
+                        id="scanIllustration"
+                        src="nr_i4.webp"
+                        alt="Chapter 1 scene"
+                        class="intro-illustration"
+                        data-fallbacks='["nr_i4.png","nr_i4.jpg","nr_i4.jpeg"]'
+                        onerror="cycleImgSrc(this)"
+                    >
+                </div>
 
                 <div class="narrative-box" id="scanNarrativeBox">
                     <div class="narrative-body">
@@ -1376,32 +1394,23 @@
 
             <!-- Screen 2.2: Lesson 1 (5 Question Pages) -->
             <div class="lesson1-screen page-slide pos-right" id="lesson1Screen" style="display: none;">
-                <div class="intro-frame-box" id="lesson1ImageFrame">
-                    <img
-                        id="lesson1Illustration"
-                        src="nr_i4.webp"
-                        alt="Lesson 1 scene"
-                        class="intro-illustration"
-                        data-fallbacks='["nr_i4.png","nr_i4.jpg","nr_i4.jpeg"]'
-                        onerror="cycleImgSrc(this)"
-                    >
-                </div>
+                <div class="lesson1-center-stage">
+                    <div class="lesson1-content" id="lesson1Content">
+                        <div class="lesson1-question-box">
+                            <span class="lesson1-step-tag" id="lesson1StepTag">Question 1 / 5</span>
+                            <p class="lesson1-question-text" id="lesson1QuestionText"></p>
+                        </div>
 
-                <div class="lesson1-content" id="lesson1Content">
-                    <div class="lesson1-question-box">
-                        <span class="lesson1-step-tag" id="lesson1StepTag">Question 1 / 5</span>
-                        <p class="lesson1-question-text" id="lesson1QuestionText"></p>
+                        <div class="lesson1-options-list" id="lesson1OptionsList">
+                            <button class="lesson1-option-box" id="lesson1Opt0" onclick="selectLesson1Option(0)"><span></span></button>
+                            <button class="lesson1-option-box" id="lesson1Opt1" onclick="selectLesson1Option(1)"><span></span></button>
+                            <button class="lesson1-option-box" id="lesson1Opt2" onclick="selectLesson1Option(2)"><span></span></button>
+                        </div>
                     </div>
 
-                    <div class="lesson1-options-list" id="lesson1OptionsList">
-                        <button class="lesson1-option-box" id="lesson1Opt0" onclick="selectLesson1Option(0)"><span></span></button>
-                        <button class="lesson1-option-box" id="lesson1Opt1" onclick="selectLesson1Option(1)"><span></span></button>
-                        <button class="lesson1-option-box" id="lesson1Opt2" onclick="selectLesson1Option(2)"><span></span></button>
+                    <div class="lesson1-reward-banner" id="lesson1RewardBanner">
+                        <p class="lesson1-reward-text">Well done! You’ve unlocked the first category: Nature.<br>Check the memory cube to repeat the new words anytime.<br>Try it right now.</p>
                     </div>
-                </div>
-
-                <div class="lesson1-reward-banner" id="lesson1RewardBanner">
-                    <p class="lesson1-reward-text">Well done! You’ve unlocked the first category: Nature.<br>Check the memory cube to repeat the new words anytime.<br>Try it right now.</p>
                 </div>
 
                 <div class="lesson1-bottom-slot">
@@ -1836,11 +1845,7 @@
             const content = document.getElementById('lesson1Content');
             const banner = document.getElementById('lesson1RewardBanner');
             const goCubeBtn = document.getElementById('lesson1GoCubeBtn');
-            const imgFrame = document.getElementById('lesson1ImageFrame');
 
-            if (imgFrame) {
-                imgFrame.style.display = '';
-            }
             if (content) {
                 content.classList.remove('hidden-step');
             }
@@ -1904,11 +1909,7 @@
             const content = document.getElementById('lesson1Content');
             const banner = document.getElementById('lesson1RewardBanner');
             const goCubeBtn = document.getElementById('lesson1GoCubeBtn');
-            const imgFrame = document.getElementById('lesson1ImageFrame');
 
-            if (imgFrame) {
-                imgFrame.style.display = 'none';
-            }
             if (content) {
                 content.classList.add('hidden-step');
             }
