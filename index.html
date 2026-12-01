@@ -2,77 +2,59 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Alan">
-    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Alan%20the%20Alien%22%2C%22short_name%22%3A%22Alan%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%2322183a%22%2C%22theme_color%22%3A%22%2322183a%22%7D">
-    <title>Alan the Alien — English through stories</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Alan the Alien - Memory Cube</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
-        :root {
-            --ink-dark: #18181b;
-            --story-bg: #163352;
-            --vault-base: #22183a;
-            --wrong-text: #7e22ce;
-            --correct-text: #15803d;
-        }
-
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             -webkit-tap-highlight-color: transparent;
-            -webkit-font-smoothing: antialiased;
+        }
+
+        :root {
+            --paper-bg: #f6eedf;
+            --paper-card: #fffdf8;
+            --ink-dark: #18181b;
+            --ink-muted: #52525b;
+            --accent-purple: #8b5cf6;
+            --accent-purple-dark: #6d28d9;
+            --accent-amber: #f59e0b;
+            --accent-rose: #ec7aa2;
+            --stone-light: #e2e4ea;
+            --stone-mid: #c5c8d2;
+            --stone-dark: #a6aab7;
         }
 
         html, body {
-            width: 100%;
-            height: 100%;
-            background-color: var(--vault-base);
+            background-color: #18181b;
             color: var(--ink-dark);
-            overflow: hidden;
-            overscroll-behavior: none;
-        }
-
-        .retro-board {
-            position: fixed;
-            left: 0;
-            right: 0;
-            top: 0;
-            bottom: 0;
             width: 100%;
             height: 100%;
-            background-color: var(--vault-base);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: max(12px, env(safe-area-inset-top)) 0 max(14px, env(safe-area-inset-bottom));
+            min-height: 100vh;
+            min-height: 100dvh;
             overflow: hidden;
         }
 
-        /* 0. FULLSCREEN START SPLASH PAGE */
+        /* 0. FULLSCREEN START SPLASH SCREEN */
         .start-splash {
             position: fixed;
-            left: 0;
-            right: 0;
-            top: 0;
-            bottom: 0;
+            inset: 0;
             width: 100%;
             height: 100%;
-            z-index: 60;
-            background-color: #2574a9;
+            min-height: 100vh;
+            min-height: 100dvh;
+            background-color: #0b0d17;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: flex-end;
-            padding: 24px 20px max(22px, env(safe-area-inset-bottom));
+            padding: 0 24px max(34px, env(safe-area-inset-bottom, 34px));
+            z-index: 120;
             overflow: hidden;
-            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-            will-change: transform;
+            transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
         }
 
         .splash-img-direct {
@@ -81,62 +63,48 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center 42%;
+            object-position: center center;
             display: block;
             z-index: 0;
             pointer-events: none;
             user-select: none;
-            -webkit-user-drag: none;
+            -webkit-user-select: none;
         }
 
         .start-splash.slide-out {
             transform: translateX(-100%);
+            opacity: 0;
             pointer-events: none;
-        }
-
-        .start-splash::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                to top,
-                rgba(16, 24, 39, 0.26) 0%,
-                rgba(16, 24, 39, 0.05) 18%,
-                rgba(16, 24, 39, 0) 45%
-            );
-            pointer-events: none;
-            z-index: 1;
         }
 
         .splash-start-btn {
             position: relative;
             z-index: 2;
-            min-width: 184px;
-            max-width: 260px;
-            background-color: #fcd34d;
+            width: 100%;
+            max-width: 244px;
+            background-color: #fef08a;
             background-image: url('frame.png');
             background-size: cover;
             background-position: center;
-            border: 2px solid var(--ink-dark);
-            border-radius: 12px;
-            overflow: hidden;
             color: var(--ink-dark);
-            padding: 12px 24px;
-            font-size: 13px;
-            font-weight: 800;
-            letter-spacing: 0.05em;
+            border: 2.5px solid var(--ink-dark);
+            border-radius: 14px;
+            overflow: hidden;
+            padding: 13px 22px;
+            font-size: 13.5px;
+            font-weight: 900;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
             cursor: pointer;
-            box-shadow: 2px 2px 0px var(--ink-dark);
-            animation: splash-levitate 3.2s ease-in-out infinite;
-            transition: transform 0.16s ease, box-shadow 0.16s ease;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 3px 3px 0px var(--ink-dark);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
         }
 
         .splash-start-btn::before {
             content: '';
             position: absolute;
             inset: 0;
-            background-color: rgba(252, 211, 77, 0.78);
+            background-color: rgba(254, 240, 138, 0.72);
             pointer-events: none;
             z-index: 0;
         }
@@ -148,28 +116,18 @@
 
         .splash-start-btn:active,
         .splash-start-btn.pressed {
-            animation: none;
             transform: translate(2px, 2px);
-            box-shadow: 1px 1px 0px var(--ink-dark);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35), 1px 1px 0px var(--ink-dark);
         }
 
-        @keyframes splash-levitate {
-            0%, 100% {
-                transform: translateY(0px);
-            }
-            50% {
-                transform: translateY(-6px);
-            }
-        }
-
-        /* PROLOGUE & CHAPTER BLACKOUT TITLE CURTAIN */
+        /* 0.5 PROLOGUE & CHAPTER BLACKOUT CURTAIN */
         .prologue-curtain {
             position: fixed;
             inset: 0;
             width: 100%;
             height: 100%;
-            z-index: 80;
-            background-color: #05060a;
+            background-color: #000000;
+            z-index: 150;
             display: none;
             align-items: center;
             justify-content: center;
@@ -177,7 +135,6 @@
             opacity: 0;
             pointer-events: auto;
             transition: opacity 2s ease-in-out;
-            will-change: opacity;
         }
 
         .prologue-curtain.curtain-visible {
@@ -185,7 +142,9 @@
         }
 
         .prologue-curtain.curtain-exit {
+            opacity: 0;
             transition: opacity 3s ease-in-out;
+            pointer-events: none;
         }
 
         .prologue-curtain.chapter-fade-in {
@@ -193,19 +152,37 @@
         }
 
         .prologue-curtain.chapter-fade-out {
+            opacity: 0;
             transition: opacity 1.5s ease-in-out;
+            pointer-events: none;
         }
 
         .prologue-title-card {
             position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
+            background-color: #fef08a;
+            background-image: url('frame.png');
+            background-size: cover;
+            background-position: center;
+            border: 3px solid var(--ink-dark);
+            border-radius: 16px;
+            overflow: hidden;
+            padding: 18px 34px;
+            box-shadow: 4px 5px 0px var(--ink-dark), 0 0 32px rgba(254, 240, 138, 0.28);
+            text-align: center;
             opacity: 0;
-            transform: scale(0.96);
-            transition: opacity 2s ease-in-out, transform 2s cubic-bezier(0.22, 1, 0.36, 1);
-            will-change: opacity, transform;
+            transform: scale(0.95);
+            transition: opacity 1.2s ease-in-out, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
             user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .prologue-title-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-color: rgba(254, 240, 138, 0.72);
+            pointer-events: none;
+            z-index: 0;
         }
 
         .prologue-title-card.title-visible {
@@ -214,86 +191,75 @@
         }
 
         .prologue-title-card.title-fading-out {
-            transition: opacity 0.5s ease-in-out, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
             opacity: 0;
-            transform: scale(0.98);
+            transform: scale(1.02);
+            transition: opacity 1.5s ease-in-out, transform 1.5s ease-in-out;
         }
 
         .prologue-title-card.chapter-title-in {
-            transition: opacity 1.5s ease-in-out, transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
             opacity: 1;
             transform: scale(1);
+            transition: opacity 1s ease-in-out, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .prologue-title-card.chapter-title-out {
-            transition: opacity 1.5s ease-in-out, transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
             opacity: 0;
-            transform: scale(0.98);
+            transform: scale(1.02);
+            transition: opacity 1s ease-in-out, transform 1s ease-in-out;
         }
 
         .prologue-comic-text {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            font-size: clamp(28px, 7.6vw, 38px);
-            font-weight: 900;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: #f4ead2;
-            -webkit-text-stroke: 1.8px #141418;
-            paint-order: stroke fill;
-            text-shadow:
-                2px 3px 0px #141418,
-                0px 0px 20px rgba(244, 234, 210, 0.16);
             position: relative;
-            padding: 4px 8px;
+            z-index: 1;
+            font-family: "Comic Sans MS", "Chalkboard SE", "Marker Felt", -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 27px;
+            font-weight: 900;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink-dark);
+            display: block;
         }
 
-        /* Background layers anchored on all sides with dark backing */
+        /* MAIN BOARD */
+        .retro-board {
+            width: 100%;
+            height: 100%;
+            min-height: 100vh;
+            min-height: 100dvh;
+            background-color: var(--paper-bg);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
         .bg-layer {
-            position: fixed;
-            left: -14px;
-            right: -14px;
-            top: -14px;
-            bottom: -14px;
-            width: auto;
-            height: auto;
-            background-color: var(--vault-base);
-            z-index: 0;
-            pointer-events: none;
-            transform: scale(1);
-            filter: blur(0px);
-            transition: opacity 0.2s ease, filter 0.34s cubic-bezier(0.22, 1, 0.36, 1), transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-            will-change: filter, transform;
-        }
-
-        .bg-first-page {
-            background-color: #163352;
-            background-image: url('Background0.jpeg'), url('Background0.webp'), url('Background0.png');
+            position: absolute;
+            inset: 0;
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
+            pointer-events: none;
+            z-index: 0;
+            transition: opacity 0.45s ease, filter 0.34s ease, transform 0.34s ease;
+        }
+
+        .bg-first-page {
+            background-image: url('Background0.jpeg'), url('Background0.webp');
             opacity: 1;
         }
 
         .bg-clouds-page {
-            background-color: #c88d7c;
-            background-image: url('Background3.webp'), url('Background3.png'), url('Background3.jpg'), url('Background3.jpeg');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
+            background-image: url('Background3.webp'), url('Background3.png'), url('Background3.jpg');
             opacity: 0;
         }
 
         .bg-vault-page {
-            background-color: var(--vault-base);
             background-image: url('Background2.webp');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
             opacity: 0;
         }
 
-        .retro-board.clouds-bg .bg-first-page,
-        .retro-board.clouds-bg .bg-vault-page {
+        .retro-board.clouds-bg .bg-first-page {
             opacity: 0;
         }
 
@@ -301,7 +267,14 @@
             opacity: 1;
         }
 
-        .retro-board.vault-bg .bg-first-page,
+        .retro-board.clouds-bg .bg-vault-page {
+            opacity: 0;
+        }
+
+        .retro-board.vault-bg .bg-first-page {
+            opacity: 0;
+        }
+
         .retro-board.vault-bg .bg-clouds-page {
             opacity: 0;
         }
@@ -311,58 +284,42 @@
         }
 
         .retro-board.blurred-bg .bg-layer {
-            transform: scale(1.08);
-            filter: blur(8px) brightness(0.88);
-        }
-
-        .retro-board.blurred-bg .bg-clouds-page {
-            transform: scale(1.08);
-            filter: blur(8px) brightness(0.9);
+            filter: blur(6px) brightness(0.84);
+            transform: scale(1.03);
         }
 
         .content-wrap {
-            width: 100%;
-            height: 100%;
-            z-index: 2;
             position: relative;
+            z-index: 2;
+            padding: 12px 12px;
+            flex: 1;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
+            width: 100%;
+            height: 100%;
             overflow: hidden;
         }
 
-        /* Clean directional page transitions without overlap */
+        /* SLIDE TRANSITIONS BETWEEN SCREENS */
         .page-slide {
-            position: absolute;
-            left: 0;
-            right: 0;
-            top: 0;
-            bottom: 0;
-            margin: auto;
-            width: 100%;
-            height: 100%;
-            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: transform;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
         }
 
         .page-slide.pos-center {
             transform: translateX(0);
-            z-index: 3;
-        }
-
-        .page-slide.pos-right {
-            transform: translateX(100%);
-            z-index: 2;
         }
 
         .page-slide.pos-left {
             transform: translateX(-100%);
-            z-index: 2;
         }
 
-        /* 1. INTRO SCREEN & STORY FRAME LAYOUT */
+        .page-slide.pos-right {
+            transform: translateX(100%);
+        }
+
+        /* 1. INTRO SCREEN (PROLOGUE) */
         .intro-screen {
             width: 100%;
             max-width: 368px;
@@ -377,108 +334,151 @@
 
         .intro-frame-box {
             width: 100%;
-            height: 33%;
-            min-height: 168px;
-            max-height: 290px;
-            background-image: url('frame.png');
-            background-size: cover;
-            background-position: center;
+            aspect-ratio: 3 / 2;
+            max-height: 230px;
+            background-color: #ffffff;
             border: 2px solid var(--ink-dark);
             border-radius: 14px;
-            overflow: hidden;
             box-shadow: 2px 3px 0px var(--ink-dark);
             flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .intro-illustration {
             width: 100%;
             height: 100%;
-            display: block;
             object-fit: cover;
-            object-position: center center;
+            object-position: center;
+            display: block;
             user-select: none;
-            -webkit-user-drag: none;
-            transform: translateZ(0);
+            -webkit-user-select: none;
         }
 
         .narrative-box {
-            width: 100%;
-            height: 42%;
-            min-height: 185px;
-            max-height: 350px;
+            position: relative;
+            background-color: #fef08a;
             background-image: url('frame.png');
             background-size: cover;
             background-position: center;
             border: 2px solid var(--ink-dark);
             border-radius: 14px;
             overflow: hidden;
-            padding: 14px 16px 8px;
-            box-shadow: 2px 3px 0px var(--ink-dark);
+            padding: 12px 14px 9px;
+            width: 100%;
+            flex: 1;
+            min-height: 168px;
+            max-height: 272px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            flex-shrink: 0;
+            box-shadow: 2px 3px 0px var(--ink-dark);
+            text-align: center;
+        }
+
+        .narrative-box::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-color: rgba(254, 240, 138, 0.72);
+            pointer-events: none;
+            z-index: 0;
         }
 
         .narrative-body {
+            position: relative;
+            z-index: 1;
             flex: 1;
             display: flex;
             align-items: center;
+            justify-content: center;
             overflow-y: auto;
+            scrollbar-width: none;
+            padding: 0 2px;
+        }
+
+        .narrative-body::-webkit-scrollbar {
+            display: none;
         }
 
         .narrative-text {
-            width: 100%;
-            font-size: 13px;
+            font-size: 13.5px;
             line-height: 1.48;
             color: var(--ink-dark);
-            font-weight: 500;
-            text-align: justify;
-            text-align-last: left;
+            font-weight: 700;
+            margin: 0;
         }
 
         .narrative-pager {
+            position: relative;
+            z-index: 1;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 14px;
-            padding-top: 4px;
+            gap: 12px;
+            padding-top: 6px;
+            margin-top: 4px;
+            border-top: 1.5px solid rgba(24, 24, 27, 0.25);
             flex-shrink: 0;
-        }
-
-        .mini-text-arrow {
-            width: 26px;
-            height: 22px;
-            border: none;
-            background: transparent;
-            box-shadow: none;
-            color: var(--ink-dark);
-            font-size: 16px;
-            font-weight: 800;
-            line-height: 1;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.14s ease, opacity 0.14s ease;
-        }
-
-        .mini-text-arrow:active {
-            transform: scale(0.88);
-        }
-
-        .mini-text-arrow:disabled {
-            opacity: 0.28;
-            cursor: default;
         }
 
         .narrative-page-indicator {
             font-size: 11px;
             font-weight: 800;
-            color: var(--ink-dark);
             letter-spacing: 0.04em;
-            min-width: 28px;
+            color: var(--ink-dark);
+            min-width: 18px;
             text-align: center;
+        }
+
+        .mini-text-arrow {
+            position: relative;
+            width: 26px;
+            height: 22px;
+            border-radius: 7px;
+            border: 1.5px solid var(--ink-dark);
+            background-color: #fde047;
+            background-image: url('frame.png');
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+            color: var(--ink-dark);
+            font-size: 13px;
+            font-weight: 900;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 1px 1.5px 0px var(--ink-dark);
+            padding: 0;
+        }
+
+        .mini-text-arrow::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-color: rgba(254, 240, 138, 0.72);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .mini-text-arrow span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .mini-text-arrow:active:not(:disabled) {
+            transform: translate(1px, 1px);
+            box-shadow: 0 0 0 var(--ink-dark);
+        }
+
+        .mini-text-arrow:disabled {
+            opacity: 0.35;
+            cursor: default;
         }
 
         .intro-bottom-group {
@@ -486,38 +486,38 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            padding: 2px 0 2px;
+            gap: 4px;
             flex-shrink: 0;
         }
 
         .enter-lesson-btn {
             position: relative;
             width: 100%;
-            max-width: 260px;
-            background-color: #fcd34d;
+            max-width: 248px;
+            background-color: #fef08a;
             background-image: url('frame.png');
             background-size: cover;
             background-position: center;
+            color: var(--ink-dark);
             border: 2px solid var(--ink-dark);
             border-radius: 12px;
             overflow: hidden;
-            color: var(--ink-dark);
             padding: 11px 18px;
-            font-size: 12px;
+            font-size: 12.5px;
             font-weight: 800;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.06em;
             text-transform: uppercase;
             cursor: pointer;
-            box-shadow: 2px 2px 0px var(--ink-dark);
-            transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.2s ease;
+            box-shadow: 3px 3px 0px var(--ink-dark);
+            transition: transform 0.1s ease, opacity 0.25s ease, filter 0.25s ease;
+            flex-shrink: 0;
         }
 
         .enter-lesson-btn::before {
             content: '';
             position: absolute;
             inset: 0;
-            background-color: rgba(252, 211, 77, 0.78);
+            background-color: rgba(254, 240, 138, 0.72);
             pointer-events: none;
             z-index: 0;
         }
@@ -529,21 +529,66 @@
 
         .enter-lesson-btn:disabled {
             opacity: 0.45;
+            filter: grayscale(0.35);
             cursor: not-allowed;
             box-shadow: 1px 1px 0px var(--ink-dark);
         }
 
-        .enter-lesson-btn:not(:disabled):active,
-        .enter-lesson-btn:not(:disabled).pressed {
+        .enter-lesson-btn:active:not(:disabled),
+        .enter-lesson-btn.pressed:not(:disabled) {
             transform: translate(2px, 2px);
             box-shadow: 1px 1px 0px var(--ink-dark);
+        }
+
+        /* 2. CHAPTER 1 SCREEN */
+        .scan-workspace {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 368px;
+            height: 100%;
+            gap: 8px;
+            padding: 2px 12px 4px;
+            position: relative;
+        }
+
+        .scan-bottom-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            width: 100%;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .btn-action {
+            position: relative;
+            width: 100%;
+            background-color: #fef08a;
+            background-image: url('frame.png');
+            background-size: cover;
+            background-position: center;
+            color: var(--ink-dark);
+            border: 2px solid var(--ink-dark);
+            border-radius: 11px;
+            overflow: hidden;
+            padding: 10px 8px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 2px 2px 0px var(--ink-dark);
+            white-space: nowrap;
         }
 
         .btn-action::before {
             content: '';
             position: absolute;
             inset: 0;
-            background-color: rgba(252, 211, 77, 0.78);
+            background-color: rgba(254, 240, 138, 0.72);
             pointer-events: none;
             z-index: 0;
         }
@@ -553,70 +598,27 @@
             z-index: 1;
         }
 
-        /* 2. WORD / SCENE PAGE WITH PROLOGUE FRAME STRUCTURE */
-        .scan-workspace {
-            width: 100%;
-            max-width: 368px;
-            height: 100%;
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            padding: 2px 12px 4px;
-        }
-
-        .scan-bottom-actions {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-            width: 100%;
-            max-width: 280px;
-            flex-shrink: 0;
-            padding: 2px 0 2px;
-        }
-
-        .btn-action {
-            position: relative;
-            background-color: #fcd34d;
-            background-image: url('frame.png');
-            background-size: cover;
-            background-position: center;
-            border: 2px solid var(--ink-dark);
-            border-radius: 12px;
-            overflow: hidden;
-            color: var(--ink-dark);
-            padding: 10px 10px;
-            font-size: 11.5px;
-            font-weight: 800;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            cursor: pointer;
-            width: 100%;
-            box-shadow: 2px 2px 0px var(--ink-dark);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-        }
-
         .btn-action:active {
             transform: translate(2px, 2px);
             box-shadow: 1px 1px 0px var(--ink-dark);
         }
 
-        /* 2.2 LESSON 1 (5-QUESTION INTERACTIVE EXERCISE SCREEN) */
+        /* 2.2 LESSON 1 SCREEN */
         .lesson1-screen {
-            width: 100%;
-            max-width: 368px;
-            height: 100%;
             display: none;
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
-            padding: 8px 12px 8px;
+            width: 100%;
+            max-width: 368px;
+            height: 100%;
+            padding: 12px 12px 10px;
+            gap: 12px;
             position: relative;
+        }
+
+        .lesson1-screen.reward-mode {
+            justify-content: space-between;
         }
 
         .lesson1-content {
@@ -626,42 +628,34 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 12px;
+            gap: 14px;
             transition: opacity 0.35s ease, transform 0.35s ease;
         }
 
         .lesson1-content.hidden-step {
-            opacity: 0;
-            transform: translateY(8px);
-            pointer-events: none;
             display: none;
         }
 
         .lesson1-question-box {
             position: relative;
             width: 100%;
-            min-height: 92px;
-            background-color: #f8fafc;
+            background-color: #fef08a;
             background-image: url('frame.png');
             background-size: cover;
             background-position: center;
             border: 2px solid var(--ink-dark);
             border-radius: 14px;
             overflow: hidden;
-            padding: 14px 16px;
+            padding: 16px 16px;
             box-shadow: 2px 3px 0px var(--ink-dark);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
+            text-align: center;
         }
 
         .lesson1-question-box::before {
             content: '';
             position: absolute;
             inset: 0;
-            background-color: rgba(255, 255, 255, 0.78);
+            background-color: rgba(254, 240, 138, 0.78);
             pointer-events: none;
             z-index: 0;
         }
@@ -669,21 +663,23 @@
         .lesson1-step-tag {
             position: relative;
             z-index: 1;
+            display: inline-block;
             font-size: 10.5px;
-            font-weight: 800;
+            font-weight: 900;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            color: #475569;
+            color: var(--ink-dark);
+            opacity: 0.72;
+            margin-bottom: 6px;
         }
 
         .lesson1-question-text {
             position: relative;
             z-index: 1;
-            font-size: 14px;
+            font-size: 14.5px;
             line-height: 1.45;
-            font-weight: 700;
+            font-weight: 800;
             color: var(--ink-dark);
-            text-align: center;
         }
 
         .lesson1-options-list {
@@ -696,30 +692,25 @@
         .lesson1-option-box {
             position: relative;
             width: 100%;
-            min-height: 50px;
-            background-color: #fef9c3;
+            background-color: #fef08a;
             background-image: url('frame.png');
             background-size: cover;
             background-position: center;
             border: 2px solid var(--ink-dark);
             border-radius: 12px;
             overflow: hidden;
-            padding: 11px 16px;
+            padding: 13px 15px;
             box-shadow: 2px 2px 0px var(--ink-dark);
-            color: var(--ink-dark);
-            font-size: 13px;
-            font-weight: 700;
-            line-height: 1.35;
             text-align: left;
             cursor: pointer;
-            transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.2s ease, border-color 0.2s ease;
+            transition: transform 0.1s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .lesson1-option-box::before {
             content: '';
             position: absolute;
             inset: 0;
-            background-color: rgba(255, 255, 255, 0.72);
+            background-color: rgba(254, 240, 138, 0.75);
             pointer-events: none;
             z-index: 0;
             transition: background-color 0.2s ease;
@@ -728,30 +719,45 @@
         .lesson1-option-box span {
             position: relative;
             z-index: 1;
+            font-size: 13.5px;
+            line-height: 1.35;
+            font-weight: 800;
+            color: var(--ink-dark);
             display: block;
         }
 
-        .lesson1-option-box:active {
+        .lesson1-option-box:active:not(:disabled) {
             transform: translate(2px, 2px);
             box-shadow: 1px 1px 0px var(--ink-dark);
         }
 
-        .lesson1-option-box.wrong::before {
-            background-color: rgba(239, 68, 68, 0.78);
-        }
-
         .lesson1-option-box.wrong {
-            border-color: #991b1b;
-            color: #ffffff;
+            border-color: #dc2626;
         }
 
-        .lesson1-option-box.correct::before {
-            background-color: rgba(34, 197, 94, 0.82);
+        .lesson1-option-box.wrong::before {
+            background-color: rgba(254, 202, 202, 0.88);
         }
 
         .lesson1-option-box.correct {
-            border-color: #166534;
-            color: #ffffff;
+            border-color: #16a34a;
+        }
+
+        .lesson1-option-box.correct::before {
+            background-color: rgba(187, 247, 208, 0.9);
+        }
+
+        .lesson1-reward-center-wrap {
+            width: 100%;
+            flex: 1;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 0;
+        }
+
+        .lesson1-reward-center-wrap.visible {
+            display: flex;
         }
 
         .lesson1-reward-banner {
@@ -764,13 +770,12 @@
             border: 2px solid var(--ink-dark);
             border-radius: 14px;
             overflow: hidden;
-            padding: 18px 18px;
+            padding: 20px 18px;
             box-shadow: 2px 3px 0px var(--ink-dark);
             text-align: center;
             opacity: 0;
             transform: scale(0.96);
             transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-            display: none;
         }
 
         .lesson1-reward-banner::before {
@@ -783,29 +788,28 @@
         }
 
         .lesson1-reward-banner.visible {
-            display: block;
             opacity: 1;
             transform: scale(1);
-        }
-
-        .lesson1-reward-banner.fading-out {
-            opacity: 0;
-            transform: scale(0.96);
         }
 
         .lesson1-reward-text {
             position: relative;
             z-index: 1;
             font-size: 14px;
-            line-height: 1.5;
+            line-height: 1.52;
             font-weight: 800;
             color: var(--ink-dark);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
 
         .lesson1-bottom-slot {
             width: 100%;
             max-width: 260px;
-            min-height: 44px;
+            min-height: 46px;
+            margin-top: auto;
+            margin-bottom: max(6px, env(safe-area-inset-bottom, 6px));
             display: flex;
             align-items: center;
             justify-content: center;
@@ -816,7 +820,7 @@
             opacity: 0;
             transform: translateY(8px);
             pointer-events: none;
-            transition: opacity 0.35s ease, transform 0.35s ease;
+            transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .lesson1-go-cube-btn.visible {
@@ -1360,7 +1364,16 @@
 
             <!-- Screen 2: Chapter 1 Page with Prologue Frame Layout & 4-Page Narrative -->
             <div class="scan-workspace page-slide pos-right" id="scanWorkspace" style="display: none;">
-                <div class="intro-frame-box" id="scanImageFrame"></div>
+                <div class="intro-frame-box" id="scanImageFrame">
+                    <img
+                        id="chapter1CapsuleForestImg"
+                        src="nr_i4.webp"
+                        alt="Alan walking toward the forest near his damaged capsule"
+                        class="intro-illustration"
+                        data-fallbacks='["nr_i4.png","nr_i4.jpg","nr_i4.jpeg","nr-i4.webp","nr-i4.png","nr-i4.jpg"]'
+                        onerror="cycleImgSrc(this)"
+                    >
+                </div>
 
                 <div class="narrative-box" id="scanNarrativeBox">
                     <div class="narrative-body">
@@ -1379,7 +1392,7 @@
                 </div>
             </div>
 
-            <!-- Screen 2.2: Lesson 1 (5 Question Pages) -->
+            <!-- Screen 2.2: Lesson 1 (5 Question Pages + Centered Reward & Bottom Button) -->
             <div class="lesson1-screen page-slide pos-right" id="lesson1Screen" style="display: none;">
                 <div class="lesson1-content" id="lesson1Content">
                     <div class="lesson1-question-box">
@@ -1394,12 +1407,18 @@
                     </div>
                 </div>
 
-                <div class="lesson1-reward-banner" id="lesson1RewardBanner">
-                    <p class="lesson1-reward-text">Congratulations! You have unlocked a new category and added several words to it!</p>
+                <div class="lesson1-reward-center-wrap" id="lesson1RewardCenterWrap">
+                    <div class="lesson1-reward-banner" id="lesson1RewardBanner">
+                        <div class="lesson1-reward-text">
+                            <p>Well done! You’ve unlocked the first category: Nature.</p>
+                            <p>Check the memory cube to repeat the new words anytime.</p>
+                            <p>Try it right now.</p>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="lesson1-bottom-slot">
-                    <button class="btn-action lesson1-go-cube-btn" id="lesson1GoCubeBtn" onclick="openRankVaultFromLesson1()"><span>go to cube</span></button>
+                    <button class="btn-action lesson1-go-cube-btn" id="lesson1GoCubeBtn" onclick="openRankVaultFromLesson1()"><span>to memory cube</span></button>
                 </div>
             </div>
 
@@ -1615,7 +1634,7 @@
             "Alan left the capsule, which fell among tall trees. Luckily, he was not hurt, so he took his backpack and went deeper into the forest.",
             "Soon, he came out into an open green field and saw a huge red sky—the sun was going down toward the horizon. Alan heard the sound of the river and decided to walk down to the water.",
             "As he came closer, he saw two people—one small and one big. They looked like him, only the color of their skin was different. They also looked like each other, and Alan guessed they were a father and his little daughter.",
-            "Alan hid behind a tree so they could not see him, took a small stone cube out of his backpack—a device that could remember sounds and images—and began to listen to what they were talking about."
+            "Alan hid behind a tree so they could not see him, took a small thing out of his backpack—a memory cube that could remember words and images—and began to listen to what they were talking about."
         ];
 
         const preloadedImageCache = new Map();
@@ -1653,7 +1672,10 @@
                 'nr_i2.jpg',
                 'nr_i3.png',
                 'nr_i3.webp',
-                'nr_i3.jpg'
+                'nr_i3.jpg',
+                'nr_i4.webp',
+                'nr_i4.png',
+                'nr_i4.jpg'
             ];
             assets.forEach(preloadSingleImage);
         }
@@ -1824,15 +1846,23 @@
             lesson1StepIndex = 0;
             lesson1Advancing = false;
 
+            const screen = document.getElementById('lesson1Screen');
             const content = document.getElementById('lesson1Content');
+            const rewardWrap = document.getElementById('lesson1RewardCenterWrap');
             const banner = document.getElementById('lesson1RewardBanner');
             const goCubeBtn = document.getElementById('lesson1GoCubeBtn');
 
+            if (screen) {
+                screen.classList.remove('reward-mode');
+            }
             if (content) {
                 content.classList.remove('hidden-step');
             }
+            if (rewardWrap) {
+                rewardWrap.classList.remove('visible');
+            }
             if (banner) {
-                banner.classList.remove('visible', 'fading-out');
+                banner.classList.remove('visible');
             }
             if (goCubeBtn) {
                 goCubeBtn.classList.remove('visible');
@@ -1888,35 +1918,30 @@
         }
 
         function showLesson1RewardSequence() {
+            const screen = document.getElementById('lesson1Screen');
             const content = document.getElementById('lesson1Content');
+            const rewardWrap = document.getElementById('lesson1RewardCenterWrap');
             const banner = document.getElementById('lesson1RewardBanner');
             const goCubeBtn = document.getElementById('lesson1GoCubeBtn');
 
+            if (screen) {
+                screen.classList.add('reward-mode');
+            }
             if (content) {
                 content.classList.add('hidden-step');
             }
-
-            if (banner) {
-                banner.classList.remove('fading-out');
-                banner.classList.add('visible');
+            if (rewardWrap) {
+                rewardWrap.classList.add('visible');
             }
 
-            const tFadeOut = setTimeout(() => {
+            requestAnimationFrame(() => {
                 if (banner) {
-                    banner.classList.add('fading-out');
-                }
-            }, 4000);
-
-            const tHideAndShowBtn = setTimeout(() => {
-                if (banner) {
-                    banner.classList.remove('visible', 'fading-out');
+                    banner.classList.add('visible');
                 }
                 if (goCubeBtn) {
                     goCubeBtn.classList.add('visible');
                 }
-            }, 4400);
-
-            lesson1Timers.push(tFadeOut, tHideAndShowBtn);
+            });
         }
 
         function openRankVaultFromLesson1() {
