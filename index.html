@@ -788,11 +788,6 @@
             transform: scale(1);
         }
 
-        .lesson1-reward-banner.fading-out {
-            opacity: 0;
-            transform: scale(0.96);
-        }
-
         .lesson1-reward-text {
             position: relative;
             z-index: 1;
@@ -1381,6 +1376,17 @@
 
             <!-- Screen 2.2: Lesson 1 (5 Question Pages) -->
             <div class="lesson1-screen page-slide pos-right" id="lesson1Screen" style="display: none;">
+                <div class="intro-frame-box" id="lesson1ImageFrame">
+                    <img
+                        id="lesson1Illustration"
+                        src="nr_i4.webp"
+                        alt="Lesson 1 scene"
+                        class="intro-illustration"
+                        data-fallbacks='["nr_i4.png","nr_i4.jpg","nr_i4.jpeg"]'
+                        onerror="cycleImgSrc(this)"
+                    >
+                </div>
+
                 <div class="lesson1-content" id="lesson1Content">
                     <div class="lesson1-question-box">
                         <span class="lesson1-step-tag" id="lesson1StepTag">Question 1 / 5</span>
@@ -1395,11 +1401,11 @@
                 </div>
 
                 <div class="lesson1-reward-banner" id="lesson1RewardBanner">
-                    <p class="lesson1-reward-text">Congratulations! You have unlocked a new category and added several words to it!</p>
+                    <p class="lesson1-reward-text">Well done! You’ve unlocked the first category: Nature.<br>Check the memory cube to repeat the new words anytime.<br>Try it right now.</p>
                 </div>
 
                 <div class="lesson1-bottom-slot">
-                    <button class="btn-action lesson1-go-cube-btn" id="lesson1GoCubeBtn" onclick="openRankVaultFromLesson1()"><span>go to cube</span></button>
+                    <button class="btn-action lesson1-go-cube-btn" id="lesson1GoCubeBtn" onclick="openRankVaultFromLesson1()"><span>to memory cube</span></button>
                 </div>
             </div>
 
@@ -1615,7 +1621,7 @@
             "Alan left the capsule, which fell among tall trees. Luckily, he was not hurt, so he took his backpack and went deeper into the forest.",
             "Soon, he came out into an open green field and saw a huge red sky—the sun was going down toward the horizon. Alan heard the sound of the river and decided to walk down to the water.",
             "As he came closer, he saw two people—one small and one big. They looked like him, only the color of their skin was different. They also looked like each other, and Alan guessed they were a father and his little daughter.",
-            "Alan hid behind a tree so they could not see him, took a small stone cube out of his backpack—a device that could remember sounds and images—and began to listen to what they were talking about."
+            "Alan hid behind a tree so they could not see him, took a small thing out of his backpack—a memory cube that could remember words and images—and began to listen to what they  were talking about."
         ];
 
         const preloadedImageCache = new Map();
@@ -1653,7 +1659,10 @@
                 'nr_i2.jpg',
                 'nr_i3.png',
                 'nr_i3.webp',
-                'nr_i3.jpg'
+                'nr_i3.jpg',
+                'nr_i4.webp',
+                'nr_i4.png',
+                'nr_i4.jpg'
             ];
             assets.forEach(preloadSingleImage);
         }
@@ -1827,12 +1836,16 @@
             const content = document.getElementById('lesson1Content');
             const banner = document.getElementById('lesson1RewardBanner');
             const goCubeBtn = document.getElementById('lesson1GoCubeBtn');
+            const imgFrame = document.getElementById('lesson1ImageFrame');
 
+            if (imgFrame) {
+                imgFrame.style.display = '';
+            }
             if (content) {
                 content.classList.remove('hidden-step');
             }
             if (banner) {
-                banner.classList.remove('visible', 'fading-out');
+                banner.classList.remove('visible');
             }
             if (goCubeBtn) {
                 goCubeBtn.classList.remove('visible');
@@ -1891,32 +1904,21 @@
             const content = document.getElementById('lesson1Content');
             const banner = document.getElementById('lesson1RewardBanner');
             const goCubeBtn = document.getElementById('lesson1GoCubeBtn');
+            const imgFrame = document.getElementById('lesson1ImageFrame');
 
+            if (imgFrame) {
+                imgFrame.style.display = 'none';
+            }
             if (content) {
                 content.classList.add('hidden-step');
             }
 
             if (banner) {
-                banner.classList.remove('fading-out');
                 banner.classList.add('visible');
             }
-
-            const tFadeOut = setTimeout(() => {
-                if (banner) {
-                    banner.classList.add('fading-out');
-                }
-            }, 4000);
-
-            const tHideAndShowBtn = setTimeout(() => {
-                if (banner) {
-                    banner.classList.remove('visible', 'fading-out');
-                }
-                if (goCubeBtn) {
-                    goCubeBtn.classList.add('visible');
-                }
-            }, 4400);
-
-            lesson1Timers.push(tFadeOut, tHideAndShowBtn);
+            if (goCubeBtn) {
+                goCubeBtn.classList.add('visible');
+            }
         }
 
         function openRankVaultFromLesson1() {
