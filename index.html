@@ -612,13 +612,9 @@
             width: 100%;
             max-width: 368px;
             height: 100%;
-            padding: 12px 12px 10px;
+            padding: 12px 12px 12px;
             gap: 12px;
             position: relative;
-        }
-
-        .lesson1-screen.reward-mode {
-            justify-content: space-between;
         }
 
         .lesson1-content {
@@ -633,7 +629,11 @@
         }
 
         .lesson1-content.hidden-step {
-            display: none;
+            opacity: 0;
+            transform: translateY(-8px);
+            pointer-events: none;
+            position: absolute;
+            visibility: hidden;
         }
 
         .lesson1-question-box {
@@ -747,19 +747,6 @@
             background-color: rgba(187, 247, 208, 0.9);
         }
 
-        .lesson1-reward-center-wrap {
-            width: 100%;
-            flex: 1;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 12px 0;
-        }
-
-        .lesson1-reward-center-wrap.visible {
-            display: flex;
-        }
-
         .lesson1-reward-banner {
             position: relative;
             width: 100%;
@@ -770,12 +757,13 @@
             border: 2px solid var(--ink-dark);
             border-radius: 14px;
             overflow: hidden;
-            padding: 20px 18px;
+            padding: 18px 18px;
             box-shadow: 2px 3px 0px var(--ink-dark);
             text-align: center;
             opacity: 0;
             transform: scale(0.96);
             transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            display: none;
         }
 
         .lesson1-reward-banner::before {
@@ -788,6 +776,7 @@
         }
 
         .lesson1-reward-banner.visible {
+            display: block;
             opacity: 1;
             transform: scale(1);
         }
@@ -796,20 +785,15 @@
             position: relative;
             z-index: 1;
             font-size: 14px;
-            line-height: 1.52;
+            line-height: 1.5;
             font-weight: 800;
             color: var(--ink-dark);
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
         }
 
         .lesson1-bottom-slot {
             width: 100%;
             max-width: 260px;
-            min-height: 46px;
-            margin-top: auto;
-            margin-bottom: max(6px, env(safe-area-inset-bottom, 6px));
+            min-height: 44px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -820,7 +804,7 @@
             opacity: 0;
             transform: translateY(8px);
             pointer-events: none;
-            transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: opacity 0.35s ease, transform 0.35s ease;
         }
 
         .lesson1-go-cube-btn.visible {
@@ -1370,7 +1354,7 @@
                         src="nr_i4.webp"
                         alt="Alan walking toward the forest near his damaged capsule"
                         class="intro-illustration"
-                        data-fallbacks='["nr_i4.png","nr_i4.jpg","nr_i4.jpeg","nr-i4.webp","nr-i4.png","nr-i4.jpg"]'
+                        data-fallbacks='["nr_i4.png","nr_i4.jpg","nr_i4.jpeg"]'
                         onerror="cycleImgSrc(this)"
                     >
                 </div>
@@ -1392,7 +1376,7 @@
                 </div>
             </div>
 
-            <!-- Screen 2.2: Lesson 1 (5 Question Pages + Centered Reward & Bottom Button) -->
+            <!-- Screen 2.2: Lesson 1 (5 Question Pages) -->
             <div class="lesson1-screen page-slide pos-right" id="lesson1Screen" style="display: none;">
                 <div class="lesson1-content" id="lesson1Content">
                     <div class="lesson1-question-box">
@@ -1407,14 +1391,8 @@
                     </div>
                 </div>
 
-                <div class="lesson1-reward-center-wrap" id="lesson1RewardCenterWrap">
-                    <div class="lesson1-reward-banner" id="lesson1RewardBanner">
-                        <div class="lesson1-reward-text">
-                            <p>Well done! You’ve unlocked the first category: Nature.</p>
-                            <p>Check the memory cube to repeat the new words anytime.</p>
-                            <p>Try it right now.</p>
-                        </div>
-                    </div>
+                <div class="lesson1-reward-banner" id="lesson1RewardBanner">
+                    <p class="lesson1-reward-text">Well done! You’ve unlocked the first category: Nature. Check the memory cube to repeat the new words anytime. Try it right now.</p>
                 </div>
 
                 <div class="lesson1-bottom-slot">
@@ -1848,18 +1826,14 @@
 
             const screen = document.getElementById('lesson1Screen');
             const content = document.getElementById('lesson1Content');
-            const rewardWrap = document.getElementById('lesson1RewardCenterWrap');
             const banner = document.getElementById('lesson1RewardBanner');
             const goCubeBtn = document.getElementById('lesson1GoCubeBtn');
 
             if (screen) {
-                screen.classList.remove('reward-mode');
+                screen.style.justifyContent = 'space-between';
             }
             if (content) {
                 content.classList.remove('hidden-step');
-            }
-            if (rewardWrap) {
-                rewardWrap.classList.remove('visible');
             }
             if (banner) {
                 banner.classList.remove('visible');
@@ -1920,28 +1894,32 @@
         function showLesson1RewardSequence() {
             const screen = document.getElementById('lesson1Screen');
             const content = document.getElementById('lesson1Content');
-            const rewardWrap = document.getElementById('lesson1RewardCenterWrap');
             const banner = document.getElementById('lesson1RewardBanner');
             const goCubeBtn = document.getElementById('lesson1GoCubeBtn');
 
-            if (screen) {
-                screen.classList.add('reward-mode');
-            }
             if (content) {
                 content.classList.add('hidden-step');
             }
-            if (rewardWrap) {
-                rewardWrap.classList.add('visible');
+
+            if (screen) {
+                screen.style.justifyContent = 'center';
             }
 
-            requestAnimationFrame(() => {
+            if (banner) {
+                banner.classList.add('visible');
+            }
+
+            if (goCubeBtn) {
+                goCubeBtn.classList.add('visible');
+            }
+
+            if (screen) {
+                screen.style.justifyContent = 'space-between';
                 if (banner) {
-                    banner.classList.add('visible');
+                    banner.style.marginTop = 'auto';
+                    banner.style.marginBottom = 'auto';
                 }
-                if (goCubeBtn) {
-                    goCubeBtn.classList.add('visible');
-                }
-            });
+            }
         }
 
         function openRankVaultFromLesson1() {
@@ -3204,9 +3182,9 @@
 
                 bctx.strokeStyle = k % 2 === 0 ? 'rgb(154, 154, 154)' : 'rgb(84, 84, 84)';
                 bctx.lineWidth = scale;
-                bctx.beginPath();
-                bctx.moveTo(sx, sy);
-                bctx.lineTo(sx + dx, sy + dy);
+                ctx.beginPath();
+                ctx.moveTo(sx, sy);
+                ctx.lineTo(sx + dx, sy + dy);
                 bctx.stroke();
             }
         }
