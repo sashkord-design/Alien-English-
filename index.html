@@ -17,6 +17,9 @@
             --vault-base: #22183a;
             --wrong-text: #7e22ce;
             --correct-text: #15803d;
+            --cat-cube-size: clamp(265px, 74vw, 336px);
+            --inspect-cube-size: clamp(256px, 70vw, 324px);
+            --card-max-w: min(92vw, 440px);
         }
 
         * {
@@ -31,6 +34,7 @@
         html, body {
             width: 100%;
             height: 100%;
+            height: 100dvh;
             background-color: var(--vault-base);
             color: var(--ink-dark);
             overflow: hidden;
@@ -39,37 +43,33 @@
 
         .retro-board {
             position: fixed;
-            left: 0;
-            right: 0;
-            top: 0;
-            bottom: 0;
+            inset: 0;
             width: 100%;
             height: 100%;
+            height: 100dvh;
             background-color: var(--vault-base);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: max(12px, env(safe-area-inset-top)) 0 max(14px, env(safe-area-inset-bottom));
+            padding: max(12px, env(safe-area-inset-top)) 0 max(16px, env(safe-area-inset-bottom));
             overflow: hidden;
         }
 
         /* START SPLASH PAGE */
         .start-splash {
             position: fixed;
-            left: 0;
-            right: 0;
-            top: 0;
-            bottom: 0;
+            inset: 0;
             width: 100%;
             height: 100%;
+            height: 100dvh;
             z-index: 60;
             background-color: #2574a9;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: flex-end;
-            padding: 24px 20px max(22px, env(safe-area-inset-bottom));
+            padding: 24px 20px max(26px, env(safe-area-inset-bottom));
             overflow: hidden;
             transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: transform;
@@ -111,18 +111,18 @@
         .splash-start-btn {
             position: relative;
             z-index: 2;
-            min-width: 184px;
-            max-width: 260px;
+            min-width: clamp(184px, 52vw, 240px);
+            max-width: 280px;
             background-color: #fcd34d;
             background-image: url('frame.png');
             background-size: cover;
             background-position: center;
             border: 2px solid var(--ink-dark);
-            border-radius: 12px;
+            border-radius: 13px;
             overflow: hidden;
             color: var(--ink-dark);
-            padding: 12px 24px;
-            font-size: 13px;
+            padding: clamp(12px, 3.2vw, 15px) 26px;
+            font-size: clamp(13px, 3.6vw, 15px);
             font-weight: 800;
             letter-spacing: 0.05em;
             text-transform: uppercase;
@@ -164,6 +164,7 @@
             inset: 0;
             width: 100%;
             height: 100%;
+            height: 100dvh;
             z-index: 80;
             background-color: #05060a;
             display: none;
@@ -176,21 +177,10 @@
             will-change: opacity;
         }
 
-        .prologue-curtain.curtain-visible {
-            opacity: 1;
-        }
-
-        .prologue-curtain.curtain-exit {
-            transition: opacity 3s ease-in-out;
-        }
-
-        .prologue-curtain.chapter-fade-in {
-            transition: opacity 1.5s ease-in-out;
-        }
-
-        .prologue-curtain.chapter-fade-out {
-            transition: opacity 1.5s ease-in-out;
-        }
+        .prologue-curtain.curtain-visible { opacity: 1; }
+        .prologue-curtain.curtain-exit { transition: opacity 3s ease-in-out; }
+        .prologue-curtain.chapter-fade-in { transition: opacity 1.5s ease-in-out; }
+        .prologue-curtain.chapter-fade-out { transition: opacity 1.5s ease-in-out; }
 
         .prologue-title-card {
             position: relative;
@@ -232,15 +222,15 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            max-width: min(88vw, 360px);
+            gap: clamp(10px, 2.8vw, 14px);
+            max-width: min(88vw, 400px);
         }
 
         .cutout-title-img {
             display: block;
-            max-height: 68px;
+            max-height: clamp(64px, 17vw, 84px);
             width: auto;
-            max-width: min(78vw, 290px);
+            max-width: min(76vw, 310px);
             object-fit: contain;
             user-select: none;
             -webkit-user-drag: none;
@@ -249,22 +239,19 @@
 
         .cutout-num-img {
             display: block;
-            max-height: 70px;
+            max-height: clamp(66px, 17.5vw, 86px);
             width: auto;
-            max-width: 72px;
+            max-width: clamp(68px, 18vw, 88px);
             object-fit: contain;
             user-select: none;
             -webkit-user-drag: none;
             filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
         }
 
-        /* Background layers */
+        /* Background layers - Oversized to avoid edge gaps on tall screens */
         .bg-layer {
             position: fixed;
-            left: -14px;
-            right: -14px;
-            top: -14px;
-            bottom: -14px;
+            inset: -24px;
             width: auto;
             height: auto;
             background-color: var(--vault-base);
@@ -329,7 +316,7 @@
         /* Directional page transitions */
         .page-slide {
             position: absolute;
-            left: 0; right: 0; top: 0; bottom: 0;
+            inset: 0;
             margin: auto;
             width: 100%;
             height: 100%;
@@ -346,26 +333,26 @@
         /* INTRO SCREEN & STORY FRAME LAYOUT */
         .intro-screen {
             width: 100%;
-            max-width: 368px;
+            max-width: var(--card-max-w);
             height: 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
-            padding: 2px 12px 4px;
+            gap: clamp(10px, 2vh, 16px);
+            padding: 4px 10px 6px;
         }
 
         .intro-frame-box {
             width: 100%;
-            height: 33%;
+            height: 35%;
             min-height: 168px;
-            max-height: 290px;
+            max-height: 330px;
             background-image: url('frame.png');
             background-size: cover;
             background-position: center;
             border: 2px solid var(--ink-dark);
-            border-radius: 14px;
+            border-radius: 15px;
             overflow: hidden;
             box-shadow: 2px 3px 0px var(--ink-dark);
             flex-shrink: 0;
@@ -384,16 +371,16 @@
 
         .narrative-box {
             width: 100%;
-            height: 42%;
-            min-height: 185px;
-            max-height: 350px;
+            height: 43%;
+            min-height: 190px;
+            max-height: 390px;
             background-image: url('frame.png');
             background-size: cover;
             background-position: center;
             border: 2px solid var(--ink-dark);
-            border-radius: 14px;
+            border-radius: 15px;
             overflow: hidden;
-            padding: 14px 16px 8px;
+            padding: clamp(14px, 3.8vw, 20px) clamp(16px, 4.2vw, 22px) 10px;
             box-shadow: 2px 3px 0px var(--ink-dark);
             display: flex;
             flex-direction: column;
@@ -410,8 +397,8 @@
 
         .narrative-text {
             width: 100%;
-            font-size: 13px;
-            line-height: 1.48;
+            font-size: clamp(13.5px, 3.85vw, 16px);
+            line-height: 1.5;
             color: var(--ink-dark);
             font-weight: 500;
             text-align: justify;
@@ -422,19 +409,19 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 14px;
-            padding-top: 4px;
+            gap: 16px;
+            padding-top: 6px;
             flex-shrink: 0;
         }
 
         .mini-text-arrow {
-            width: 26px;
-            height: 22px;
+            width: 30px;
+            height: 26px;
             border: none;
             background: transparent;
             box-shadow: none;
             color: var(--ink-dark);
-            font-size: 16px;
+            font-size: clamp(17px, 4.6vw, 20px);
             font-weight: 800;
             line-height: 1;
             cursor: pointer;
@@ -448,7 +435,7 @@
         .mini-text-arrow:disabled { opacity: 0.28; cursor: default; }
 
         .narrative-page-indicator {
-            font-size: 11px;
+            font-size: clamp(11.5px, 3.2vw, 13px);
             font-weight: 800;
             color: var(--ink-dark);
             letter-spacing: 0.04em;
@@ -462,24 +449,24 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 2px 0 2px;
+            padding: 2px 0 4px;
             flex-shrink: 0;
         }
 
         .enter-lesson-btn {
             position: relative;
             width: 100%;
-            max-width: 260px;
+            max-width: min(74vw, 300px);
             background-color: #fcd34d;
             background-image: url('frame.png');
             background-size: cover;
             background-position: center;
             border: 2px solid var(--ink-dark);
-            border-radius: 12px;
+            border-radius: 13px;
             overflow: hidden;
             color: var(--ink-dark);
-            padding: 11px 18px;
-            font-size: 12px;
+            padding: clamp(11px, 3vw, 14px) 20px;
+            font-size: clamp(12px, 3.4vw, 14px);
             font-weight: 800;
             letter-spacing: 0.05em;
             text-transform: uppercase;
@@ -508,24 +495,24 @@
         /* WORD / SCENE PAGE WITH PROLOGUE FRAME STRUCTURE */
         .scan-workspace {
             width: 100%;
-            max-width: 368px;
+            max-width: var(--card-max-w);
             height: 100%;
             display: none;
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
-            padding: 2px 12px 4px;
+            gap: clamp(10px, 2vh, 16px);
+            padding: 4px 10px 6px;
         }
 
         .scan-bottom-actions {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
+            gap: clamp(10px, 2.8vw, 14px);
             width: 100%;
-            max-width: 280px;
+            max-width: min(82vw, 330px);
             flex-shrink: 0;
-            padding: 2px 0 2px;
+            padding: 2px 0 4px;
         }
 
         .btn-action {
@@ -535,11 +522,11 @@
             background-size: cover;
             background-position: center;
             border: 2px solid var(--ink-dark);
-            border-radius: 12px;
+            border-radius: 13px;
             overflow: hidden;
             color: var(--ink-dark);
-            padding: 10px 10px;
-            font-size: 11.5px;
+            padding: clamp(11px, 3vw, 14px) 12px;
+            font-size: clamp(11.5px, 3.2vw, 13.5px);
             font-weight: 800;
             letter-spacing: 0.04em;
             text-transform: uppercase;
@@ -571,14 +558,14 @@
         /* LESSON 1 */
         .lesson1-screen {
             width: 100%;
-            max-width: 368px;
+            max-width: var(--card-max-w);
             height: 100%;
             display: none;
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
-            padding: 8px 12px 8px;
+            gap: 12px;
+            padding: 8px 10px 8px;
             position: relative;
         }
 
@@ -598,7 +585,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 12px;
+            gap: clamp(12px, 2vh, 18px);
             transition: opacity 0.35s ease, transform 0.35s ease;
         }
 
@@ -612,21 +599,21 @@
         .lesson1-question-box {
             position: relative;
             width: 100%;
-            min-height: 92px;
+            min-height: clamp(98px, 14vh, 128px);
             background-color: #f8fafc;
             background-image: url('frame.png');
             background-size: cover;
             background-position: center;
             border: 2px solid var(--ink-dark);
-            border-radius: 14px;
+            border-radius: 15px;
             overflow: hidden;
-            padding: 14px 16px;
+            padding: clamp(16px, 4vw, 22px) clamp(16px, 4.5vw, 24px);
             box-shadow: 2px 3px 0px var(--ink-dark);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            gap: 8px;
         }
 
         .lesson1-question-box::before {
@@ -641,7 +628,7 @@
         .lesson1-step-tag {
             position: relative;
             z-index: 1;
-            font-size: 10.5px;
+            font-size: clamp(10.5px, 2.9vw, 12px);
             font-weight: 800;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -651,7 +638,7 @@
         .lesson1-question-text {
             position: relative;
             z-index: 1;
-            font-size: 14px;
+            font-size: clamp(14.5px, 4.1vw, 17px);
             line-height: 1.45;
             font-weight: 700;
             color: var(--ink-dark);
@@ -662,24 +649,24 @@
             width: 100%;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: clamp(10px, 1.6vh, 14px);
         }
 
         .lesson1-option-box {
             position: relative;
             width: 100%;
-            min-height: 50px;
+            min-height: clamp(52px, 7.2vh, 64px);
             background-color: #fef9c3;
             background-image: url('frame.png');
             background-size: cover;
             background-position: center;
             border: 2px solid var(--ink-dark);
-            border-radius: 12px;
+            border-radius: 13px;
             overflow: hidden;
-            padding: 11px 16px;
+            padding: clamp(12px, 3.2vw, 16px) clamp(16px, 4.2vw, 20px);
             box-shadow: 2px 2px 0px var(--ink-dark);
             color: var(--ink-dark);
-            font-size: 13px;
+            font-size: clamp(13.5px, 3.8vw, 16px);
             font-weight: 700;
             line-height: 1.35;
             text-align: left;
@@ -717,9 +704,9 @@
             background-size: cover;
             background-position: center;
             border: 2px solid var(--ink-dark);
-            border-radius: 14px;
+            border-radius: 15px;
             overflow: hidden;
-            padding: 18px 18px;
+            padding: clamp(18px, 4.8vw, 26px) 20px;
             box-shadow: 2px 3px 0px var(--ink-dark);
             text-align: center;
             opacity: 0;
@@ -746,7 +733,7 @@
         .lesson1-reward-text {
             position: relative;
             z-index: 1;
-            font-size: 14px;
+            font-size: clamp(14px, 4vw, 16.5px);
             line-height: 1.5;
             font-weight: 800;
             color: var(--ink-dark);
@@ -754,8 +741,8 @@
 
         .lesson1-bottom-slot {
             width: 100%;
-            max-width: 260px;
-            min-height: 44px;
+            max-width: min(74vw, 300px);
+            min-height: 48px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -783,7 +770,7 @@
             justify-content: space-between;
             width: 100%;
             height: 100%;
-            padding: 12px 18px 12px;
+            padding: clamp(12px, 2vh, 20px) 18px clamp(12px, 2vh, 20px);
             position: relative;
             overflow: visible;
             transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease, opacity 0.3s ease;
@@ -796,17 +783,17 @@
 
         .pink-pill-box {
             position: relative;
-            min-width: 112px;
+            min-width: clamp(118px, 34vw, 148px);
             background-color: #d9779a;
             background-image: url('frame.png');
             background-size: cover;
             background-position: center;
             border: 2px solid var(--ink-dark);
-            border-radius: 12px;
+            border-radius: 13px;
             overflow: hidden;
             color: var(--ink-dark);
-            padding: 10px 22px;
-            font-size: 11.5px;
+            padding: clamp(10px, 2.8vw, 13px) 24px;
+            font-size: clamp(11.5px, 3.2vw, 13.5px);
             font-weight: 800;
             letter-spacing: 0.05em;
             text-transform: uppercase;
@@ -846,8 +833,8 @@
 
         .category-cube-holder {
             position: relative;
-            width: 280px;
-            height: 280px;
+            width: var(--cat-cube-size);
+            height: var(--cat-cube-size);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -897,8 +884,8 @@
         }
 
         #categoryCubeCanvasHost {
-            width: 280px;
-            height: 280px;
+            width: 100%;
+            height: 100%;
             position: relative;
             z-index: 5;
             display: flex;
@@ -909,14 +896,14 @@
 
         #categoryCubeCanvasHost canvas {
             display: block;
-            width: 280px !important;
-            height: 280px !important;
+            width: 100% !important;
+            height: 100% !important;
             pointer-events: none;
         }
 
         .category-face-hit-layer {
             position: absolute;
-            inset: 44px;
+            inset: 15.7%;
             z-index: 22;
             pointer-events: none;
         }
@@ -934,11 +921,11 @@
             justify-content: center;
         }
 
-        .cat-hit-btn.cat-center { left: 50%; top: 50%; width: 116px; height: 44px; }
-        .cat-hit-btn.cat-tl { left: 25%; top: 24%; width: 88px; height: 36px; }
-        .cat-hit-btn.cat-tr { left: 75%; top: 24%; width: 88px; height: 36px; }
-        .cat-hit-btn.cat-bl { left: 25%; top: 76%; width: 88px; height: 36px; }
-        .cat-hit-btn.cat-br { left: 75%; top: 76%; width: 88px; height: 36px; }
+        .cat-hit-btn.cat-center { left: 50%; top: 50%; width: 58%; height: 23%; }
+        .cat-hit-btn.cat-tl { left: 25%; top: 24%; width: 45%; height: 19%; }
+        .cat-hit-btn.cat-tr { left: 75%; top: 24%; width: 45%; height: 19%; }
+        .cat-hit-btn.cat-bl { left: 25%; top: 76%; width: 45%; height: 19%; }
+        .cat-hit-btn.cat-br { left: 75%; top: 76%; width: 45%; height: 19%; }
 
         /* Fullscreen WebGL Stage */
         .split-webgl-stage {
@@ -966,7 +953,7 @@
             justify-content: space-between;
             width: 100%;
             height: 100%;
-            padding: 12px 0 10px;
+            padding: clamp(12px, 2vh, 20px) 0 clamp(10px, 1.8vh, 18px);
             position: relative;
             overflow: hidden;
             transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.34s ease, opacity 0.3s ease;
@@ -998,10 +985,10 @@
 
         .vault-grid {
             display: grid;
-            grid-template-columns: repeat(2, 128px);
-            grid-template-rows: repeat(2, 128px);
-            row-gap: 14px;
-            column-gap: 10px;
+            grid-template-columns: repeat(2, var(--vault-cell, 128px));
+            grid-template-rows: repeat(2, var(--vault-cell, 128px));
+            row-gap: var(--vault-row-gap, 14px);
+            column-gap: var(--vault-col-gap, 10px);
             width: max-content;
             align-items: center;
             justify-items: center;
@@ -1009,8 +996,8 @@
         }
 
         .vault-node-slot {
-            width: 128px;
-            height: 128px;
+            width: var(--vault-cell, 128px);
+            height: var(--vault-cell, 128px);
             cursor: pointer;
             flex-shrink: 0;
             display: flex;
@@ -1034,17 +1021,17 @@
         }
 
         .vault-mini-canvas {
-            width: 128px;
-            height: 128px;
+            width: 100%;
+            height: 100%;
             display: block;
         }
 
         .dual-bottom-row {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
+            gap: clamp(10px, 2.8vw, 14px);
             width: 100%;
-            max-width: 340px;
+            max-width: min(88vw, 390px);
             padding: 0 14px;
             margin-top: 8px;
             margin-bottom: 4px;
@@ -1064,8 +1051,8 @@
         .dual-bottom-row .bottom-nav-btn {
             width: 100%;
             margin: 0;
-            padding: 10px 10px;
-            font-size: 10.5px;
+            padding: clamp(11px, 3vw, 13px) 10px;
+            font-size: clamp(10.5px, 3vw, 12.5px);
         }
 
         .bottom-nav-btn {
@@ -1077,11 +1064,11 @@
             background-size: cover;
             background-position: center;
             border: 2px solid var(--ink-dark);
-            border-radius: 12px;
+            border-radius: 13px;
             overflow: hidden;
             color: var(--ink-dark);
-            padding: 10px 22px;
-            font-size: 11.5px;
+            padding: clamp(10px, 2.8vw, 13px) 24px;
+            font-size: clamp(11.5px, 3.2vw, 13.5px);
             font-weight: 800;
             letter-spacing: 0.05em;
             text-transform: uppercase;
@@ -1111,7 +1098,7 @@
         .cube-stage {
             display: none;
             position: fixed;
-            left: 0; right: 0; top: 0; bottom: 0;
+            inset: 0;
             width: 100%;
             height: 100%;
             flex-direction: column;
@@ -1126,8 +1113,8 @@
 
         .webgl-cube-holder {
             position: relative;
-            width: 264px;
-            height: 264px;
+            width: var(--inspect-cube-size);
+            height: var(--inspect-cube-size);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1136,8 +1123,8 @@
         }
 
         #threeCanvasHost {
-            width: 264px;
-            height: 264px;
+            width: 100%;
+            height: 100%;
             position: relative;
             z-index: 5;
             display: flex;
@@ -1148,14 +1135,14 @@
 
         #threeCanvasHost canvas {
             display: block;
-            width: 264px !important;
-            height: 264px !important;
+            width: 100% !important;
+            height: 100% !important;
             pointer-events: none;
         }
 
         .touch-overlay {
             position: absolute;
-            inset: 28px;
+            inset: 10.6%;
             z-index: 15;
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
@@ -1169,14 +1156,14 @@
         /* CHAPTER 1 SCREEN */
         .chapter1-screen {
             width: 100%;
-            max-width: 368px;
+            max-width: var(--card-max-w);
             height: 100%;
             display: none;
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
-            padding: 2px 12px 4px;
+            gap: 10px;
+            padding: 4px 10px 6px;
         }
 
         .chapter1-card {
@@ -1185,7 +1172,7 @@
             background-size: cover;
             background-position: center;
             border: 2px solid var(--ink-dark);
-            border-radius: 14px;
+            border-radius: 15px;
             padding: 18px 16px;
             box-shadow: 2px 3px 0px var(--ink-dark);
             text-align: center;
@@ -1439,12 +1426,46 @@
     </div>
 
     <script>
-        const VAULT_CELL_SIZE = 128;
-        const VAULT_ROW_GAP = 14;
-        const VAULT_COL_GAP = 10;
+        /* Dynamic Viewport Scaling (Reference Resolution: 375x812) */
+        function getScreenScale() {
+            const w = window.innerWidth || 375;
+            const h = window.innerHeight || 812;
+            const scaleW = w / 375;
+            const scaleH = h / 780;
+            return Math.max(0.88, Math.min(1.26, Math.min(scaleW, scaleH * 1.05)));
+        }
+
+        let UI_SCALE = getScreenScale();
+        let VAULT_CELL_SIZE = Math.round(128 * UI_SCALE);
+        let VAULT_ROW_GAP = Math.round(16 * UI_SCALE);
+        let VAULT_COL_GAP = Math.round(12 * UI_SCALE);
         const VAULT_ROWS = 2;
         const VAULT_COLS = 2;
         const CATEGORY_WORD_COUNT = 4;
+
+        function syncResponsiveMetrics() {
+            UI_SCALE = getScreenScale();
+            VAULT_CELL_SIZE = Math.round(128 * UI_SCALE);
+            VAULT_ROW_GAP = Math.round(16 * UI_SCALE);
+            VAULT_COL_GAP = Math.round(12 * UI_SCALE);
+
+            const root = document.documentElement;
+            root.style.setProperty('--vault-cell', VAULT_CELL_SIZE + 'px');
+            root.style.setProperty('--vault-row-gap', VAULT_ROW_GAP + 'px');
+            root.style.setProperty('--vault-col-gap', VAULT_COL_GAP + 'px');
+        }
+
+        syncResponsiveMetrics();
+
+        function getCategoryHolderSize() {
+            const el = document.getElementById('categoryCubeHolder');
+            return (el && el.offsetWidth) || Math.round(280 * UI_SCALE);
+        }
+
+        function getInspectHolderSize() {
+            const el = document.getElementById('cubeDepthHolder');
+            return (el && el.offsetWidth) || Math.round(264 * UI_SCALE);
+        }
 
         function cycleImgSrc(imgEl) {
             try {
@@ -2388,6 +2409,7 @@
         }
 
         function getVaultSlotWorldTargets(wordsCount = CATEGORY_WORD_COUNT) {
+            syncResponsiveMetrics();
             const scrollEl = document.getElementById('vaultScroll');
             const stageEl = document.getElementById('splitWebglStage');
             const stageW = (stageEl && stageEl.clientWidth) || window.innerWidth || 390;
@@ -2521,6 +2543,7 @@
             const dualRow = document.getElementById('vaultDualRow');
             const board = document.getElementById('retroBoard');
 
+            const catSize = getCategoryHolderSize();
             const words = getCategoryWords();
             saveCategoryWords(words);
 
@@ -2575,7 +2598,7 @@
                 const stageH = (dims && dims.h) || window.innerHeight || 844;
                 const viewH = 2 * Math.tan(fovRad * 0.5) * SPLIT_CAM_Z;
                 const pxPerWorldY = stageH / viewH;
-                const emergeScale = (280 * 0.54) / (1.98 * pxPerWorldY);
+                const emergeScale = (catSize * 0.54) / (1.98 * pxPerWorldY);
 
                 splitCubeEntries = words.map((item, idx) => {
                     const group = createWordSplitCubeGroup(item.word, idx);
@@ -2689,6 +2712,8 @@
             rankVault.style.zIndex = '3';
 
             initCategoryCube();
+            const catSize = getCategoryHolderSize();
+
             if (holder) {
                 holder.classList.remove('settled', 'assemble-fade-in', 'cube-shivering');
                 holder.classList.add('hidden-during-split');
@@ -2700,7 +2725,7 @@
             const stageH = (dims && dims.h) || window.innerHeight || 844;
             const viewH = 2 * Math.tan(fovRad * 0.5) * SPLIT_CAM_Z;
             const pxPerWorldY = stageH / viewH;
-            const fuseScale = (280 * 0.54) / (1.98 * pxPerWorldY);
+            const fuseScale = (catSize * 0.54) / (1.98 * pxPerWorldY);
 
             splitCubeEntries = words.map((item, idx) => {
                 const group = createWordSplitCubeGroup(item.word, idx);
@@ -3065,8 +3090,8 @@
                 bctx.strokeStyle = k % 2 === 0 ? 'rgb(154, 154, 154)' : 'rgb(84, 84, 84)';
                 bctx.lineWidth = scale;
                 bctx.beginPath();
-                ctx.moveTo(sx, sy);
-                ctx.lineTo(sx + dx, sy + dy);
+                bctx.moveTo(sx, sy);
+                bctx.lineTo(sx + dx, sy + dy);
                 bctx.stroke();
             }
         }
@@ -3140,7 +3165,7 @@
                 bctx.rotate(rot);
                 bctx.fillStyle = 'rgb(192, 192, 192)';
                 bctx.beginPath();
-                ctx.ellipse(0, 0, rx * 0.95, ry * 0.95, 0, 0, Math.PI * 2);
+                bctx.ellipse(0, 0, rx * 0.95, ry * 0.95, 0, 0, Math.PI * 2);
                 bctx.fill();
                 bctx.restore();
 
@@ -3378,6 +3403,8 @@
             const host = document.getElementById('categoryCubeCanvasHost');
             if (!host || typeof THREE === 'undefined') return;
 
+            const catSize = getCategoryHolderSize();
+
             if (!catRenderer) {
                 catScene = new THREE.Scene();
                 catCamera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
@@ -3385,7 +3412,7 @@
                 catCamera.lookAt(0, 0, 0);
 
                 catRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-                catRenderer.setSize(280, 280);
+                catRenderer.setSize(catSize, catSize, false);
                 catRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
                 host.innerHTML = '';
                 host.appendChild(catRenderer.domElement);
@@ -3400,6 +3427,8 @@
                 const rimLight = new THREE.DirectionalLight(0x818cf8, 0.22);
                 rimLight.position.set(-2.5, -1.5, -2);
                 catScene.add(rimLight);
+            } else {
+                catRenderer.setSize(catSize, catSize, false);
             }
 
             catTargetRotX = 0;
@@ -3477,6 +3506,7 @@
         }
 
         function renderVaultGrid(words) {
+            syncResponsiveMetrics();
             const grid = document.getElementById('vaultGrid');
             const scrollEl = document.getElementById('vaultScroll');
             disposeVaultMiniCubes();
@@ -3509,7 +3539,7 @@
                     miniCam.lookAt(0, 0, 0);
 
                     const miniRenderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-                    miniRenderer.setSize(VAULT_CELL_SIZE, VAULT_CELL_SIZE);
+                    miniRenderer.setSize(VAULT_CELL_SIZE, VAULT_CELL_SIZE, false);
                     miniRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
                     miniScene.add(new THREE.AmbientLight(0xc8cddc, 0.85));
@@ -3608,6 +3638,8 @@
             const host = document.getElementById('threeCanvasHost');
             if (!host || typeof THREE === 'undefined') return;
 
+            const inspectSize = getInspectHolderSize();
+
             if (!renderer) {
                 scene = new THREE.Scene();
                 camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
@@ -3615,7 +3647,7 @@
                 camera.lookAt(0, 0, 0);
 
                 renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-                renderer.setSize(264, 264);
+                renderer.setSize(inspectSize, inspectSize, false);
                 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
                 host.innerHTML = '';
                 host.appendChild(renderer.domElement);
@@ -3630,6 +3662,8 @@
                 const rimLight = new THREE.DirectionalLight(0x818cf8, 0.2);
                 rimLight.position.set(-2.5, -1.5, -2);
                 scene.add(rimLight);
+            } else {
+                renderer.setSize(inspectSize, inspectSize, false);
             }
 
             buildInspectionCubeMesh(wordData, cubeSeedBase);
@@ -3656,9 +3690,15 @@
         }
 
         function getMiniCubeScreenMetrics(sourceSlot) {
+            const inspectSize = getInspectHolderSize();
             const rect = sourceSlot
                 ? sourceSlot.getBoundingClientRect()
-                : { left: window.innerWidth * 0.5 - 64, top: window.innerHeight * 0.5 - 64, width: 128, height: 128 };
+                : {
+                    left: window.innerWidth * 0.5 - VAULT_CELL_SIZE * 0.5,
+                    top: window.innerHeight * 0.5 - VAULT_CELL_SIZE * 0.5,
+                    width: VAULT_CELL_SIZE,
+                    height: VAULT_CELL_SIZE
+                };
 
             const slotCenterX = rect.left + rect.width * 0.5;
             const slotCenterY = rect.top + rect.height * 0.5;
@@ -3671,7 +3711,7 @@
             const miniFov = THREE.MathUtils.degToRad(36);
             const inspFov = THREE.MathUtils.degToRad(38);
             const miniPxPerUnit = rect.height / (2 * Math.tan(miniFov * 0.5) * 5.25);
-            const inspPxPerUnit = 264 / (2 * Math.tan(inspFov * 0.5) * 5.5);
+            const inspPxPerUnit = inspectSize / (2 * Math.tan(inspFov * 0.5) * 5.5);
             const startScale = (1.96 * miniPxPerUnit) / (1.98 * inspPxPerUnit);
 
             return { dx, dy, startScale };
@@ -3721,6 +3761,7 @@
             activePickedSlot = sourceSlot || null;
             activePickedMiniEntry = vaultMiniCubes.find((m) => m.slotEl === sourceSlot) || null;
 
+            cubeStage.style.display = 'flex';
             initThreeCube(wordData, cubeSeedBase);
 
             const { dx, dy, startScale } = getMiniCubeScreenMetrics(sourceSlot);
@@ -3738,7 +3779,6 @@
             }
 
             holder.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0px) scale(${startScale.toFixed(4)})`;
-            cubeStage.style.display = 'flex';
             if (renderer && scene && camera) { renderer.render(scene, camera); }
 
             if (sourceSlot) { sourceSlot.classList.add('picked-out'); }
@@ -3864,6 +3904,18 @@
         function turnLeft() { if (isInspectTransitioning) return; targetRotX = 0; targetRotY += 90; }
         function turnRight() { if (isInspectTransitioning) return; targetRotX = 0; targetRotY -= 90; }
         function turnBack() { if (isInspectTransitioning) return; targetRotX = 0; targetRotY += 180; }
+
+        window.addEventListener('resize', () => {
+            syncResponsiveMetrics();
+            if (catRenderer && document.getElementById('rankVault').style.display === 'flex') {
+                const catSize = getCategoryHolderSize();
+                catRenderer.setSize(catSize, catSize, false);
+            }
+            if (renderer && document.getElementById('cubeStage').style.display === 'flex') {
+                const inspectSize = getInspectHolderSize();
+                renderer.setSize(inspectSize, inspectSize, false);
+            }
+        });
 
         preloadAllAssets();
         updateNarrativeView();
