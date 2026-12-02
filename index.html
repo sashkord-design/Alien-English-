@@ -17,8 +17,8 @@
             --vault-base: #22183a;
             --wrong-text: #7e22ce;
             --correct-text: #15803d;
-            --cat-cube-size: clamp(265px, 74vw, 336px);
-            --inspect-cube-size: clamp(256px, 70vw, 324px);
+            --cat-cube-size: clamp(275px, 76vw, 356px);
+            --inspect-cube-size: clamp(264px, 72vw, 344px);
             --card-max-w: min(92vw, 440px);
         }
 
@@ -52,7 +52,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: max(12px, env(safe-area-inset-top)) 0 max(16px, env(safe-area-inset-bottom));
+            padding: max(10px, env(safe-area-inset-top)) 0 max(14px, env(safe-area-inset-bottom));
             overflow: hidden;
         }
 
@@ -111,8 +111,8 @@
         .splash-start-btn {
             position: relative;
             z-index: 2;
-            min-width: clamp(184px, 52vw, 240px);
-            max-width: 280px;
+            min-width: 184px;
+            max-width: 260px;
             background-color: #fcd34d;
             background-image: url('frame.png');
             background-size: cover;
@@ -121,11 +121,12 @@
             border-radius: 13px;
             overflow: hidden;
             color: var(--ink-dark);
-            padding: clamp(12px, 3.2vw, 15px) 26px;
-            font-size: clamp(13px, 3.6vw, 15px);
+            padding: 13px 26px;
+            font-size: 14px;
             font-weight: 800;
             letter-spacing: 0.05em;
             text-transform: uppercase;
+            white-space: nowrap;
             cursor: pointer;
             box-shadow: 2px 2px 0px var(--ink-dark);
             animation: splash-levitate 3.2s ease-in-out infinite;
@@ -222,13 +223,13 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: clamp(10px, 2.8vw, 14px);
+            gap: 12px;
             max-width: min(88vw, 400px);
         }
 
         .cutout-title-img {
             display: block;
-            max-height: clamp(64px, 17vw, 84px);
+            max-height: clamp(64px, 16vw, 84px);
             width: auto;
             max-width: min(76vw, 310px);
             object-fit: contain;
@@ -239,16 +240,16 @@
 
         .cutout-num-img {
             display: block;
-            max-height: clamp(66px, 17.5vw, 86px);
+            max-height: clamp(66px, 16.5vw, 86px);
             width: auto;
-            max-width: clamp(68px, 18vw, 88px);
+            max-width: 88px;
             object-fit: contain;
             user-select: none;
             -webkit-user-drag: none;
             filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
         }
 
-        /* Background layers - Oversized to avoid edge gaps on tall screens */
+        /* Background layers */
         .bg-layer {
             position: fixed;
             inset: -24px;
@@ -339,14 +340,14 @@
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
-            gap: clamp(10px, 2vh, 16px);
-            padding: 4px 10px 6px;
+            gap: 12px;
+            padding: 4px 12px 6px;
         }
 
         .intro-frame-box {
             width: 100%;
-            height: 35%;
-            min-height: 168px;
+            flex: 0.85;
+            min-height: 165px;
             max-height: 330px;
             background-image: url('frame.png');
             background-size: cover;
@@ -355,7 +356,7 @@
             border-radius: 15px;
             overflow: hidden;
             box-shadow: 2px 3px 0px var(--ink-dark);
-            flex-shrink: 0;
+            flex-shrink: 1;
         }
 
         .intro-illustration {
@@ -371,21 +372,21 @@
 
         .narrative-box {
             width: 100%;
-            height: 43%;
-            min-height: 190px;
-            max-height: 390px;
+            flex: 1.15;
+            min-height: 195px;
+            max-height: 410px;
             background-image: url('frame.png');
             background-size: cover;
             background-position: center;
             border: 2px solid var(--ink-dark);
             border-radius: 15px;
             overflow: hidden;
-            padding: clamp(14px, 3.8vw, 20px) clamp(16px, 4.2vw, 22px) 10px;
+            padding: 14px 18px 10px;
             box-shadow: 2px 3px 0px var(--ink-dark);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            flex-shrink: 0;
+            flex-shrink: 1;
         }
 
         .narrative-body {
@@ -393,16 +394,16 @@
             display: flex;
             align-items: center;
             overflow-y: auto;
+            padding: 2px 0;
         }
 
         .narrative-text {
             width: 100%;
-            font-size: clamp(13.5px, 3.85vw, 16px);
-            line-height: 1.5;
+            font-size: clamp(13.5px, 3.5vw, 15.5px);
+            line-height: 1.46;
             color: var(--ink-dark);
             font-weight: 500;
-            text-align: justify;
-            text-align-last: left;
+            text-align: left;
         }
 
         .narrative-pager {
@@ -421,7 +422,7 @@
             background: transparent;
             box-shadow: none;
             color: var(--ink-dark);
-            font-size: clamp(17px, 4.6vw, 20px);
+            font-size: 19px;
             font-weight: 800;
             line-height: 1;
             cursor: pointer;
@@ -435,11 +436,11 @@
         .mini-text-arrow:disabled { opacity: 0.28; cursor: default; }
 
         .narrative-page-indicator {
-            font-size: clamp(11.5px, 3.2vw, 13px);
+            font-size: 12.5px;
             font-weight: 800;
             color: var(--ink-dark);
             letter-spacing: 0.04em;
-            min-width: 28px;
+            min-width: 24px;
             text-align: center;
         }
 
@@ -456,7 +457,7 @@
         .enter-lesson-btn {
             position: relative;
             width: 100%;
-            max-width: min(74vw, 300px);
+            max-width: 280px;
             background-color: #fcd34d;
             background-image: url('frame.png');
             background-size: cover;
@@ -465,11 +466,12 @@
             border-radius: 13px;
             overflow: hidden;
             color: var(--ink-dark);
-            padding: clamp(11px, 3vw, 14px) 20px;
-            font-size: clamp(12px, 3.4vw, 14px);
+            padding: 12px 18px;
+            font-size: 13px;
             font-weight: 800;
             letter-spacing: 0.05em;
             text-transform: uppercase;
+            white-space: nowrap;
             cursor: pointer;
             box-shadow: 2px 2px 0px var(--ink-dark);
             transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.2s ease;
@@ -501,16 +503,16 @@
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
-            gap: clamp(10px, 2vh, 16px);
-            padding: 4px 10px 6px;
+            gap: 12px;
+            padding: 4px 12px 6px;
         }
 
         .scan-bottom-actions {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: clamp(10px, 2.8vw, 14px);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
             width: 100%;
-            max-width: min(82vw, 330px);
+            max-width: 340px;
             flex-shrink: 0;
             padding: 2px 0 4px;
         }
@@ -525,11 +527,12 @@
             border-radius: 13px;
             overflow: hidden;
             color: var(--ink-dark);
-            padding: clamp(11px, 3vw, 14px) 12px;
-            font-size: clamp(11.5px, 3.2vw, 13.5px);
+            padding: 12px 10px;
+            font-size: clamp(11px, 3vw, 12.5px);
             font-weight: 800;
             letter-spacing: 0.04em;
             text-transform: uppercase;
+            white-space: nowrap;
             cursor: pointer;
             width: 100%;
             box-shadow: 2px 2px 0px var(--ink-dark);
@@ -565,7 +568,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            padding: 8px 10px 8px;
+            padding: 8px 12px 8px;
             position: relative;
         }
 
@@ -585,7 +588,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: clamp(12px, 2vh, 18px);
+            gap: 14px;
             transition: opacity 0.35s ease, transform 0.35s ease;
         }
 
@@ -599,7 +602,7 @@
         .lesson1-question-box {
             position: relative;
             width: 100%;
-            min-height: clamp(98px, 14vh, 128px);
+            min-height: 104px;
             background-color: #f8fafc;
             background-image: url('frame.png');
             background-size: cover;
@@ -607,7 +610,7 @@
             border: 2px solid var(--ink-dark);
             border-radius: 15px;
             overflow: hidden;
-            padding: clamp(16px, 4vw, 22px) clamp(16px, 4.5vw, 24px);
+            padding: 18px 20px;
             box-shadow: 2px 3px 0px var(--ink-dark);
             display: flex;
             flex-direction: column;
@@ -628,7 +631,7 @@
         .lesson1-step-tag {
             position: relative;
             z-index: 1;
-            font-size: clamp(10.5px, 2.9vw, 12px);
+            font-size: 11px;
             font-weight: 800;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -638,8 +641,8 @@
         .lesson1-question-text {
             position: relative;
             z-index: 1;
-            font-size: clamp(14.5px, 4.1vw, 17px);
-            line-height: 1.45;
+            font-size: clamp(14.5px, 3.8vw, 16.5px);
+            line-height: 1.42;
             font-weight: 700;
             color: var(--ink-dark);
             text-align: center;
@@ -649,13 +652,13 @@
             width: 100%;
             display: flex;
             flex-direction: column;
-            gap: clamp(10px, 1.6vh, 14px);
+            gap: 12px;
         }
 
         .lesson1-option-box {
             position: relative;
             width: 100%;
-            min-height: clamp(52px, 7.2vh, 64px);
+            min-height: 54px;
             background-color: #fef9c3;
             background-image: url('frame.png');
             background-size: cover;
@@ -663,10 +666,10 @@
             border: 2px solid var(--ink-dark);
             border-radius: 13px;
             overflow: hidden;
-            padding: clamp(12px, 3.2vw, 16px) clamp(16px, 4.2vw, 20px);
+            padding: 14px 18px;
             box-shadow: 2px 2px 0px var(--ink-dark);
             color: var(--ink-dark);
-            font-size: clamp(13.5px, 3.8vw, 16px);
+            font-size: clamp(14px, 3.6vw, 15.5px);
             font-weight: 700;
             line-height: 1.35;
             text-align: left;
@@ -706,7 +709,7 @@
             border: 2px solid var(--ink-dark);
             border-radius: 15px;
             overflow: hidden;
-            padding: clamp(18px, 4.8vw, 26px) 20px;
+            padding: 22px 20px;
             box-shadow: 2px 3px 0px var(--ink-dark);
             text-align: center;
             opacity: 0;
@@ -733,7 +736,7 @@
         .lesson1-reward-text {
             position: relative;
             z-index: 1;
-            font-size: clamp(14px, 4vw, 16.5px);
+            font-size: clamp(14px, 3.8vw, 16px);
             line-height: 1.5;
             font-weight: 800;
             color: var(--ink-dark);
@@ -741,8 +744,8 @@
 
         .lesson1-bottom-slot {
             width: 100%;
-            max-width: min(74vw, 300px);
-            min-height: 48px;
+            max-width: 280px;
+            min-height: 46px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -770,7 +773,7 @@
             justify-content: space-between;
             width: 100%;
             height: 100%;
-            padding: clamp(12px, 2vh, 20px) 18px clamp(12px, 2vh, 20px);
+            padding: 12px 16px 12px;
             position: relative;
             overflow: visible;
             transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease, opacity 0.3s ease;
@@ -783,7 +786,7 @@
 
         .pink-pill-box {
             position: relative;
-            min-width: clamp(118px, 34vw, 148px);
+            min-width: 124px;
             background-color: #d9779a;
             background-image: url('frame.png');
             background-size: cover;
@@ -792,8 +795,8 @@
             border-radius: 13px;
             overflow: hidden;
             color: var(--ink-dark);
-            padding: clamp(10px, 2.8vw, 13px) 24px;
-            font-size: clamp(11.5px, 3.2vw, 13.5px);
+            padding: 11px 22px;
+            font-size: 12.5px;
             font-weight: 800;
             letter-spacing: 0.05em;
             text-transform: uppercase;
@@ -953,7 +956,7 @@
             justify-content: space-between;
             width: 100%;
             height: 100%;
-            padding: clamp(12px, 2vh, 20px) 0 clamp(10px, 1.8vh, 18px);
+            padding: 12px 0 12px;
             position: relative;
             overflow: hidden;
             transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.34s ease, opacity 0.3s ease;
@@ -987,8 +990,8 @@
             display: grid;
             grid-template-columns: repeat(2, var(--vault-cell, 128px));
             grid-template-rows: repeat(2, var(--vault-cell, 128px));
-            row-gap: var(--vault-row-gap, 14px);
-            column-gap: var(--vault-col-gap, 10px);
+            row-gap: var(--vault-row-gap, 16px);
+            column-gap: var(--vault-col-gap, 12px);
             width: max-content;
             align-items: center;
             justify-items: center;
@@ -1028,10 +1031,10 @@
 
         .dual-bottom-row {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: clamp(10px, 2.8vw, 14px);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
             width: 100%;
-            max-width: min(88vw, 390px);
+            max-width: 390px;
             padding: 0 14px;
             margin-top: 8px;
             margin-bottom: 4px;
@@ -1051,8 +1054,8 @@
         .dual-bottom-row .bottom-nav-btn {
             width: 100%;
             margin: 0;
-            padding: clamp(11px, 3vw, 13px) 10px;
-            font-size: clamp(10.5px, 3vw, 12.5px);
+            padding: 12px 8px;
+            font-size: clamp(10.5px, 2.8vw, 12px);
         }
 
         .bottom-nav-btn {
@@ -1067,8 +1070,8 @@
             border-radius: 13px;
             overflow: hidden;
             color: var(--ink-dark);
-            padding: clamp(10px, 2.8vw, 13px) 24px;
-            font-size: clamp(11.5px, 3.2vw, 13.5px);
+            padding: 11px 22px;
+            font-size: 12.5px;
             font-weight: 800;
             letter-spacing: 0.05em;
             text-transform: uppercase;
@@ -1163,7 +1166,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            padding: 4px 10px 6px;
+            padding: 4px 12px 6px;
         }
 
         .chapter1-card {
@@ -1426,13 +1429,13 @@
     </div>
 
     <script>
-        /* Dynamic Viewport Scaling (Reference Resolution: 375x812) */
+        /* Dynamic Viewport Scaling (Reference Resolution: 375x760) */
         function getScreenScale() {
             const w = window.innerWidth || 375;
-            const h = window.innerHeight || 812;
+            const h = window.innerHeight || 760;
             const scaleW = w / 375;
-            const scaleH = h / 780;
-            return Math.max(0.88, Math.min(1.26, Math.min(scaleW, scaleH * 1.05)));
+            const scaleH = h / 760;
+            return Math.max(0.96, Math.min(1.38, Math.min(scaleW * 1.03, scaleH * 1.06)));
         }
 
         let UI_SCALE = getScreenScale();
@@ -1459,12 +1462,12 @@
 
         function getCategoryHolderSize() {
             const el = document.getElementById('categoryCubeHolder');
-            return (el && el.offsetWidth) || Math.round(280 * UI_SCALE);
+            return (el && el.offsetWidth) || Math.round(290 * UI_SCALE);
         }
 
         function getInspectHolderSize() {
             const el = document.getElementById('cubeDepthHolder');
-            return (el && el.offsetWidth) || Math.round(264 * UI_SCALE);
+            return (el && el.offsetWidth) || Math.round(274 * UI_SCALE);
         }
 
         function cycleImgSrc(imgEl) {
