@@ -390,7 +390,7 @@
             border: 2px solid var(--ink-dark);
             border-radius: 15px;
             overflow: hidden;
-            padding: clamp(12px, 2.2dvh, 22px) clamp(14px, 4vw, 22px) 10px;
+            padding: 14px 18px 8px;
             box-shadow: 2px 3px 0px var(--ink-dark);
             display: flex;
             flex-direction: column;
@@ -415,13 +415,14 @@
         .narrative-text {
             width: 100%;
             margin: auto 0;
-            font-size: clamp(14.5px, 2.35dvh, 22px);
-            line-height: 1.5;
+            font-size: 16px;
+            line-height: 1.48;
             color: var(--ink-dark);
             font-weight: 500;
             text-align: justify;
             text-justify: inter-word;
-            hyphens: auto;
+            hyphens: none;
+            -webkit-hyphens: none;
         }
 
         /* Малі / низькі екрани */
@@ -437,7 +438,7 @@
             }
 
             .narrative-text {
-                font-size: clamp(12px, 2.05dvh, 13.8px);
+                font-size: 13px;
                 line-height: 1.33;
             }
 
@@ -451,16 +452,23 @@
             }
         }
 
-        /* Великі екрани смартфонів: помітно збільшений шрифт, щоб заповнити рамку під картинкою */
+        /* Великі екрани смартфонів: прямий збільшений розмір шрифту */
         @media (min-width: 380px) and (min-height: 740px) {
             .narrative-box {
-                padding: 18px 20px 10px;
+                padding: 16px 18px 8px;
             }
 
             .narrative-text {
-                font-size: clamp(28px, 4.1dvh, 38px);
-                line-height: 1.48;
-                font-weight: 600;
+                font-size: 31px !important;
+                line-height: 1.42 !important;
+                font-weight: 600 !important;
+            }
+        }
+
+        @media (min-width: 410px) and (min-height: 860px) {
+            .narrative-text {
+                font-size: 34px !important;
+                line-height: 1.44 !important;
             }
         }
 
@@ -468,7 +476,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: clamp(16px, 4vw, 24px);
+            gap: 20px;
             padding-top: 6px;
             flex-shrink: 0;
         }
@@ -480,7 +488,7 @@
             background: transparent;
             box-shadow: none;
             color: var(--ink-dark);
-            font-size: clamp(20px, 2.8dvh, 26px);
+            font-size: 24px;
             font-weight: 800;
             line-height: 1;
             cursor: pointer;
@@ -494,7 +502,7 @@
         .mini-text-arrow:disabled { opacity: 0.28; cursor: default; }
 
         .narrative-page-indicator {
-            font-size: clamp(13.5px, 1.9dvh, 18px);
+            font-size: 16px;
             font-weight: 800;
             color: var(--ink-dark);
             letter-spacing: 0.04em;
@@ -3152,7 +3160,7 @@
 
                 bctx.strokeStyle = k % 2 === 0 ? 'rgb(154, 154, 154)' : 'rgb(84, 84, 84)';
                 bctx.lineWidth = scale;
-                bctx.beginPath();
+                ctx.beginPath();
                 ctx.moveTo(sx, sy);
                 ctx.lineTo(sx + dx, sy + dy);
                 bctx.stroke();
