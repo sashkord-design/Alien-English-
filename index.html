@@ -354,6 +354,7 @@
             padding: 4px 12px 6px;
         }
 
+        /* Фіксований формат 3:2 без обрізання на всіх екранах */
         .intro-frame-box {
             width: 100%;
             aspect-ratio: 3 / 2;
@@ -389,7 +390,7 @@
             border: 2px solid var(--ink-dark);
             border-radius: 15px;
             overflow: hidden;
-            padding: clamp(12px, 2.2dvh, 24px) clamp(14px, 4.2vw, 24px) 10px;
+            padding: clamp(12px, 2.2dvh, 22px) clamp(14px, 4vw, 22px) 10px;
             box-shadow: 2px 3px 0px var(--ink-dark);
             display: flex;
             flex-direction: column;
@@ -410,6 +411,7 @@
             display: none;
         }
 
+        /* Базовий / малий екран: залишаємо як є */
         .narrative-text {
             width: 100%;
             margin: auto 0;
@@ -422,7 +424,7 @@
             hyphens: auto;
         }
 
-        /* Компактне підлаштування для маленьких або низьких екранів (зі збереженням картинки 3:2) */
+        /* Малі / низькі екрани */
         @media (max-width: 375px), (max-height: 730px) {
             .intro-screen,
             .scan-workspace {
@@ -449,22 +451,29 @@
             }
         }
 
-        /* Великі смартфони: значно більший, виразний шрифт, щоб заповнити рамку */
-        @media (min-height: 800px) and (min-width: 390px) {
+        /* Великі смартфони: значно більший шрифт, щоб заповнити простір у рамці */
+        @media (min-height: 780px) and (min-width: 390px) {
             .narrative-box {
-                padding: 22px 22px 12px;
+                padding: 16px 20px 10px;
             }
 
             .narrative-text {
-                font-size: clamp(21px, 2.85dvh, 27px);
-                line-height: 1.56;
+                font-size: clamp(24px, 3.25dvh, 31px);
+                line-height: 1.44;
+                font-weight: 600;
             }
         }
 
-        @media (min-height: 890px) and (min-width: 410px) {
+        /* Дуже високі великі смартфони (як на 01_2.jpg) */
+        @media (min-height: 880px) and (min-width: 410px) {
+            .narrative-box {
+                padding: 18px 22px 12px;
+            }
+
             .narrative-text {
-                font-size: clamp(23.5px, 3dvh, 29px);
-                line-height: 1.58;
+                font-size: clamp(27px, 3.55dvh, 34px);
+                line-height: 1.46;
+                font-weight: 600;
             }
         }
 
