@@ -460,17 +460,9 @@
             }
 
             .narrative-text {
-                font-size: 34px !important;
-                line-height: 1.42 !important;
+                font-size: 24px !important;
+                line-height: 1.4 !important;
                 font-weight: 600 !important;
-            }
-        }
-
-        @media (min-height: 840px) and (min-width: 380px),
-               (display-mode: standalone) and (min-height: 840px) {
-            .narrative-text {
-                font-size: 37px !important;
-                line-height: 1.44 !important;
             }
         }
 
@@ -2072,38 +2064,6 @@
             });
         }
 
-        function fitLargeNarrativeText(textEl) {
-            if (!textEl) return;
-            const isLargeScreen = window.matchMedia(
-                '((min-height: 700px) and (min-width: 350px)), (display-mode: standalone) and (min-height: 700px)'
-            ).matches;
-            if (!isLargeScreen) return;
-
-            const body = textEl.parentElement;
-            if (!body || body.clientHeight === 0) return;
-            const tallScreen = window.matchMedia(
-                '((min-height: 840px) and (min-width: 380px)), (display-mode: standalone) and (min-height: 840px)'
-            ).matches;
-            const preferredSize = tallScreen ? 37 : 34;
-            const lineHeight = tallScreen ? 1.44 : 1.42;
-            const verticalReserve = 12;
-
-            textEl.style.setProperty('font-size', `${preferredSize}px`, 'important');
-            textEl.style.setProperty('line-height', String(lineHeight), 'important');
-            while (textEl.scrollHeight > body.clientHeight - verticalReserve && parseFloat(getComputedStyle(textEl).fontSize) > 12) {
-                const currentSize = parseFloat(getComputedStyle(textEl).fontSize);
-                textEl.style.setProperty('font-size', `${currentSize - 1}px`, 'important');
-            }
-        }
-
-        function fitVisibleNarrativeText() {
-            document.querySelectorAll('.narrative-text').forEach(fitLargeNarrativeText);
-        }
-
-        window.addEventListener('resize', () => requestAnimationFrame(fitVisibleNarrativeText));
-        const narrativeResizeObserver = new ResizeObserver(() => requestAnimationFrame(fitVisibleNarrativeText));
-        document.querySelectorAll('.narrative-body').forEach(body => narrativeResizeObserver.observe(body));
-
         function updateNarrativeView() {
             const textEl = document.getElementById('narrativeText');
             const imgEl = document.getElementById('introIllustration');
@@ -2117,10 +2077,7 @@
             visitedPrologueSlides.add(narrativeIndex);
             syncChapterButtonState();
 
-            if (textEl) {
-                textEl.textContent = slide.text;
-                requestAnimationFrame(() => fitLargeNarrativeText(textEl));
-            }
+            if (textEl) textEl.textContent = slide.text;
 
             if (imgEl) {
                 const cached = preloadedImageCache.get(slide.img);
@@ -2154,10 +2111,7 @@
             const nextBtn = document.getElementById('scanNextBtn');
             const pageText = SCAN_NARRATIVE_PAGES[scanNarrativeIndex] || '';
 
-            if (textEl) {
-                textEl.textContent = pageText;
-                requestAnimationFrame(() => fitLargeNarrativeText(textEl));
-            }
+            if (textEl) textEl.textContent = pageText;
             if (indicatorEl) indicatorEl.textContent = `${scanNarrativeIndex + 1}`;
             if (prevBtn) prevBtn.disabled = scanNarrativeIndex === 0;
             if (nextBtn) nextBtn.disabled = scanNarrativeIndex === SCAN_NARRATIVE_PAGES.length - 1;
