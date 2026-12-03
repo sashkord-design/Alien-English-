@@ -451,28 +451,15 @@
             }
         }
 
-        /* Великі смартфони: значно більший шрифт, щоб заповнити простір у рамці */
-        @media (min-height: 780px) and (min-width: 390px) {
+        /* Великі екрани смартфонів: помітно збільшений шрифт, щоб заповнити рамку під картинкою */
+        @media (min-width: 380px) and (min-height: 740px) {
             .narrative-box {
-                padding: 16px 20px 10px;
+                padding: 18px 20px 10px;
             }
 
             .narrative-text {
-                font-size: clamp(24px, 3.25dvh, 31px);
-                line-height: 1.44;
-                font-weight: 600;
-            }
-        }
-
-        /* Дуже високі великі смартфони (як на 01_2.jpg) */
-        @media (min-height: 880px) and (min-width: 410px) {
-            .narrative-box {
-                padding: 18px 22px 12px;
-            }
-
-            .narrative-text {
-                font-size: clamp(27px, 3.55dvh, 34px);
-                line-height: 1.46;
+                font-size: clamp(28px, 4.1dvh, 38px);
+                line-height: 1.48;
                 font-weight: 600;
             }
         }
