@@ -17,9 +17,9 @@
             --vault-base: #22183a;
             --wrong-text: #7e22ce;
             --correct-text: #15803d;
-            --cat-cube-size: clamp(275px, 76vw, 356px);
-            --inspect-cube-size: clamp(264px, 72vw, 344px);
-            --card-max-w: min(92vw, 440px);
+            --cat-cube-size: clamp(256px, 74vw, 376px);
+            --inspect-cube-size: clamp(250px, 72vw, 364px);
+            --card-max-w: min(92vw, 450px);
         }
 
         * {
@@ -33,8 +33,8 @@
 
         html, body {
             width: 100%;
-            height: 100%;
-            height: 100dvh;
+            min-height: 100%;
+            height: calc(100dvh + 48px);
             background-color: var(--vault-base);
             color: var(--ink-dark);
             overflow: hidden;
@@ -43,33 +43,37 @@
 
         .retro-board {
             position: fixed;
-            inset: 0;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: -48px;
             width: 100%;
-            height: 100%;
-            height: 100dvh;
+            height: calc(100dvh + 48px);
             background-color: var(--vault-base);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: max(10px, env(safe-area-inset-top)) 0 max(14px, env(safe-area-inset-bottom));
+            padding: max(10px, env(safe-area-inset-top)) 0 calc(max(14px, env(safe-area-inset-bottom)) + 48px);
             overflow: hidden;
         }
 
         /* START SPLASH PAGE */
         .start-splash {
             position: fixed;
-            inset: 0;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: -48px;
             width: 100%;
-            height: 100%;
-            height: 100dvh;
+            height: calc(100dvh + 48px);
             z-index: 60;
-            background-color: #2574a9;
+            background: linear-gradient(to bottom, #1c7aa9 0%, #2d8fbe 45%, #8aa95e 76%, #4b4f58 100%);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: flex-end;
-            padding: 24px 20px max(26px, env(safe-area-inset-bottom));
+            padding: 24px 16px calc(max(26px, env(safe-area-inset-bottom)) + 48px);
             overflow: hidden;
             transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: transform;
@@ -77,11 +81,12 @@
 
         .splash-img-direct {
             position: absolute;
-            inset: 0;
+            top: 0;
+            left: 0;
             width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 42%;
+            height: calc(100dvh + 48px);
+            object-fit: contain;
+            object-position: center center;
             display: block;
             z-index: 0;
             pointer-events: none;
@@ -100,8 +105,8 @@
             inset: 0;
             background: linear-gradient(
                 to top,
-                rgba(16, 24, 39, 0.26) 0%,
-                rgba(16, 24, 39, 0.05) 18%,
+                rgba(16, 24, 39, 0.22) 0%,
+                rgba(16, 24, 39, 0.04) 20%,
                 rgba(16, 24, 39, 0) 45%
             );
             pointer-events: none;
@@ -162,10 +167,12 @@
         /* PROLOGUE & CHAPTER BLACKOUT TITLE CURTAIN */
         .prologue-curtain {
             position: fixed;
-            inset: 0;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: -48px;
             width: 100%;
-            height: 100%;
-            height: 100dvh;
+            height: calc(100dvh + 48px);
             z-index: 80;
             background-color: #05060a;
             display: none;
@@ -252,7 +259,10 @@
         /* Background layers */
         .bg-layer {
             position: fixed;
-            inset: -24px;
+            top: -24px;
+            left: -24px;
+            right: -24px;
+            bottom: -64px;
             width: auto;
             height: auto;
             background-color: var(--vault-base);
@@ -340,15 +350,15 @@
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 10px;
             padding: 4px 12px 6px;
         }
 
         .intro-frame-box {
             width: 100%;
-            flex: 0.85;
-            min-height: 165px;
-            max-height: 330px;
+            flex: 0.82;
+            min-height: 150px;
+            max-height: 320px;
             background-image: url('frame.png');
             background-size: cover;
             background-position: center;
@@ -372,16 +382,16 @@
 
         .narrative-box {
             width: 100%;
-            flex: 1.15;
-            min-height: 195px;
-            max-height: 410px;
+            flex: 1.25;
+            min-height: 205px;
+            max-height: 420px;
             background-image: url('frame.png');
             background-size: cover;
             background-position: center;
             border: 2px solid var(--ink-dark);
             border-radius: 15px;
             overflow: hidden;
-            padding: 14px 18px 10px;
+            padding: 12px 16px 8px;
             box-shadow: 2px 3px 0px var(--ink-dark);
             display: flex;
             flex-direction: column;
@@ -391,16 +401,15 @@
 
         .narrative-body {
             flex: 1;
-            display: flex;
-            align-items: center;
+            display: block;
             overflow-y: auto;
             padding: 2px 0;
         }
 
         .narrative-text {
             width: 100%;
-            font-size: clamp(13.5px, 3.5vw, 15.5px);
-            line-height: 1.46;
+            font-size: clamp(12.5px, 3.35vw, 15px);
+            line-height: 1.4;
             color: var(--ink-dark);
             font-weight: 500;
             text-align: left;
@@ -411,7 +420,7 @@
             align-items: center;
             justify-content: center;
             gap: 16px;
-            padding-top: 6px;
+            padding-top: 4px;
             flex-shrink: 0;
         }
 
@@ -503,7 +512,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 10px;
             padding: 4px 12px 6px;
         }
 
@@ -641,7 +650,7 @@
         .lesson1-question-text {
             position: relative;
             z-index: 1;
-            font-size: clamp(14.5px, 3.8vw, 16.5px);
+            font-size: clamp(14px, 3.7vw, 16.5px);
             line-height: 1.42;
             font-weight: 700;
             color: var(--ink-dark);
@@ -669,7 +678,7 @@
             padding: 14px 18px;
             box-shadow: 2px 2px 0px var(--ink-dark);
             color: var(--ink-dark);
-            font-size: clamp(14px, 3.6vw, 15.5px);
+            font-size: clamp(13.5px, 3.5vw, 15.5px);
             font-weight: 700;
             line-height: 1.35;
             text-align: left;
@@ -1429,13 +1438,15 @@
     </div>
 
     <script>
-        /* Dynamic Viewport Scaling (Reference Resolution: 375x760) */
+        /* Proportional screen scaling */
         function getScreenScale() {
             const w = window.innerWidth || 375;
             const h = window.innerHeight || 760;
-            const scaleW = w / 375;
-            const scaleH = h / 760;
-            return Math.max(0.96, Math.min(1.38, Math.min(scaleW * 1.03, scaleH * 1.06)));
+            const raw = Math.min(w / 375, h / 760);
+            if (w <= 365) {
+                return Math.max(0.95, raw);
+            }
+            return Math.min(1.42, raw * 1.12);
         }
 
         let UI_SCALE = getScreenScale();
@@ -1462,12 +1473,12 @@
 
         function getCategoryHolderSize() {
             const el = document.getElementById('categoryCubeHolder');
-            return (el && el.offsetWidth) || Math.round(290 * UI_SCALE);
+            return (el && el.offsetWidth) || Math.round(280 * UI_SCALE);
         }
 
         function getInspectHolderSize() {
             const el = document.getElementById('cubeDepthHolder');
-            return (el && el.offsetWidth) || Math.round(274 * UI_SCALE);
+            return (el && el.offsetWidth) || Math.round(270 * UI_SCALE);
         }
 
         function cycleImgSrc(imgEl) {
@@ -3093,8 +3104,8 @@
                 bctx.strokeStyle = k % 2 === 0 ? 'rgb(154, 154, 154)' : 'rgb(84, 84, 84)';
                 bctx.lineWidth = scale;
                 bctx.beginPath();
-                bctx.moveTo(sx, sy);
-                bctx.lineTo(sx + dx, sy + dy);
+                ctx.moveTo(sx, sy);
+                ctx.lineTo(sx + dx, sy + dy);
                 bctx.stroke();
             }
         }
