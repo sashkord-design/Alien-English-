@@ -357,7 +357,7 @@
         .intro-frame-box {
             width: 100%;
             flex: 0.78;
-            min-height: 150px;
+            min-height: 140px;
             max-height: min(32dvh, 320px);
             background-image: url('frame.png');
             background-size: cover;
@@ -383,7 +383,7 @@
         .narrative-box {
             width: 100%;
             flex: 1.35;
-            min-height: 215px;
+            min-height: 195px;
             max-height: min(52dvh, 520px);
             background-image: url('frame.png');
             background-size: cover;
@@ -391,7 +391,7 @@
             border: 2px solid var(--ink-dark);
             border-radius: 15px;
             overflow: hidden;
-            padding: clamp(14px, 2.2dvh, 24px) clamp(16px, 4.2vw, 24px) 10px;
+            padding: clamp(12px, 2.2dvh, 24px) clamp(14px, 4.2vw, 24px) 10px;
             box-shadow: 2px 3px 0px var(--ink-dark);
             display: flex;
             flex-direction: column;
@@ -401,15 +401,22 @@
 
         .narrative-body {
             flex: 1;
+            min-height: 0;
             display: flex;
-            align-items: center;
+            flex-direction: column;
             overflow-y: auto;
-            padding: 4px 0;
+            padding: 2px 0;
+            scrollbar-width: none;
+        }
+
+        .narrative-body::-webkit-scrollbar {
+            display: none;
         }
 
         .narrative-text {
             width: 100%;
-            font-size: clamp(14px, 2.25dvh, 22px);
+            margin: auto 0;
+            font-size: clamp(13.5px, 2.2dvh, 22px);
             line-height: 1.52;
             color: var(--ink-dark);
             font-weight: 500;
@@ -418,6 +425,40 @@
             hyphens: auto;
         }
 
+        /* Компактне підлаштування для маленьких або низьких екранів */
+        @media (max-width: 375px), (max-height: 730px) {
+            .intro-screen,
+            .scan-workspace {
+                gap: 8px;
+                padding: 3px 10px 4px;
+            }
+
+            .intro-frame-box {
+                min-height: 128px;
+                max-height: min(29dvh, 240px);
+            }
+
+            .narrative-box {
+                min-height: 185px;
+                padding: 10px 13px 6px;
+            }
+
+            .narrative-text {
+                font-size: clamp(12px, 1.88dvh, 14.2px);
+                line-height: 1.36;
+            }
+
+            .narrative-pager {
+                padding-top: 3px;
+            }
+
+            .mini-text-arrow {
+                height: 24px;
+                font-size: 18px;
+            }
+        }
+
+        /* Великі смартфони залишаються без змін */
         @media (min-height: 800px) and (min-width: 390px) {
             .narrative-text {
                 font-size: clamp(17px, 2.4dvh, 24px);
@@ -3114,8 +3155,8 @@
                 bctx.strokeStyle = k % 2 === 0 ? 'rgb(154, 154, 154)' : 'rgb(84, 84, 84)';
                 bctx.lineWidth = scale;
                 bctx.beginPath();
-                ctx.moveTo(sx, sy);
-                ctx.lineTo(sx + dx, sy + dy);
+                bctx.moveTo(sx, sy);
+                bctx.lineTo(sx + dx, sy + dy);
                 bctx.stroke();
             }
         }
