@@ -20,6 +20,8 @@
             --cat-cube-size: clamp(256px, 74vw, 376px);
             --inspect-cube-size: clamp(250px, 72vw, 364px);
             --card-max-w: min(92vw, 450px);
+            --story-font-size: 26px;
+            --story-line-height: 1.38;
         }
 
         * {
@@ -411,14 +413,14 @@
             display: none;
         }
 
-        /* Базовий / малий екран: залишаємо як є */
+        /* Єдиний розмір тексту для Prologue, Chapter 1 та всіх наступних Chapter 2, 3, 4... */
         .narrative-text {
             width: 100%;
             margin: auto 0;
-            font-size: 16px;
-            line-height: 1.48;
+            font-size: var(--story-font-size);
+            line-height: var(--story-line-height);
             color: var(--ink-dark);
-            font-weight: 500;
+            font-weight: 600;
             text-align: justify;
             text-justify: inter-word;
             hyphens: none;
@@ -427,6 +429,11 @@
 
         /* Малі / низькі екрани */
         @media (max-width: 375px), (max-height: 730px) {
+            :root {
+                --story-font-size: 16px;
+                --story-line-height: 1.35;
+            }
+
             .intro-screen,
             .scan-workspace {
                 gap: 7px;
@@ -435,11 +442,6 @@
 
             .narrative-box {
                 padding: 9px 12px 5px;
-            }
-
-            .narrative-text {
-                font-size: 13px;
-                line-height: 1.33;
             }
 
             .narrative-pager {
@@ -452,25 +454,25 @@
             }
         }
 
-        /* Великі екрани смартфонів: і у вкладці, і у встановленому на головний екран додатку */
+        /* Стандартні та великі екрани смартфонів */
         @media (min-height: 700px) and (min-width: 350px),
                (display-mode: standalone) and (min-height: 700px) {
-            .narrative-box {
-                padding: 16px 18px 8px;
+            :root {
+                --story-font-size: 26px;
+                --story-line-height: 1.38;
             }
 
-            .narrative-text {
-                font-size: 34px !important;
-                line-height: 1.42 !important;
-                font-weight: 600 !important;
+            .narrative-box {
+                padding: 15px 18px 8px;
             }
         }
 
+        /* Дуже високі екрани */
         @media (min-height: 840px) and (min-width: 380px),
                (display-mode: standalone) and (min-height: 840px) {
-            .narrative-text {
-                font-size: 37px !important;
-                line-height: 1.44 !important;
+            :root {
+                --story-font-size: 29px;
+                --story-line-height: 1.40;
             }
         }
 
@@ -1826,6 +1828,7 @@
                     el.classList.add('pos-right');
                 }
             });
+            requestAnimationFrame(fitVisibleNarrativeText);
         }
 
         function clearPrologueTimers() {
@@ -2072,27 +2075,38 @@
             });
         }
 
+        function getTargetStoryTypography() {
+            const w = window.innerWidth || 375;
+            const h = window.innerHeight || 760;
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches;
+
+            if (w <= 375 || h <= 730) {
+                return { fontSize: 16, lineHeight: 1.35 };
+            }
+            if ((h >= 840 && w >= 380) || (isStandalone && h >= 840)) {
+                return { fontSize: 29, lineHeight: 1.40 };
+            }
+            if ((h >= 700 && w >= 350) || (isStandalone && h >= 700)) {
+                return { fontSize: 26, lineHeight: 1.38 };
+            }
+            return { fontSize: 22, lineHeight: 1.36 };
+        }
+
         function fitLargeNarrativeText(textEl) {
             if (!textEl) return;
-            const isLargeScreen = window.matchMedia(
-                '((min-height: 700px) and (min-width: 350px)), (display-mode: standalone) and (min-height: 700px)'
-            ).matches;
-            if (!isLargeScreen) return;
-
+            const { fontSize, lineHeight } = getTargetStoryTypography();
             const body = textEl.parentElement;
-            if (!body || body.clientHeight === 0) return;
-            const tallScreen = window.matchMedia(
-                '((min-height: 840px) and (min-width: 380px)), (display-mode: standalone) and (min-height: 840px)'
-            ).matches;
-            const preferredSize = tallScreen ? 37 : 34;
-            const lineHeight = tallScreen ? 1.44 : 1.42;
-            const verticalReserve = 12;
 
-            textEl.style.setProperty('font-size', `${preferredSize}px`, 'important');
-            textEl.style.setProperty('line-height', String(lineHeight), 'important');
-            while (textEl.scrollHeight > body.clientHeight - verticalReserve && parseFloat(getComputedStyle(textEl).fontSize) > 12) {
-                const currentSize = parseFloat(getComputedStyle(textEl).fontSize);
-                textEl.style.setProperty('font-size', `${currentSize - 1}px`, 'important');
+            textEl.style.fontSize = `${fontSize}px`;
+            textEl.style.lineHeight = String(lineHeight);
+
+            if (!body || body.clientHeight === 0) return;
+
+            const verticalReserve = 8;
+            let currentSize = fontSize;
+            while (textEl.scrollHeight > body.clientHeight - verticalReserve && currentSize > 12) {
+                currentSize -= 1;
+                textEl.style.fontSize = `${currentSize}px`;
             }
         }
 
@@ -2119,6 +2133,7 @@
 
             if (textEl) {
                 textEl.textContent = slide.text;
+                fitLargeNarrativeText(textEl);
                 requestAnimationFrame(() => fitLargeNarrativeText(textEl));
             }
 
@@ -2156,6 +2171,7 @@
 
             if (textEl) {
                 textEl.textContent = pageText;
+                fitLargeNarrativeText(textEl);
                 requestAnimationFrame(() => fitLargeNarrativeText(textEl));
             }
             if (indicatorEl) indicatorEl.textContent = `${scanNarrativeIndex + 1}`;
@@ -2227,6 +2243,7 @@
             toEl.classList.add(direction === 'forward' ? 'pos-right' : 'pos-left');
 
             toEl.offsetHeight;
+            fitVisibleNarrativeText();
 
             requestAnimationFrame(() => {
                 fromEl.style.transition = 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)';
