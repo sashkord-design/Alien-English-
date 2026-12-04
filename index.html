@@ -17,7 +17,7 @@
             --vault-base: #22183a;
             --wrong-text: #7e22ce;
             --correct-text: #15803d;
-            --cat-cube-size: clamp(256px, 74vw, 376px);
+            --cat-cube-size: clamp(320px, 92.5vw, 470px);
             --inspect-cube-size: clamp(250px, 72vw, 364px);
             --card-max-w: min(92vw, 450px);
             --story-font-size: 26px;
@@ -420,12 +420,12 @@
             -webkit-hyphens: none;
         }
 
-        /* Малі / середні екрани смартфонів — зафіксований шрифт і пропорції куба */
+        /* Малі / середні екрани смартфонів — зафіксований шрифт і пропорції куба (+25%) */
         @media (max-width: 430px), (max-height: 780px) {
             :root {
                 --story-font-size: 14px;
                 --story-line-height: 1.28;
-                --cat-cube-size: min(62vw, 224px);
+                --cat-cube-size: min(77.5vw, 280px);
                 --inspect-cube-size: min(60vw, 218px);
             }
 
@@ -1529,9 +1529,9 @@
         function getCategoryHolderSize() {
             const el = document.getElementById('categoryCubeHolder');
             if (isSmallScreenDevice()) {
-                return Math.round(Math.min((window.innerWidth || 375) * 0.62, 224));
+                return Math.round(Math.min((window.innerWidth || 375) * 0.775, 280));
             }
-            return (el && el.offsetWidth) || Math.round(280 * UI_SCALE);
+            return (el && el.offsetWidth) || Math.round(350 * UI_SCALE);
         }
 
         function getInspectHolderSize() {
