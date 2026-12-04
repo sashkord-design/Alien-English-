@@ -404,7 +404,8 @@
             min-height: 0;
             display: flex;
             flex-direction: column;
-            overflow-y: hidden;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
             padding: 2px 0;
             scrollbar-width: none;
         }
@@ -413,7 +414,7 @@
             display: none;
         }
 
-        /* Єдиний розмір тексту для Prologue, Chapter 1 та всіх наступних Chapter 2, 3, 4... */
+        /* Єдиний фіксований розмір тексту для всіх сторінок */
         .narrative-text {
             width: 100%;
             margin: auto 0;
@@ -427,7 +428,7 @@
             -webkit-hyphens: none;
         }
 
-        /* Малі / низькі екрани — без змін */
+        /* Малі / низькі екрани — зафіксовані 16px як на 1.jpg */
         @media (max-width: 375px), (max-height: 730px) {
             :root {
                 --story-font-size: 16px;
@@ -2092,22 +2093,12 @@
             return { fontSize: 25, lineHeight: 1.36 };
         }
 
+        /* Фіксований розмір шрифту без залежності від кількості тексту */
         function fitLargeNarrativeText(textEl) {
             if (!textEl) return;
             const { fontSize, lineHeight } = getTargetStoryTypography();
-            const body = textEl.parentElement;
-
             textEl.style.fontSize = `${fontSize}px`;
             textEl.style.lineHeight = String(lineHeight);
-
-            if (!body || body.clientHeight === 0) return;
-
-            const verticalReserve = 8;
-            let currentSize = fontSize;
-            while (textEl.scrollHeight > body.clientHeight - verticalReserve && currentSize > 12) {
-                currentSize -= 1;
-                textEl.style.fontSize = `${currentSize}px`;
-            }
         }
 
         function fitVisibleNarrativeText() {
