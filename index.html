@@ -356,7 +356,6 @@
             padding: 4px 12px 6px;
         }
 
-        /* Фіксований формат 3:2 без обрізання на всіх екранах */
         .intro-frame-box {
             width: 100%;
             aspect-ratio: 3 / 2;
@@ -408,7 +407,6 @@
             padding: 0;
         }
 
-        /* Єдиний фіксований розмір тексту для всіх сторінок */
         .narrative-text {
             width: 100%;
             margin: auto 0;
@@ -422,11 +420,13 @@
             -webkit-hyphens: none;
         }
 
-        /* Малі / середні екрани смартфонів — компактний фіксований шрифт без прокрутки */
+        /* Малі / середні екрани смартфонів — зафіксований шрифт і пропорції куба */
         @media (max-width: 430px), (max-height: 780px) {
             :root {
                 --story-font-size: 14px;
                 --story-line-height: 1.28;
+                --cat-cube-size: min(62vw, 224px);
+                --inspect-cube-size: min(60vw, 218px);
             }
 
             .intro-screen,
@@ -456,7 +456,7 @@
             }
         }
 
-        /* Дуже високі великі екрани */
+        /* Великі екрани — без змін */
         @media (min-height: 860px) and (min-width: 431px) {
             :root {
                 --story-font-size: 28px;
@@ -1487,6 +1487,12 @@
     </div>
 
     <script>
+        function isSmallScreenDevice() {
+            const w = window.innerWidth || 375;
+            const h = window.innerHeight || 760;
+            return w <= 430 || h <= 780;
+        }
+
         /* Proportional screen scaling */
         function getScreenScale() {
             const w = window.innerWidth || 375;
@@ -1522,11 +1528,17 @@
 
         function getCategoryHolderSize() {
             const el = document.getElementById('categoryCubeHolder');
+            if (isSmallScreenDevice()) {
+                return Math.round(Math.min((window.innerWidth || 375) * 0.62, 224));
+            }
             return (el && el.offsetWidth) || Math.round(280 * UI_SCALE);
         }
 
         function getInspectHolderSize() {
             const el = document.getElementById('cubeDepthHolder');
+            if (isSmallScreenDevice()) {
+                return Math.round(Math.min((window.innerWidth || 375) * 0.60, 218));
+            }
             return (el && el.offsetWidth) || Math.round(270 * UI_SCALE);
         }
 
@@ -2076,7 +2088,6 @@
             return { fontSize: 26, lineHeight: 1.35 };
         }
 
-        /* Фіксований розмір шрифту без залежності від кількості тексту */
         function fitLargeNarrativeText(textEl) {
             if (!textEl) return;
             const { fontSize, lineHeight } = getTargetStoryTypography();
@@ -3191,9 +3202,9 @@
 
                 bctx.strokeStyle = k % 2 === 0 ? 'rgb(154, 154, 154)' : 'rgb(84, 84, 84)';
                 bctx.lineWidth = scale;
-                bctx.beginPath();
-                bctx.moveTo(sx, sy);
-                bctx.lineTo(sx + dx, sy + dy);
+                ctx.beginPath();
+                ctx.moveTo(sx, sy);
+                ctx.lineTo(sx + dx, sy + dy);
                 bctx.stroke();
             }
         }
