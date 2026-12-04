@@ -420,13 +420,13 @@
             -webkit-hyphens: none;
         }
 
-        /* Малі / середні екрани смартфонів — великий куб +15%, активований куб-слово +25% */
+        /* Малі / середні екрани смартфонів — активований куб-слово збільшено ще на +20% */
         @media (max-width: 430px), (max-height: 780px) {
             :root {
                 --story-font-size: 14px;
                 --story-line-height: 1.28;
                 --cat-cube-size: min(89vw, 322px);
-                --inspect-cube-size: min(75vw, 273px);
+                --inspect-cube-size: min(90vw, 328px);
             }
 
             .intro-screen,
@@ -1035,7 +1035,7 @@
             overscroll-behavior-x: contain;
             touch-action: pan-x;
             scrollbar-width: none;
-            padding: 8px 16px;
+            padding: 8px 12px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1514,18 +1514,22 @@
 
         function syncResponsiveMetrics() {
             UI_SCALE = getScreenScale();
-            VAULT_ROW_GAP = Math.round(16 * UI_SCALE);
-            VAULT_COL_GAP = Math.round(12 * UI_SCALE);
+            const w = window.innerWidth || 375;
+            const h = window.innerHeight || 760;
+            const isLargeViewport = (h > 780) || (w > 380);
 
-            if (isSmallScreenDevice()) {
+            if (!isLargeViewport) {
+                VAULT_ROW_GAP = Math.round(16 * UI_SCALE);
+                VAULT_COL_GAP = Math.round(12 * UI_SCALE);
                 VAULT_CELL_SIZE = Math.round(128 * UI_SCALE);
             } else {
-                const w = window.innerWidth || 440;
-                const h = window.innerHeight || 900;
-                const targetSize = Math.round(128 * UI_SCALE * 1.15);
-                const maxCellByW = Math.floor((w - 36 - VAULT_COL_GAP) / 2);
-                const maxCellByH = Math.floor((h - 110 - VAULT_ROW_GAP) / 2);
-                VAULT_CELL_SIZE = Math.max(128, Math.min(targetSize, maxCellByW, maxCellByH));
+                VAULT_ROW_GAP = Math.round(14 * UI_SCALE);
+                VAULT_COL_GAP = Math.round(10 * UI_SCALE);
+                const baseSize = Math.round(128 * UI_SCALE);
+                const targetSize = Math.round(baseSize * 1.15);
+                const maxCellByW = Math.floor((w - 28 - VAULT_COL_GAP) / 2);
+                const maxCellByH = Math.floor((h - 96 - VAULT_ROW_GAP) / 2);
+                VAULT_CELL_SIZE = Math.max(baseSize, Math.min(targetSize, maxCellByW, maxCellByH));
             }
 
             const root = document.documentElement;
@@ -1547,7 +1551,7 @@
         function getInspectHolderSize() {
             const el = document.getElementById('cubeDepthHolder');
             if (isSmallScreenDevice()) {
-                return Math.round(Math.min((window.innerWidth || 375) * 0.75, 273));
+                return Math.round(Math.min((window.innerWidth || 375) * 0.90, 328));
             }
             return (el && el.offsetWidth) || Math.round(270 * UI_SCALE);
         }
