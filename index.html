@@ -356,6 +356,7 @@
             padding: 4px 12px 6px;
         }
 
+        /* Фіксований формат 3:2 без обрізання на всіх екранах */
         .intro-frame-box {
             width: 100%;
             aspect-ratio: 3 / 2;
@@ -407,7 +408,7 @@
             padding: 0;
         }
 
-        /* Зафіксований розмір шрифту для всіх сторінок */
+        /* Єдиний фіксований розмір тексту для всіх сторінок */
         .narrative-text {
             width: 100%;
             margin: auto 0;
@@ -421,13 +422,11 @@
             -webkit-hyphens: none;
         }
 
-        /* Малі / середні екрани смартфонів: зберігаємо шрифти й пагінацію, коригуємо пропорції куба */
+        /* Малі / середні екрани смартфонів — компактний фіксований шрифт без прокрутки */
         @media (max-width: 430px), (max-height: 780px) {
             :root {
                 --story-font-size: 14px;
                 --story-line-height: 1.28;
-                --cat-cube-size: min(64vw, 240px);
-                --inspect-cube-size: min(62vw, 232px);
             }
 
             .intro-screen,
@@ -457,7 +456,7 @@
             }
         }
 
-        /* Великі екрани — без змін */
+        /* Дуже високі великі екрани */
         @media (min-height: 860px) and (min-width: 431px) {
             :root {
                 --story-font-size: 28px;
@@ -1488,12 +1487,6 @@
     </div>
 
     <script>
-        function isSmallScreenDevice() {
-            const w = window.innerWidth || 375;
-            const h = window.innerHeight || 760;
-            return w <= 430 || h <= 780;
-        }
-
         /* Proportional screen scaling */
         function getScreenScale() {
             const w = window.innerWidth || 375;
@@ -1529,17 +1522,11 @@
 
         function getCategoryHolderSize() {
             const el = document.getElementById('categoryCubeHolder');
-            if (isSmallScreenDevice()) {
-                return Math.round(Math.min((window.innerWidth || 375) * 0.64, 240));
-            }
             return (el && el.offsetWidth) || Math.round(280 * UI_SCALE);
         }
 
         function getInspectHolderSize() {
             const el = document.getElementById('cubeDepthHolder');
-            if (isSmallScreenDevice()) {
-                return Math.round(Math.min((window.innerWidth || 375) * 0.62, 232));
-            }
             return (el && el.offsetWidth) || Math.round(270 * UI_SCALE);
         }
 
@@ -2089,6 +2076,7 @@
             return { fontSize: 26, lineHeight: 1.35 };
         }
 
+        /* Фіксований розмір шрифту без залежності від кількості тексту */
         function fitLargeNarrativeText(textEl) {
             if (!textEl) return;
             const { fontSize, lineHeight } = getTargetStoryTypography();
@@ -2400,26 +2388,16 @@
             const holder = document.getElementById('categoryCubeHolder');
             if (!holder) return;
 
-            const smallScreen = isSmallScreenDevice();
-            const restRotX = smallScreen ? -14 : 0;
-            const restRotY = smallScreen ? 22 : 0;
-
             isCategoryTransitioning = false;
             holder.classList.remove('assemble-fade-in', 'hidden-during-split', 'settled', 'cube-shivering');
 
             if (fromWordVault) {
-                catCurrentRotX = restRotX;
-                catCurrentRotY = restRotY;
-                catTargetRotX = restRotX;
-                catTargetRotY = restRotY;
+                catCurrentRotX = 0;
+                catCurrentRotY = 0;
+                catTargetRotX = 0;
+                catTargetRotY = 0;
                 frontFaceIndex = 4;
-                if (catCubeGroup) {
-                    catCubeGroup.rotation.set(
-                        THREE.MathUtils.degToRad(restRotX),
-                        THREE.MathUtils.degToRad(restRotY),
-                        0
-                    );
-                }
+                if (catCubeGroup) catCubeGroup.rotation.set(0, 0, 0);
 
                 holder.style.transform = 'scale(0.92)';
                 holder.style.opacity = '0';
@@ -2444,8 +2422,8 @@
 
             catCurrentRotX = -12;
             catCurrentRotY = 0;
-            catTargetRotX = restRotX;
-            catTargetRotY = 360 + restRotY;
+            catTargetRotX = 0;
+            catTargetRotY = 360;
             frontFaceIndex = 4;
 
             requestAnimationFrame(() => {
@@ -2455,17 +2433,13 @@
             });
 
             entrySpinTimer = setTimeout(() => {
-                catCurrentRotX = restRotX;
-                catCurrentRotY = restRotY;
-                catTargetRotX = restRotX;
-                catTargetRotY = restRotY;
+                catCurrentRotX = 0;
+                catCurrentRotY = 0;
+                catTargetRotX = 0;
+                catTargetRotY = 0;
                 frontFaceIndex = 4;
                 if (catCubeGroup) {
-                    catCubeGroup.rotation.set(
-                        THREE.MathUtils.degToRad(restRotX),
-                        THREE.MathUtils.degToRad(restRotY),
-                        0
-                    );
+                    catCubeGroup.rotation.set(0, 0, 0);
                 }
 
                 if (unlockedCategories.has('NATURE') && !hasEngravedFirstNature) {
@@ -3217,9 +3191,9 @@
 
                 bctx.strokeStyle = k % 2 === 0 ? 'rgb(154, 154, 154)' : 'rgb(84, 84, 84)';
                 bctx.lineWidth = scale;
-                ctx.beginPath();
-                ctx.moveTo(sx, sy);
-                ctx.lineTo(sx + dx, sy + dy);
+                bctx.beginPath();
+                bctx.moveTo(sx, sy);
+                bctx.lineTo(sx + dx, sy + dy);
                 bctx.stroke();
             }
         }
@@ -3532,9 +3506,6 @@
             if (!host || typeof THREE === 'undefined') return;
 
             const catSize = getCategoryHolderSize();
-            const smallScreen = isSmallScreenDevice();
-            const initRotX = smallScreen ? -14 : 0;
-            const initRotY = smallScreen ? 22 : 0;
 
             if (!catRenderer) {
                 catScene = new THREE.Scene();
@@ -3562,10 +3533,10 @@
                 catRenderer.setSize(catSize, catSize, false);
             }
 
-            catTargetRotX = initRotX;
-            catTargetRotY = initRotY;
-            catCurrentRotX = initRotX;
-            catCurrentRotY = initRotY;
+            catTargetRotX = 0;
+            catTargetRotY = 0;
+            catCurrentRotX = 0;
+            catCurrentRotY = 0;
             catCameraPulseZ = 0;
             frontFaceIndex = 4;
 
@@ -3761,12 +3732,8 @@
             stoneCubeGroup = createOutlinedStoneCubeGroup(geom, materials, 1.03);
             scene.add(stoneCubeGroup);
 
-            const smallScreen = isSmallScreenDevice();
-            const initX = smallScreen ? -14 : 0;
-            const initY = smallScreen ? 22 : 0;
-
-            targetRotX = initX; targetRotY = initY; currentRotX = initX; currentRotY = initY;
-            stoneCubeGroup.rotation.set(THREE.MathUtils.degToRad(initX), THREE.MathUtils.degToRad(initY), 0);
+            targetRotX = 0; targetRotY = 0; currentRotX = 0; currentRotY = 0;
+            stoneCubeGroup.rotation.set(0, 0, 0);
         }
 
         function initThreeCube(wordData, cubeSeedBase = 1) {
@@ -3903,14 +3870,10 @@
             const startAngleY = activePickedMiniEntry ? (activePickedMiniEntry.angle % 360) : 0;
             const normalizedStartY = startAngleY > 180 ? startAngleY - 360 : startAngleY;
 
-            const smallScreen = isSmallScreenDevice();
-            const endRotX = smallScreen ? -14 : 0;
-            const endRotY = smallScreen ? 22 : 0;
-
             isInspectTransitioning = true;
             if (overlay) overlay.style.pointerEvents = 'none';
 
-            currentRotX = 0; currentRotY = normalizedStartY; targetRotX = endRotX; targetRotY = endRotY;
+            currentRotX = 0; currentRotY = normalizedStartY; targetRotX = 0; targetRotY = 0;
 
             if (stoneCubeGroup) {
                 stoneCubeGroup.position.set(0, 0, 0);
@@ -3937,15 +3900,14 @@
                 const curX = dx * (1 - t);
                 const curY = dy * (1 - t);
                 const curS = startScale + (1 - startScale) * t;
-                const rotX = endRotX * t;
-                const rotY = normalizedStartY + (endRotY - normalizedStartY) * t;
+                const rotY = normalizedStartY * (1 - t);
 
                 holder.style.transform = `translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0px) scale(${curS.toFixed(4)})`;
 
-                currentRotX = rotX; currentRotY = rotY;
+                currentRotX = 0; currentRotY = rotY;
                 if (stoneCubeGroup) {
                     stoneCubeGroup.position.set(0, 0, 0);
-                    stoneCubeGroup.rotation.set(THREE.MathUtils.degToRad(rotX), THREE.MathUtils.degToRad(rotY), 0);
+                    stoneCubeGroup.rotation.set(0, THREE.MathUtils.degToRad(rotY), 0);
                 }
 
                 if (rawT < 1) {
@@ -3953,7 +3915,7 @@
                 } else {
                     inspectMorphRaf = null;
                     isInspectTransitioning = false;
-                    currentRotX = endRotX; currentRotY = endRotY; targetRotX = endRotX; targetRotY = endRotY;
+                    currentRotX = 0; currentRotY = 0; targetRotX = 0; targetRotY = 0;
                     holder.style.transform = 'translate3d(0px, 0px, 0px) scale(1)';
                     if (overlay) overlay.style.pointerEvents = 'auto';
                 }
