@@ -20,7 +20,7 @@
             --cat-cube-size: clamp(256px, 74vw, 376px);
             --inspect-cube-size: clamp(250px, 72vw, 364px);
             --card-max-w: min(92vw, 450px);
-            --story-font-size: 29px;
+            --story-font-size: 26px;
             --story-line-height: 1.38;
         }
 
@@ -427,7 +427,7 @@
             -webkit-hyphens: none;
         }
 
-        /* Малі / низькі екрани — без змін */
+        /* Малі / низькі екрани */
         @media (max-width: 375px), (max-height: 730px) {
             :root {
                 --story-font-size: 16px;
@@ -458,7 +458,7 @@
         @media (min-height: 700px) and (min-width: 350px),
                (display-mode: standalone) and (min-height: 700px) {
             :root {
-                --story-font-size: 29px;
+                --story-font-size: 26px;
                 --story-line-height: 1.38;
             }
 
@@ -471,7 +471,7 @@
         @media (min-height: 840px) and (min-width: 380px),
                (display-mode: standalone) and (min-height: 840px) {
             :root {
-                --story-font-size: 32px;
+                --story-font-size: 29px;
                 --story-line-height: 1.40;
             }
         }
@@ -2084,12 +2084,12 @@
                 return { fontSize: 16, lineHeight: 1.35 };
             }
             if ((h >= 840 && w >= 380) || (isStandalone && h >= 840)) {
-                return { fontSize: 32, lineHeight: 1.40 };
+                return { fontSize: 29, lineHeight: 1.40 };
             }
             if ((h >= 700 && w >= 350) || (isStandalone && h >= 700)) {
-                return { fontSize: 29, lineHeight: 1.38 };
+                return { fontSize: 26, lineHeight: 1.38 };
             }
-            return { fontSize: 25, lineHeight: 1.36 };
+            return { fontSize: 22, lineHeight: 1.36 };
         }
 
         function fitLargeNarrativeText(textEl) {
