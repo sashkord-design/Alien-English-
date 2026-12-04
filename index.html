@@ -1493,6 +1493,16 @@
             return w <= 430 || h <= 780;
         }
 
+        function isLargeCubeScreen() {
+            const w = window.innerWidth || 375;
+            const h = window.innerHeight || 760;
+            return w > 430 || h > 820;
+        }
+
+        function getLargeVaultMultiplier() {
+            return isLargeCubeScreen() ? 1.15 : 1.0;
+        }
+
         /* Proportional screen scaling */
         function getScreenScale() {
             const w = window.innerWidth || 375;
@@ -1516,20 +1526,20 @@
             UI_SCALE = getScreenScale();
             const w = window.innerWidth || 375;
             const h = window.innerHeight || 760;
-            const isLargeViewport = (h > 780) || (w > 380);
+            const largeScreen = isLargeCubeScreen();
 
-            if (!isLargeViewport) {
+            if (!largeScreen) {
                 VAULT_ROW_GAP = Math.round(16 * UI_SCALE);
                 VAULT_COL_GAP = Math.round(12 * UI_SCALE);
                 VAULT_CELL_SIZE = Math.round(128 * UI_SCALE);
             } else {
-                VAULT_ROW_GAP = Math.round(14 * UI_SCALE);
+                VAULT_ROW_GAP = Math.round(12 * UI_SCALE);
                 VAULT_COL_GAP = Math.round(10 * UI_SCALE);
-                const baseSize = Math.round(128 * UI_SCALE);
-                const targetSize = Math.round(baseSize * 1.15);
-                const maxCellByW = Math.floor((w - 28 - VAULT_COL_GAP) / 2);
-                const maxCellByH = Math.floor((h - 96 - VAULT_ROW_GAP) / 2);
-                VAULT_CELL_SIZE = Math.max(baseSize, Math.min(targetSize, maxCellByW, maxCellByH));
+                const baseCell = Math.round(128 * UI_SCALE);
+                const enlargedCell = Math.round(baseCell * 1.15);
+                const safeW = Math.floor((w - 20 - VAULT_COL_GAP) / 2);
+                const safeH = Math.floor((h - 92 - VAULT_ROW_GAP) / 2);
+                VAULT_CELL_SIZE = Math.max(baseCell, Math.min(enlargedCell, safeW, safeH));
             }
 
             const root = document.documentElement;
@@ -2541,6 +2551,7 @@
             const stageEl = document.getElementById('splitWebglStage');
             const stageW = (stageEl && stageEl.clientWidth) || window.innerWidth || 390;
             const stageH = (stageEl && stageEl.clientHeight) || window.innerHeight || 844;
+            const largeMult = getLargeVaultMultiplier();
 
             if (scrollEl) {
                 scrollEl.scrollLeft = 0;
@@ -2562,10 +2573,11 @@
             const startY = scrollCenterY - totalGridH * 0.5 + VAULT_CELL_SIZE * 0.5;
 
             const miniFovRad = THREE.MathUtils.degToRad(36);
-            const miniViewH = 2 * Math.tan(miniFovRad * 0.5) * 5.25;
+            const miniCamZ = isLargeCubeScreen() ? 4.75 : 5.25;
+            const miniViewH = 2 * Math.tan(miniFovRad * 0.5) * miniCamZ;
             const miniPxPerWorld = VAULT_CELL_SIZE / miniViewH;
             const stagePxPerWorld = stageH / viewH;
-            const targetWorldScale = (1.96 * miniPxPerWorld) / (1.98 * stagePxPerWorld);
+            const targetWorldScale = ((1.96 * largeMult) * miniPxPerWorld) / (1.98 * stagePxPerWorld);
 
             const count = Math.min(wordsCount, CATEGORY_WORD_COUNT);
             const targets = [];
@@ -3216,9 +3228,9 @@
 
                 bctx.strokeStyle = k % 2 === 0 ? 'rgb(154, 154, 154)' : 'rgb(84, 84, 84)';
                 bctx.lineWidth = scale;
-                ctx.beginPath();
-                ctx.moveTo(sx, sy);
-                ctx.lineTo(sx + dx, sy + dy);
+                bctx.beginPath();
+                bctx.moveTo(sx, sy);
+                bctx.lineTo(sx + dx, sy + dy);
                 bctx.stroke();
             }
         }
@@ -3641,6 +3653,9 @@
             if (scrollEl) scrollEl.scrollLeft = 0;
 
             const visibleWords = words.slice(0, CATEGORY_WORD_COUNT);
+            const largeScreen = isLargeCubeScreen();
+            const largeMult = getLargeVaultMultiplier();
+            const camZ = largeScreen ? 4.75 : 5.25;
 
             visibleWords.forEach((item, index) => {
                 const offset = CUBE_OFFSETS[index % CUBE_OFFSETS.length];
@@ -3662,7 +3677,7 @@
                 if (typeof THREE !== 'undefined') {
                     const miniScene = new THREE.Scene();
                     const miniCam = new THREE.PerspectiveCamera(36, 1, 0.1, 50);
-                    miniCam.position.set(0, 0, 5.25);
+                    miniCam.position.set(0, 0, camZ);
                     miniCam.lookAt(0, 0, 0);
 
                     const miniRenderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -3689,6 +3704,9 @@
                     });
 
                     const cubeGroup = createOutlinedStoneCubeGroup(geom, mats, 1.038);
+                    if (largeScreen) {
+                        cubeGroup.scale.setScalar(largeMult);
+                    }
                     cubeGroup.rotation.x = 0;
                     cubeGroup.rotation.y = THREE.MathUtils.degToRad(index * 25);
                     miniScene.add(cubeGroup);
@@ -3818,6 +3836,8 @@
 
         function getMiniCubeScreenMetrics(sourceSlot) {
             const inspectSize = getInspectHolderSize();
+            const largeMult = getLargeVaultMultiplier();
+            const miniCamZ = isLargeCubeScreen() ? 4.75 : 5.25;
             const rect = sourceSlot
                 ? sourceSlot.getBoundingClientRect()
                 : {
@@ -3837,9 +3857,9 @@
 
             const miniFov = THREE.MathUtils.degToRad(36);
             const inspFov = THREE.MathUtils.degToRad(38);
-            const miniPxPerUnit = rect.height / (2 * Math.tan(miniFov * 0.5) * 5.25);
+            const miniPxPerUnit = rect.height / (2 * Math.tan(miniFov * 0.5) * miniCamZ);
             const inspPxPerUnit = inspectSize / (2 * Math.tan(inspFov * 0.5) * 5.5);
-            const startScale = (1.96 * miniPxPerUnit) / (1.98 * inspPxPerUnit);
+            const startScale = ((1.96 * largeMult) * miniPxPerUnit) / (1.98 * inspPxPerUnit);
 
             return { dx, dy, startScale };
         }
