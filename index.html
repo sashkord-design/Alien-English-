@@ -227,7 +227,6 @@
             transform: scale(0.98);
         }
 
-        /* Cutout WebP/PNG Title Artwork */
         .title-artwork-wrapper {
             display: inline-flex;
             align-items: center;
@@ -420,7 +419,6 @@
             -webkit-hyphens: none;
         }
 
-        /* Малі / середні екрани смартфонів — активований куб-слово збільшено на +20% */
         @media (max-width: 430px) and (max-height: 780px), (max-width: 375px) and (max-height: 815px) {
             :root {
                 --story-font-size: 14px;
@@ -456,7 +454,6 @@
             }
         }
 
-        /* Великі екрани смартфонів (наприклад iPhone Pro / Plus / Pro Max, висота > 815px) */
         @media (min-height: 816px) and (max-width: 460px) {
             :root {
                 --story-font-size: 15px;
@@ -1268,7 +1265,6 @@
     <!-- Prologue & Chapter Blackout Title Overlay -->
     <div class="prologue-curtain" id="prologueCurtain">
         <div class="prologue-title-card" id="prologueTitleCard">
-            <!-- Cutout WebP: "prologue" -->
             <div class="title-artwork-wrapper" id="curtainTitleGraphic" style="display: none;">
                 <img
                     src="title_prologue.webp"
@@ -1278,7 +1274,6 @@
                     onerror="cycleImgSrc(this)"
                 >
             </div>
-            <!-- Cutout WebP: "chapter 1" -->
             <div class="title-artwork-wrapper" id="curtainChapterGraphic" style="display: none;">
                 <img
                     src="title_chapter.webp"
@@ -1299,7 +1294,6 @@
     </div>
 
     <div class="retro-board" id="retroBoard">
-        <!-- Background Layers -->
         <div class="bg-layer bg-first-page"></div>
         <div class="bg-layer bg-clouds-page"></div>
         <div class="bg-layer bg-vault-page"></div>
@@ -1494,23 +1488,23 @@
     </div>
 
     <script>
-        /* Малі екрани (не чіпаємо): ширина <= 375 і висота <= 815, або будь-який екран з висотою <= 780 */
+        /* Малі екрани: не чіпаємо */
         function isSmallScreenDevice() {
             const w = window.innerWidth || 375;
             const h = window.innerHeight || 760;
             return h <= 780 || (w <= 375 && h <= 815);
         }
 
-        /* Великі мобільні екрани (висота > 815px, як-от iPhone 14/15/16 Pro, Plus, Pro Max) */
+        /* Великі мобільні екрани */
         function isLargeMobileVaultScreen() {
             return !isSmallScreenDevice();
         }
 
-        function getLargeVaultMultiplier() {
+        /* Коефіцієнт збільшення саме 3D-кубів на великих мобільних екранах: +15% */
+        function getLargeVaultCubeBoost() {
             return isLargeMobileVaultScreen() ? 1.15 : 1.0;
         }
 
-        /* Proportional screen scaling */
         function getScreenScale() {
             const w = window.innerWidth || 375;
             const h = window.innerHeight || 760;
@@ -1531,26 +1525,17 @@
 
         function syncResponsiveMetrics() {
             UI_SCALE = getScreenScale();
-            const w = window.innerWidth || 375;
-            const h = window.innerHeight || 760;
             const largeMobile = isLargeMobileVaultScreen();
 
             if (!largeMobile) {
-                /* На малих екранах нічого не змінюємо */
                 VAULT_ROW_GAP = Math.round(16 * UI_SCALE);
                 VAULT_COL_GAP = Math.round(12 * UI_SCALE);
                 VAULT_CELL_SIZE = Math.round(128 * UI_SCALE);
             } else {
-                /* На великих мобільних екранах:
-                   - верхній і нижній ряд трохи далі один від одного (VAULT_ROW_GAP більший)
-                   - колонки трохи щільніші, щоб вмістити більші на +15% куби без обрізання */
-                VAULT_ROW_GAP = Math.round(28 * UI_SCALE);
-                VAULT_COL_GAP = 6;
-                const baseCell = Math.round(128 * UI_SCALE);
-                const enlargedCell = Math.round(baseCell * 1.15);
-                const maxByWidth = Math.floor((w - 14 - VAULT_COL_GAP) / 2);
-                const maxByHeight = Math.floor((h - 110 - VAULT_ROW_GAP) / 2);
-                VAULT_CELL_SIZE = Math.max(baseCell, Math.min(enlargedCell, maxByWidth, maxByHeight));
+                /* Більший вертикальний розрив між верхнім і нижнім рядом */
+                VAULT_ROW_GAP = Math.round(30 * UI_SCALE);
+                VAULT_COL_GAP = Math.round(10 * UI_SCALE);
+                VAULT_CELL_SIZE = Math.round(128 * UI_SCALE);
             }
 
             const root = document.documentElement;
@@ -2586,11 +2571,12 @@
             const startY = scrollCenterY - totalGridH * 0.5 + VAULT_CELL_SIZE * 0.5;
 
             const miniFovRad = THREE.MathUtils.degToRad(36);
-            const miniCamZ = isLargeMobileVaultScreen() ? 4.85 : 5.25;
+            const miniCamZ = 5.25;
             const miniViewH = 2 * Math.tan(miniFovRad * 0.5) * miniCamZ;
             const miniPxPerWorld = VAULT_CELL_SIZE / miniViewH;
             const stagePxPerWorld = stageH / viewH;
-            const targetWorldScale = (1.96 * miniPxPerWorld) / (1.98 * stagePxPerWorld);
+            const boost = getLargeVaultCubeBoost();
+            const targetWorldScale = ((1.96 * boost) * miniPxPerWorld) / (1.98 * stagePxPerWorld);
 
             const count = Math.min(wordsCount, CATEGORY_WORD_COUNT);
             const targets = [];
@@ -3666,8 +3652,8 @@
             if (scrollEl) scrollEl.scrollLeft = 0;
 
             const visibleWords = words.slice(0, CATEGORY_WORD_COUNT);
-            const largeMobile = isLargeMobileVaultScreen();
-            const camZ = largeMobile ? 4.85 : 5.25;
+            const boost = getLargeVaultCubeBoost();
+            const geomSize = 1.96 * boost;
 
             visibleWords.forEach((item, index) => {
                 const offset = CUBE_OFFSETS[index % CUBE_OFFSETS.length];
@@ -3689,7 +3675,7 @@
                 if (typeof THREE !== 'undefined') {
                     const miniScene = new THREE.Scene();
                     const miniCam = new THREE.PerspectiveCamera(36, 1, 0.1, 50);
-                    miniCam.position.set(0, 0, camZ);
+                    miniCam.position.set(0, 0, 5.25);
                     miniCam.lookAt(0, 0, 0);
 
                     const miniRenderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -3701,7 +3687,7 @@
                     dLight.position.set(2, 2.5, 4);
                     miniScene.add(dLight);
 
-                    const geom = createChippedStoneCubeGeometry(1.96, index + 1);
+                    const geom = createChippedStoneCubeGeometry(geomSize, index + 1);
 
                     const mats = Array.from({ length: 6 }, (_, faceIdx) => {
                         const faceSeed = (index + 1) * 100 + faceIdx * 17;
@@ -3845,7 +3831,7 @@
 
         function getMiniCubeScreenMetrics(sourceSlot) {
             const inspectSize = getInspectHolderSize();
-            const miniCamZ = isLargeMobileVaultScreen() ? 4.85 : 5.25;
+            const boost = getLargeVaultCubeBoost();
             const rect = sourceSlot
                 ? sourceSlot.getBoundingClientRect()
                 : {
@@ -3865,9 +3851,9 @@
 
             const miniFov = THREE.MathUtils.degToRad(36);
             const inspFov = THREE.MathUtils.degToRad(38);
-            const miniPxPerUnit = rect.height / (2 * Math.tan(miniFov * 0.5) * miniCamZ);
+            const miniPxPerUnit = rect.height / (2 * Math.tan(miniFov * 0.5) * 5.25);
             const inspPxPerUnit = inspectSize / (2 * Math.tan(inspFov * 0.5) * 5.5);
-            const startScale = (1.96 * miniPxPerUnit) / (1.98 * inspPxPerUnit);
+            const startScale = ((1.96 * boost) * miniPxPerUnit) / (1.98 * inspPxPerUnit);
 
             return { dx, dy, startScale };
         }
