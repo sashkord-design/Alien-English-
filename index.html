@@ -1500,9 +1500,9 @@
             return !isSmallScreenDevice();
         }
 
-        /* Коефіцієнт збільшення саме 3D-кубів на великих мобільних екранах: +15% */
+        /* Коефіцієнт збільшення 3D-кубів-слів (+10% до поточного розміру) */
         function getLargeVaultCubeBoost() {
-            return isLargeMobileVaultScreen() ? 1.15 : 1.0;
+            return isLargeMobileVaultScreen() ? 1.265 : 1.1;
         }
 
         function getScreenScale() {
