@@ -420,8 +420,8 @@
             -webkit-hyphens: none;
         }
 
-        /* Малі / середні екрани смартфонів — активований куб-слово збільшено ще на +20% */
-        @media (max-width: 430px), (max-height: 780px) {
+        /* Малі / середні екрани смартфонів — активований куб-слово збільшено на +20% */
+        @media (max-width: 430px) and (max-height: 780px), (max-width: 375px) and (max-height: 815px) {
             :root {
                 --story-font-size: 14px;
                 --story-line-height: 1.28;
@@ -456,8 +456,15 @@
             }
         }
 
-        /* Великі екрани — без змін */
-        @media (min-height: 860px) and (min-width: 431px) {
+        /* Великі екрани смартфонів (наприклад iPhone Pro / Plus / Pro Max, висота > 815px) */
+        @media (min-height: 816px) and (max-width: 460px) {
+            :root {
+                --story-font-size: 15px;
+                --story-line-height: 1.32;
+            }
+        }
+
+        @media (min-height: 860px) and (min-width: 461px) {
             :root {
                 --story-font-size: 28px;
                 --story-line-height: 1.36;
@@ -1035,7 +1042,7 @@
             overscroll-behavior-x: contain;
             touch-action: pan-x;
             scrollbar-width: none;
-            padding: 8px 12px;
+            padding: 8px 6px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1053,7 +1060,7 @@
             width: max-content;
             align-items: center;
             justify-items: center;
-            padding: 6px 4px;
+            padding: 6px 2px;
         }
 
         .vault-node-slot {
@@ -1487,20 +1494,20 @@
     </div>
 
     <script>
+        /* Малі екрани (не чіпаємо): ширина <= 375 і висота <= 815, або будь-який екран з висотою <= 780 */
         function isSmallScreenDevice() {
             const w = window.innerWidth || 375;
             const h = window.innerHeight || 760;
-            return w <= 430 || h <= 780;
+            return h <= 780 || (w <= 375 && h <= 815);
         }
 
-        function isLargeCubeScreen() {
-            const w = window.innerWidth || 375;
-            const h = window.innerHeight || 760;
-            return w > 430 || h > 820;
+        /* Великі мобільні екрани (висота > 815px, як-от iPhone 14/15/16 Pro, Plus, Pro Max) */
+        function isLargeMobileVaultScreen() {
+            return !isSmallScreenDevice();
         }
 
         function getLargeVaultMultiplier() {
-            return isLargeCubeScreen() ? 1.15 : 1.0;
+            return isLargeMobileVaultScreen() ? 1.15 : 1.0;
         }
 
         /* Proportional screen scaling */
@@ -1526,20 +1533,24 @@
             UI_SCALE = getScreenScale();
             const w = window.innerWidth || 375;
             const h = window.innerHeight || 760;
-            const largeScreen = isLargeCubeScreen();
+            const largeMobile = isLargeMobileVaultScreen();
 
-            if (!largeScreen) {
+            if (!largeMobile) {
+                /* На малих екранах нічого не змінюємо */
                 VAULT_ROW_GAP = Math.round(16 * UI_SCALE);
                 VAULT_COL_GAP = Math.round(12 * UI_SCALE);
                 VAULT_CELL_SIZE = Math.round(128 * UI_SCALE);
             } else {
-                VAULT_ROW_GAP = Math.round(12 * UI_SCALE);
-                VAULT_COL_GAP = Math.round(10 * UI_SCALE);
+                /* На великих мобільних екранах:
+                   - верхній і нижній ряд трохи далі один від одного (VAULT_ROW_GAP більший)
+                   - колонки трохи щільніші, щоб вмістити більші на +15% куби без обрізання */
+                VAULT_ROW_GAP = Math.round(28 * UI_SCALE);
+                VAULT_COL_GAP = 6;
                 const baseCell = Math.round(128 * UI_SCALE);
                 const enlargedCell = Math.round(baseCell * 1.15);
-                const safeW = Math.floor((w - 20 - VAULT_COL_GAP) / 2);
-                const safeH = Math.floor((h - 92 - VAULT_ROW_GAP) / 2);
-                VAULT_CELL_SIZE = Math.max(baseCell, Math.min(enlargedCell, safeW, safeH));
+                const maxByWidth = Math.floor((w - 14 - VAULT_COL_GAP) / 2);
+                const maxByHeight = Math.floor((h - 110 - VAULT_ROW_GAP) / 2);
+                VAULT_CELL_SIZE = Math.max(baseCell, Math.min(enlargedCell, maxByWidth, maxByHeight));
             }
 
             const root = document.documentElement;
@@ -2103,10 +2114,13 @@
             const w = window.innerWidth || 375;
             const h = window.innerHeight || 760;
 
-            if (w <= 430 || h <= 780) {
+            if (isSmallScreenDevice()) {
                 return { fontSize: 14, lineHeight: 1.28 };
             }
-            if (h >= 860 && w >= 431) {
+            if (h >= 816 && w <= 460) {
+                return { fontSize: 15, lineHeight: 1.32 };
+            }
+            if (h >= 860 && w >= 461) {
                 return { fontSize: 28, lineHeight: 1.36 };
             }
             return { fontSize: 26, lineHeight: 1.35 };
@@ -2551,7 +2565,6 @@
             const stageEl = document.getElementById('splitWebglStage');
             const stageW = (stageEl && stageEl.clientWidth) || window.innerWidth || 390;
             const stageH = (stageEl && stageEl.clientHeight) || window.innerHeight || 844;
-            const largeMult = getLargeVaultMultiplier();
 
             if (scrollEl) {
                 scrollEl.scrollLeft = 0;
@@ -2573,11 +2586,11 @@
             const startY = scrollCenterY - totalGridH * 0.5 + VAULT_CELL_SIZE * 0.5;
 
             const miniFovRad = THREE.MathUtils.degToRad(36);
-            const miniCamZ = isLargeCubeScreen() ? 4.75 : 5.25;
+            const miniCamZ = isLargeMobileVaultScreen() ? 4.85 : 5.25;
             const miniViewH = 2 * Math.tan(miniFovRad * 0.5) * miniCamZ;
             const miniPxPerWorld = VAULT_CELL_SIZE / miniViewH;
             const stagePxPerWorld = stageH / viewH;
-            const targetWorldScale = ((1.96 * largeMult) * miniPxPerWorld) / (1.98 * stagePxPerWorld);
+            const targetWorldScale = (1.96 * miniPxPerWorld) / (1.98 * stagePxPerWorld);
 
             const count = Math.min(wordsCount, CATEGORY_WORD_COUNT);
             const targets = [];
@@ -3229,8 +3242,8 @@
                 bctx.strokeStyle = k % 2 === 0 ? 'rgb(154, 154, 154)' : 'rgb(84, 84, 84)';
                 bctx.lineWidth = scale;
                 bctx.beginPath();
-                bctx.moveTo(sx, sy);
-                bctx.lineTo(sx + dx, sy + dy);
+                ctx.moveTo(sx, sy);
+                ctx.lineTo(sx + dx, sy + dy);
                 bctx.stroke();
             }
         }
@@ -3653,9 +3666,8 @@
             if (scrollEl) scrollEl.scrollLeft = 0;
 
             const visibleWords = words.slice(0, CATEGORY_WORD_COUNT);
-            const largeScreen = isLargeCubeScreen();
-            const largeMult = getLargeVaultMultiplier();
-            const camZ = largeScreen ? 4.75 : 5.25;
+            const largeMobile = isLargeMobileVaultScreen();
+            const camZ = largeMobile ? 4.85 : 5.25;
 
             visibleWords.forEach((item, index) => {
                 const offset = CUBE_OFFSETS[index % CUBE_OFFSETS.length];
@@ -3704,9 +3716,6 @@
                     });
 
                     const cubeGroup = createOutlinedStoneCubeGroup(geom, mats, 1.038);
-                    if (largeScreen) {
-                        cubeGroup.scale.setScalar(largeMult);
-                    }
                     cubeGroup.rotation.x = 0;
                     cubeGroup.rotation.y = THREE.MathUtils.degToRad(index * 25);
                     miniScene.add(cubeGroup);
@@ -3836,8 +3845,7 @@
 
         function getMiniCubeScreenMetrics(sourceSlot) {
             const inspectSize = getInspectHolderSize();
-            const largeMult = getLargeVaultMultiplier();
-            const miniCamZ = isLargeCubeScreen() ? 4.75 : 5.25;
+            const miniCamZ = isLargeMobileVaultScreen() ? 4.85 : 5.25;
             const rect = sourceSlot
                 ? sourceSlot.getBoundingClientRect()
                 : {
@@ -3859,7 +3867,7 @@
             const inspFov = THREE.MathUtils.degToRad(38);
             const miniPxPerUnit = rect.height / (2 * Math.tan(miniFov * 0.5) * miniCamZ);
             const inspPxPerUnit = inspectSize / (2 * Math.tan(inspFov * 0.5) * 5.5);
-            const startScale = ((1.96 * largeMult) * miniPxPerUnit) / (1.98 * inspPxPerUnit);
+            const startScale = (1.96 * miniPxPerUnit) / (1.98 * inspPxPerUnit);
 
             return { dx, dy, startScale };
         }
