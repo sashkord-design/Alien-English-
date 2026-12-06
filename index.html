@@ -629,14 +629,15 @@
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
-            padding: 8px 12px 8px;
+            gap: 8px;
+            padding: 6px 12px 8px;
             position: relative;
         }
 
         .lesson1-center-stage {
             width: 100%;
             flex: 1;
+            min-height: 0;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -761,47 +762,121 @@
         .lesson1-option-box.correct::before { background-color: rgba(34, 197, 94, 0.82); }
         .lesson1-option-box.correct { border-color: #166534; color: #ffffff; }
 
+        /* WELL DONE REWARD LAYOUT (TOP TITLE + ALAN CUTOUT + BOTTOM FRAME) */
         .lesson1-reward-banner {
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 2px 0 4px;
+            opacity: 0;
+            transform: scale(0.96);
+            transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .lesson1-reward-banner.visible {
+            display: flex;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .reward-welldone-header {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 2px;
+            flex-shrink: 0;
+            z-index: 3;
+        }
+
+        .reward-welldone-img {
+            display: block;
+            width: auto;
+            max-width: min(86vw, 355px);
+            max-height: clamp(54px, 11vh, 88px);
+            object-fit: contain;
+            user-select: none;
+            -webkit-user-drag: none;
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.28));
+        }
+
+        .reward-alan-stage {
             position: relative;
             width: 100%;
-            background-color: #f8fafc;
+            flex: 1 1 auto;
+            min-height: 0;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            z-index: 2;
+            margin-bottom: -14px;
+            pointer-events: none;
+        }
+
+        .reward-alan-img {
+            display: block;
+            width: auto;
+            height: 100%;
+            max-height: min(46dvh, 360px);
+            max-width: 96%;
+            object-fit: contain;
+            object-position: center bottom;
+            user-select: none;
+            -webkit-user-drag: none;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.24));
+        }
+
+        .reward-frame-box {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            flex: none;
             background-image: url('frame.png');
             background-size: cover;
             background-position: center;
             border: 2px solid var(--ink-dark);
             border-radius: 15px;
             overflow: hidden;
-            padding: 22px 20px;
+            padding: 18px 16px 14px;
             box-shadow: 2px 3px 0px var(--ink-dark);
-            text-align: center;
-            opacity: 0;
-            transform: scale(0.96);
-            transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-            display: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
         }
 
-        .lesson1-reward-banner::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background-color: rgba(255, 255, 255, 0.78);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .lesson1-reward-banner.visible {
-            display: block;
-            opacity: 1;
-            transform: scale(1);
-        }
-
-        .lesson1-reward-text {
-            position: relative;
-            z-index: 1;
-            font-size: clamp(14px, 3.8vw, 16px);
-            line-height: 1.5;
-            font-weight: 800;
+        .reward-narrative-text {
+            width: 100%;
+            font-size: var(--story-font-size);
+            line-height: var(--story-line-height);
             color: var(--ink-dark);
+            font-weight: 600;
+            text-align: center;
+            hyphens: none;
+            -webkit-hyphens: none;
+        }
+
+        .reward-narrative-text strong {
+            font-weight: 800;
+        }
+
+        @media (max-width: 430px) and (max-height: 780px), (max-width: 375px) and (max-height: 815px) {
+            .reward-welldone-img {
+                max-height: 48px;
+                max-width: 82vw;
+            }
+            .reward-alan-stage {
+                margin-bottom: -10px;
+            }
+            .reward-alan-img {
+                max-height: 40dvh;
+            }
+            .reward-frame-box {
+                padding: 13px 12px 10px;
+            }
         }
 
         .lesson1-bottom-slot {
@@ -1360,7 +1435,7 @@
                 </div>
             </div>
 
-            <!-- Screen 2.2: Lesson 1 (5 Question Pages) -->
+            <!-- Screen 2.2: Lesson 1 (5 Question Pages + Well Done Reward Screen) -->
             <div class="lesson1-screen page-slide pos-right" id="lesson1Screen" style="display: none;">
                 <div class="lesson1-center-stage">
                     <div class="lesson1-content" id="lesson1Content">
@@ -1377,7 +1452,33 @@
                     </div>
 
                     <div class="lesson1-reward-banner" id="lesson1RewardBanner">
-                        <p class="lesson1-reward-text">Well done! You’ve unlocked the first category: Nature.<br>Check the memory cube to repeat the new words anytime.<br>Try it right now.</p>
+                        <div class="reward-welldone-header">
+                            <img
+                                src="title_welldone.png"
+                                alt="WELL DONE!"
+                                class="reward-welldone-img"
+                                data-fallbacks='["title_welldone.webp","welldone.png","welldone.webp"]'
+                                onerror="cycleImgSrc(this)"
+                            >
+                        </div>
+
+                        <div class="reward-alan-stage">
+                            <img
+                                src="alan_nature.png"
+                                alt="Alan with Nature cube"
+                                class="reward-alan-img"
+                                data-fallbacks='["alan_nature.webp","alan_well_done.png","alan_well_done.webp"]'
+                                onerror="cycleImgSrc(this)"
+                            >
+                        </div>
+
+                        <div class="reward-frame-box">
+                            <p class="reward-narrative-text narrative-text">
+                                You’ve unlocked the first category:<br>
+                                <strong>Nature.</strong><br>
+                                Check the memory cube to repeat the new words anytime.
+                            </p>
+                        </div>
                     </div>
                 </div>
 
@@ -1715,6 +1816,10 @@
                 'title_prologue.webp',
                 'title_chapter.webp',
                 'num_1.webp',
+                'title_welldone.png',
+                'title_welldone.webp',
+                'alan_nature.png',
+                'alan_nature.webp',
                 'nr_i1.webp',
                 'nr_i1.png',
                 'nr_i1.jpg',
@@ -1952,6 +2057,7 @@
             if (content) { content.classList.add('hidden-step'); }
             if (banner) { banner.classList.add('visible'); }
             if (goCubeBtn) { goCubeBtn.classList.add('visible'); }
+            requestAnimationFrame(fitVisibleNarrativeText);
         }
 
         function openRankVaultFromLesson1() {
@@ -3227,7 +3333,7 @@
 
                 bctx.strokeStyle = k % 2 === 0 ? 'rgb(154, 154, 154)' : 'rgb(84, 84, 84)';
                 bctx.lineWidth = scale;
-                bctx.beginPath();
+                ctx.beginPath();
                 ctx.moveTo(sx, sy);
                 ctx.lineTo(sx + dx, sy + dy);
                 bctx.stroke();
