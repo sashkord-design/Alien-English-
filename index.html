@@ -758,15 +758,15 @@
         .lesson1-option-box.correct::before { background-color: rgba(34, 197, 94, 0.82); }
         .lesson1-option-box.correct { border-color: #166534; color: #ffffff; }
 
-        /* WELL DONE REWARD LAYOUT */
+        /* WELL DONE REWARD LAYOUT (COMPOSITE ALAN + TEXT FRAME ARTWORK) */
         .lesson1-reward-banner {
             width: 100%;
             height: 100%;
             display: none;
             flex-direction: column;
             align-items: center;
-            justify-content: flex-start;
-            padding: 2px 0 4px;
+            justify-content: space-between;
+            padding: 4px 0 4px;
             overflow: visible;
             opacity: 0;
             transform: scale(0.98);
@@ -785,7 +785,7 @@
             align-items: center;
             justify-content: center;
             margin-top: 2px;
-            margin-bottom: 6px;
+            margin-bottom: 2px;
             flex-shrink: 0;
             z-index: 14;
             pointer-events: none;
@@ -794,134 +794,54 @@
         .reward-welldone-img {
             display: block;
             width: auto;
-            max-width: 98%;
-            max-height: clamp(82px, 11.8dvh, 108px);
+            max-width: 96%;
+            max-height: clamp(78px, 11.5dvh, 106px);
             object-fit: contain;
             user-select: none;
             -webkit-user-drag: none;
         }
 
-        .reward-alan-stage {
+        .reward-composite-stage {
             position: relative;
             width: 100%;
-            height: clamp(235px, 32dvh, 295px);
-            flex-shrink: 0;
+            flex: 1 1 auto;
+            min-height: 0;
             display: flex;
-            align-items: flex-end;
+            align-items: center;
             justify-content: center;
-            z-index: 2;
-            margin-bottom: 4px;
+            padding: 0 2px;
             overflow: visible;
             pointer-events: none;
         }
 
-        .reward-alan-img {
+        .reward-composite-img {
             display: block;
             width: auto;
-            height: 100%;
+            height: auto;
             max-width: 100%;
+            max-height: 100%;
             object-fit: contain;
-            object-position: center bottom;
-            transform: translateY(-10px) scale(1.04);
-            transform-origin: center bottom;
+            object-position: center center;
             user-select: none;
             -webkit-user-drag: none;
+            transform: translateZ(0);
         }
 
-        .reward-frame-box {
-            position: relative;
-            z-index: 3;
-            width: 100%;
-            min-height: clamp(152px, 19.5dvh, 182px);
-            flex-shrink: 0;
-            background-image: url('frame.png');
-            background-size: cover;
-            background-position: center;
-            border: 2px solid var(--ink-dark);
-            border-radius: 15px;
-            overflow: hidden;
-            padding: 16px 14px 14px;
-            box-shadow: 2px 3px 0px var(--ink-dark);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .reward-message-block {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            color: var(--ink-dark);
-            gap: 4px;
-        }
-
-        .reward-line-top,
-        .reward-line-bottom {
-            font-size: clamp(14.5px, 3.7vw, 17px);
-            line-height: 1.32;
-            font-weight: 600;
-            letter-spacing: -0.015em;
-            white-space: nowrap;
-        }
-
-        .reward-category-word {
-            margin: 6px 0 10px;
-            font-size: clamp(23px, 5.8vw, 28px);
-            line-height: 1.1;
-            font-weight: 800;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            color: var(--ink-dark);
-        }
-
-        /* SMALL SCREEN OVERRIDES */
+        /* SMALL SCREEN OVERRIDES FOR REWARD */
         @media (max-width: 430px) and (max-height: 780px), (max-width: 375px) and (max-height: 815px) {
             .lesson1-reward-banner {
-                justify-content: flex-start;
-                padding: 0 0 4px;
+                padding: 0 0 2px;
             }
             .reward-welldone-header {
                 margin-top: 0;
-                margin-bottom: 2px;
-                z-index: 14;
+                margin-bottom: 0;
             }
             .reward-welldone-img {
-                max-height: clamp(70px, 10.8dvh, 88px);
-                max-width: 96%;
+                max-height: clamp(68px, 10.5dvh, 84px);
+                max-width: 94%;
             }
-            .reward-alan-stage {
-                height: clamp(195px, 27dvh, 228px);
-                margin-bottom: 2px;
-                z-index: 2;
-            }
-            .reward-alan-img {
-                height: 100%;
-                width: auto;
-                max-width: 100%;
-                transform: translateY(-6px) scale(1.03);
-                transform-origin: center bottom;
-            }
-            .reward-frame-box {
-                min-height: 142px;
-                padding: 14px 12px 12px;
-                margin-bottom: 4px;
-                z-index: 3;
-            }
-            .reward-category-word {
-                margin: 4px 0 6px;
-                font-size: 21px;
-            }
-            .reward-line-top,
-            .reward-line-bottom {
-                font-size: 14.5px;
-                line-height: 1.28;
-                letter-spacing: 0;
-                white-space: normal;
-                max-width: 100%;
+            .reward-composite-stage {
+                padding: 0 4px;
             }
             .lesson1-bottom-slot {
                 margin-top: 2px;
@@ -930,12 +850,13 @@
 
         .lesson1-bottom-slot {
             width: 100%;
-            max-width: 280px;
-            min-height: 46px;
+            max-width: 310px;
+            min-height: 48px;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
+            padding-bottom: 2px;
         }
 
         .lesson1-go-cube-btn {
@@ -949,33 +870,6 @@
             opacity: 1;
             transform: translateY(0);
             pointer-events: auto;
-        }
-
-        /* LARGE SCREEN REWARD POSITIONING */
-        @media (min-width: 431px),
-               (min-width: 376px) and (min-height: 781px),
-               (min-height: 816px) {
-            .lesson1-reward-banner {
-                justify-content: center;
-                gap: 8px;
-                transform: scale(0.99);
-            }
-
-            .lesson1-reward-banner.visible {
-                transform: scale(1);
-            }
-
-            .reward-alan-stage {
-                margin-bottom: 6px;
-            }
-
-            .reward-frame-box {
-                transform: none;
-            }
-
-            .reward-alan-img {
-                transform: translateY(-14px) scale(1.05);
-            }
         }
 
         /* SINGLE LARGE CATEGORY CUBE VAULT */
@@ -1536,22 +1430,14 @@
                             >
                         </div>
 
-                        <div class="reward-alan-stage">
+                        <div class="reward-composite-stage">
                             <img
-                                src="alan_nature.png"
-                                alt="Alan with Nature cube"
-                                class="reward-alan-img"
-                                data-fallbacks='["alan_nature.webp","alan_well_done.png","alan_well_done.webp"]'
+                                src="alan_nature_2.png"
+                                alt="Alan with Nature cube and unlocked category message"
+                                class="reward-composite-img"
+                                data-fallbacks='["alan_nature_2.webp","alan_nature.png","alan_nature.webp"]'
                                 onerror="cycleImgSrc(this)"
                             >
-                        </div>
-
-                        <div class="reward-frame-box">
-                            <div class="reward-message-block">
-                                <p class="reward-line-top">You’ve unlocked the first category:</p>
-                                <p class="reward-category-word">NATURE</p>
-                                <p class="reward-line-bottom">Go to the memory cube to see new words.</p>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -1888,6 +1774,8 @@
                 'num_1.webp',
                 'title_welldone.png',
                 'title_welldone.webp',
+                'alan_nature_2.png',
+                'alan_nature_2.webp',
                 'alan_nature.png',
                 'alan_nature.webp',
                 'nr_i1.webp',
