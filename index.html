@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
     <meta name="apple-mobile-web-app-title" content="Alan">
     <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Alan%20the%20Alien%22%2C%22short_name%22%3A%22Alan%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%2322183a%22%2C%22theme_color%22%3A%22%2322183a%22%7D">
     <title>Alan the Alien — English through stories</title>
@@ -35,8 +35,8 @@
 
         html, body {
             width: 100%;
-            min-height: 100%;
-            height: calc(100dvh + 48px);
+            height: 100%;
+            min-height: 100dvh;
             background-color: var(--vault-base);
             color: var(--ink-dark);
             overflow: hidden;
@@ -45,37 +45,31 @@
 
         .retro-board {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: -48px;
+            inset: 0;
             width: 100%;
-            height: calc(100dvh + 48px);
+            height: 100dvh;
             background-color: var(--vault-base);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: max(10px, env(safe-area-inset-top)) 0 calc(max(14px, env(safe-area-inset-bottom)) + 48px);
+            padding: max(10px, env(safe-area-inset-top)) 0 max(14px, env(safe-area-inset-bottom));
             overflow: hidden;
         }
 
         /* START SPLASH PAGE */
         .start-splash {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: -48px;
+            inset: 0;
             width: 100%;
-            height: calc(100dvh + 48px);
+            height: 100dvh;
             z-index: 60;
             background: linear-gradient(to bottom, #1c7aa9 0%, #2d8fbe 45%, #8aa95e 76%, #4b4f58 100%);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: flex-end;
-            padding: 24px 16px calc(max(26px, env(safe-area-inset-bottom)) + 48px);
+            padding: 24px 16px max(26px, env(safe-area-inset-bottom));
             overflow: hidden;
             transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: transform;
@@ -83,10 +77,9 @@
 
         .splash-img-direct {
             position: absolute;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
-            height: calc(100dvh + 48px);
+            height: 100%;
             object-fit: contain;
             object-position: center center;
             display: block;
@@ -169,12 +162,9 @@
         /* PROLOGUE & CHAPTER BLACKOUT TITLE CURTAIN */
         .prologue-curtain {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: -48px;
+            inset: 0;
             width: 100%;
-            height: calc(100dvh + 48px);
+            height: 100dvh;
             z-index: 80;
             background-color: #05060a;
             display: none;
@@ -255,20 +245,19 @@
             -webkit-user-drag: none;
         }
 
-        /* Crisp full-bleed background layers (no blur or scale distortion) */
+        /* Crisp full-bleed background layers without blur or stretching */
         .bg-layer {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: -48px;
+            inset: 0;
             width: 100%;
-            height: calc(100dvh + 48px);
+            height: 100dvh;
             background-color: var(--vault-base);
             z-index: 0;
             pointer-events: none;
             transform: none !important;
             filter: none !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
             transition: opacity 0.2s ease;
         }
 
@@ -305,11 +294,6 @@
         .retro-board.vault-bg .bg-first-page,
         .retro-board.vault-bg .bg-clouds-page { opacity: 0; }
         .retro-board.vault-bg .bg-vault-page { opacity: 1; }
-
-        .retro-board.blurred-bg .bg-layer {
-            transform: none !important;
-            filter: none !important;
-        }
 
         .content-wrap {
             width: 100%;
@@ -759,7 +743,7 @@
         .lesson1-option-box.correct::before { background-color: rgba(34, 197, 94, 0.82); }
         .lesson1-option-box.correct { border-color: #166534; color: #ffffff; }
 
-        /* WELL DONE REWARD LAYOUT */
+        /* WELL DONE REWARD LAYOUT + GUARANTEED KEYFRAME ANIMATIONS */
         .lesson1-reward-banner {
             width: 100%;
             height: 100%;
@@ -780,7 +764,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-top: clamp(18px, 3.2dvh, 36px);
+            margin-top: clamp(22px, 3.8dvh, 42px);
             margin-bottom: 2px;
             flex-shrink: 0;
             z-index: 14;
@@ -796,14 +780,11 @@
             user-select: none;
             -webkit-user-drag: none;
             opacity: 0;
-            transform: translateY(-28px) scale(0.96);
-            transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
             will-change: transform, opacity;
         }
 
         .lesson1-reward-banner.visible .reward-welldone-img {
-            opacity: 1;
-            transform: translateY(0) scale(1);
+            animation: welldone-drop-in 0.44s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
 
         .reward-composite-stage {
@@ -830,20 +811,50 @@
             user-select: none;
             -webkit-user-drag: none;
             opacity: 0;
-            transform: scale(0.68) translateZ(0);
-            transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
             will-change: transform, opacity;
         }
 
         .lesson1-reward-banner.visible .reward-composite-img {
-            opacity: 1;
-            transform: scale(1) translateZ(0);
+            animation: alan-frame-zoom-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+        }
+
+        @keyframes welldone-drop-in {
+            0% {
+                opacity: 0;
+                transform: translateY(-46px) scale(0.94);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes alan-frame-zoom-in {
+            0% {
+                opacity: 0;
+                transform: scale(0.62) translateZ(0);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateZ(0);
+            }
+        }
+
+        @keyframes yellow-btn-rise-in {
+            0% {
+                opacity: 0;
+                transform: translateY(34px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         /* SMALL SCREEN OVERRIDES FOR REWARD */
         @media (max-width: 430px) and (max-height: 780px), (max-width: 375px) and (max-height: 815px) {
             .reward-welldone-header {
-                margin-top: clamp(12px, 2.4dvh, 22px);
+                margin-top: clamp(14px, 2.8dvh, 26px);
                 margin-bottom: 0;
             }
             .reward-welldone-img {
@@ -870,16 +881,14 @@
         .lesson1-go-cube-btn {
             width: 100%;
             opacity: 0;
-            transform: translateY(28px);
+            transform: translateY(34px);
             pointer-events: none;
-            transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
             will-change: transform, opacity;
         }
 
         .lesson1-go-cube-btn.visible {
-            opacity: 1;
-            transform: translateY(0);
             pointer-events: auto;
+            animation: yellow-btn-rise-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
         }
 
         .lesson1-go-cube-btn.visible:active {
@@ -1993,7 +2002,7 @@
             const board = document.getElementById('retroBoard');
 
             resetLesson1State();
-            board.classList.remove('vault-bg', 'blurred-bg');
+            board.classList.remove('vault-bg');
             board.classList.add('clouds-bg');
 
             transitionPage(scan, lesson1, 'forward');
@@ -2040,10 +2049,14 @@
             if (content) { content.classList.add('hidden-step'); }
             if (banner) {
                 banner.classList.remove('visible');
-                banner.offsetHeight;
+                if (goCubeBtn) goCubeBtn.classList.remove('visible');
+                void banner.offsetWidth;
+
                 requestAnimationFrame(() => {
-                    banner.classList.add('visible');
-                    if (goCubeBtn) goCubeBtn.classList.add('visible');
+                    requestAnimationFrame(() => {
+                        banner.classList.add('visible');
+                        if (goCubeBtn) goCubeBtn.classList.add('visible');
+                    });
                 });
             }
             requestAnimationFrame(fitVisibleNarrativeText);
@@ -2061,7 +2074,7 @@
             stopVaultSpinning();
             disposeVaultMiniCubes();
 
-            board.classList.remove('clouds-bg', 'blurred-bg');
+            board.classList.remove('clouds-bg');
             board.classList.add('vault-bg');
             rankVault.classList.remove('defocused');
 
@@ -2179,7 +2192,7 @@
             stopVaultSpinning();
             disposeVaultMiniCubes();
 
-            board.classList.remove('clouds-bg', 'vault-bg', 'blurred-bg');
+            board.classList.remove('clouds-bg', 'vault-bg');
             setSoloPage('introScreen');
 
             splash.style.display = 'flex';
@@ -2415,7 +2428,7 @@
                 }, 4000);
 
                 const t3 = setTimeout(() => {
-                    board.classList.remove('vault-bg', 'blurred-bg');
+                    board.classList.remove('vault-bg');
                     board.classList.add('clouds-bg');
                     setSoloPage('scanWorkspace');
 
@@ -2441,7 +2454,7 @@
             const ch1 = document.getElementById('chapter1Screen');
             const scan = document.getElementById('scanWorkspace');
             const board = document.getElementById('retroBoard');
-            board.classList.remove('vault-bg', 'blurred-bg');
+            board.classList.remove('vault-bg');
             board.classList.add('clouds-bg');
             transitionPage(ch1, scan, 'backward');
         }
@@ -2457,7 +2470,7 @@
             stopVaultSpinning();
             disposeVaultMiniCubes();
 
-            board.classList.remove('clouds-bg', 'blurred-bg');
+            board.classList.remove('clouds-bg');
             board.classList.add('vault-bg');
             rankVault.classList.remove('defocused');
 
@@ -2615,7 +2628,7 @@
             stopVaultSpinning();
             disposeVaultMiniCubes();
 
-            board.classList.remove('clouds-bg', 'blurred-bg');
+            board.classList.remove('clouds-bg');
             board.classList.add('vault-bg');
             rankVault.classList.remove('defocused');
 
@@ -2633,7 +2646,7 @@
             const workspace = document.getElementById('scanWorkspace');
             const board = document.getElementById('retroBoard');
 
-            board.classList.remove('vault-bg', 'blurred-bg');
+            board.classList.remove('vault-bg');
             board.classList.add('clouds-bg');
 
             transitionPage(rankVault, workspace, 'backward');
@@ -2808,7 +2821,7 @@
 
                 if (holder) { holder.classList.remove('cube-shivering'); }
 
-                board.classList.remove('clouds-bg', 'blurred-bg');
+                board.classList.remove('clouds-bg');
                 board.classList.add('vault-bg');
                 vault.classList.remove('defocused');
                 if (dualRow) dualRow.classList.add('dock-hidden');
@@ -2935,7 +2948,7 @@
             currentVault.classList.remove('pos-center');
             currentVault.classList.add('pos-right');
 
-            board.classList.remove('clouds-bg', 'blurred-bg');
+            board.classList.remove('clouds-bg');
             board.classList.add('vault-bg');
             rankVault.classList.remove('defocused');
             rankVault.style.transition = 'none';
@@ -3032,7 +3045,7 @@
             stopVaultSpinning();
             disposeVaultMiniCubes();
 
-            board.classList.remove('vault-bg', 'blurred-bg');
+            board.classList.remove('vault-bg');
             board.classList.add('clouds-bg');
 
             transitionPage(vault, workspace, 'backward');
@@ -3320,7 +3333,7 @@
 
                 bctx.strokeStyle = k % 2 === 0 ? 'rgb(154, 154, 154)' : 'rgb(84, 84, 84)';
                 bctx.lineWidth = scale;
-                bctx.beginPath();
+                ctx.beginPath();
                 bctx.moveTo(sx, sy);
                 bctx.lineTo(sx + dx, sy + dy);
                 bctx.stroke();
@@ -3960,7 +3973,6 @@
             const vault = document.getElementById('memoryVault');
             const cubeStage = document.getElementById('cubeStage');
             const holder = document.getElementById('cubeDepthHolder');
-            const board = document.getElementById('retroBoard');
             const overlay = document.getElementById('inspectionTouchOverlay');
 
             if (activePickedSlot) {
@@ -3970,7 +3982,6 @@
             activePickedMiniEntry = null;
             if (holder) holder.style.transform = '';
             if (overlay) overlay.style.pointerEvents = 'auto';
-            if (board) board.classList.remove('blurred-bg');
             if (vault) vault.classList.remove('defocused');
             if (cubeStage) {
                 cubeStage.classList.remove('blurred');
@@ -3984,7 +3995,6 @@
             const vault = document.getElementById('memoryVault');
             const cubeStage = document.getElementById('cubeStage');
             const holder = document.getElementById('cubeDepthHolder');
-            const board = document.getElementById('retroBoard');
             const overlay = document.getElementById('inspectionTouchOverlay');
 
             if (inspectMorphRaf) {
@@ -4066,7 +4076,6 @@
 
             const vault = document.getElementById('memoryVault');
             const holder = document.getElementById('cubeDepthHolder');
-            const board = document.getElementById('retroBoard');
             const overlay = document.getElementById('inspectionTouchOverlay');
 
             if (inspectMorphRaf) {
@@ -4078,7 +4087,6 @@
             if (overlay) overlay.style.pointerEvents = 'none';
 
             cubeStage.classList.remove('blurred');
-            board.classList.remove('blurred-bg');
             vault.classList.remove('defocused');
 
             const { dx, dy, startScale } = getMiniCubeScreenMetrics(activePickedSlot);
