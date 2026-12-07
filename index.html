@@ -770,7 +770,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: flex-end;
-            padding: 4px 0 10px;
+            padding: 2px 0 6px;
             opacity: 0;
             transform: scale(0.97);
             transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
@@ -787,7 +787,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 12px;
+            margin-bottom: 6px;
             flex-shrink: 0;
             z-index: 4;
             pointer-events: none;
@@ -797,24 +797,24 @@
             display: block;
             width: auto;
             max-width: 96%;
-            max-height: clamp(78px, 11dvh, 102px);
+            max-height: clamp(74px, 10.5dvh, 96px);
             object-fit: contain;
             user-select: none;
             -webkit-user-drag: none;
             filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.25));
         }
 
-        /* Alan stage sits right on the top border of reward-frame-box like 777.png */
+        /* Alan stage sits directly on the top border of reward-frame-box like 777.png */
         .reward-alan-stage {
             position: relative;
             width: 100%;
-            height: clamp(270px, 35dvh, 330px);
+            height: clamp(330px, 43dvh, 420px);
             flex-shrink: 0;
             display: flex;
             align-items: flex-end;
             justify-content: center;
             z-index: 6;
-            margin-bottom: -2px;
+            margin-bottom: -14px;
             overflow: visible;
             pointer-events: none;
         }
@@ -822,11 +822,11 @@
         .reward-alan-img {
             display: block;
             width: auto;
-            height: clamp(220px, 28.5dvh, 265px);
+            height: clamp(290px, 39dvh, 375px);
             max-width: none;
             object-fit: contain;
             object-position: center bottom;
-            transform: scale(1.55);
+            transform: scale(1.75);
             transform-origin: center bottom;
             image-rendering: -webkit-optimize-contrast;
             image-rendering: crisp-edges;
@@ -837,9 +837,9 @@
 
         .reward-frame-box {
             position: relative;
-            z-index: 2;
+            z-index: 7;
             width: 100%;
-            min-height: clamp(168px, 21.5dvh, 200px);
+            min-height: clamp(162px, 20.5dvh, 192px);
             flex-shrink: 0;
             background-image: url('frame.png');
             background-size: cover;
@@ -847,7 +847,7 @@
             border: 2px solid var(--ink-dark);
             border-radius: 15px;
             overflow: hidden;
-            padding: 22px 14px 20px;
+            padding: 20px 14px 18px;
             box-shadow: 2px 3px 0px var(--ink-dark);
             display: flex;
             flex-direction: column;
@@ -901,6 +901,7 @@
             .reward-alan-stage {
                 height: clamp(172px, 24.5dvh, 206px);
                 margin-bottom: -10px;
+                z-index: 6;
             }
             .reward-alan-img {
                 height: clamp(164px, 23.5dvh, 196px);
@@ -911,6 +912,7 @@
                 min-height: 148px;
                 padding: 18px 12px 16px;
                 margin-bottom: 12px;
+                z-index: 2;
             }
             .reward-category-word {
                 margin: 5px 0 7px;
