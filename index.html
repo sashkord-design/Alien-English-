@@ -243,7 +243,6 @@
             object-fit: contain;
             user-select: none;
             -webkit-user-drag: none;
-            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
         }
 
         .cutout-num-img {
@@ -254,7 +253,6 @@
             object-fit: contain;
             user-select: none;
             -webkit-user-drag: none;
-            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
         }
 
         /* Background layers */
@@ -270,9 +268,8 @@
             z-index: 0;
             pointer-events: none;
             transform: scale(1);
-            filter: blur(0px);
-            transition: opacity 0.2s ease, filter 0.34s cubic-bezier(0.22, 1, 0.36, 1), transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-            will-change: filter, transform;
+            transition: opacity 0.2s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
         }
 
         .bg-first-page {
@@ -311,7 +308,6 @@
 
         .retro-board.blurred-bg .bg-layer {
             transform: none;
-            filter: none;
         }
 
         .content-wrap {
@@ -762,7 +758,7 @@
         .lesson1-option-box.correct::before { background-color: rgba(34, 197, 94, 0.82); }
         .lesson1-option-box.correct { border-color: #166534; color: #ffffff; }
 
-        /* WELL DONE REWARD LAYOUT — LARGE SCREEN */
+        /* WELL DONE REWARD LAYOUT */
         .lesson1-reward-banner {
             width: 100%;
             height: 100%;
@@ -773,7 +769,7 @@
             padding: 2px 0 4px;
             overflow: visible;
             opacity: 0;
-            transform: scale(0.97);
+            transform: scale(0.98);
             transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
@@ -789,7 +785,7 @@
             align-items: center;
             justify-content: center;
             margin-top: 2px;
-            margin-bottom: 4px;
+            margin-bottom: 6px;
             flex-shrink: 0;
             z-index: 14;
             pointer-events: none;
@@ -799,23 +795,22 @@
             display: block;
             width: auto;
             max-width: 98%;
-            max-height: clamp(86px, 12.2dvh, 114px);
+            max-height: clamp(82px, 11.8dvh, 108px);
             object-fit: contain;
             user-select: none;
             -webkit-user-drag: none;
-            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.25));
         }
 
         .reward-alan-stage {
             position: relative;
             width: 100%;
-            height: clamp(285px, 38dvh, 360px);
+            height: clamp(235px, 32dvh, 295px);
             flex-shrink: 0;
             display: flex;
             align-items: flex-end;
             justify-content: center;
             z-index: 2;
-            margin-bottom: -44px;
+            margin-bottom: 4px;
             overflow: visible;
             pointer-events: none;
         }
@@ -827,20 +822,17 @@
             max-width: 100%;
             object-fit: contain;
             object-position: center bottom;
-            transform: scale(1.12);
+            transform: translateY(-10px) scale(1.04);
             transform-origin: center bottom;
-            image-rendering: -webkit-optimize-contrast;
-            image-rendering: crisp-edges;
             user-select: none;
             -webkit-user-drag: none;
-            filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.24));
         }
 
         .reward-frame-box {
             position: relative;
             z-index: 3;
             width: 100%;
-            min-height: clamp(160px, 20.5dvh, 190px);
+            min-height: clamp(152px, 19.5dvh, 182px);
             flex-shrink: 0;
             background-image: url('frame.png');
             background-size: cover;
@@ -848,7 +840,7 @@
             border: 2px solid var(--ink-dark);
             border-radius: 15px;
             overflow: hidden;
-            padding: 18px 14px 16px;
+            padding: 16px 14px 14px;
             box-shadow: 2px 3px 0px var(--ink-dark);
             display: flex;
             flex-direction: column;
@@ -877,7 +869,7 @@
         }
 
         .reward-category-word {
-            margin: 8px 0 12px;
+            margin: 6px 0 10px;
             font-size: clamp(23px, 5.8vw, 28px);
             line-height: 1.1;
             font-weight: 800;
@@ -898,30 +890,29 @@
                 z-index: 14;
             }
             .reward-welldone-img {
-                max-height: clamp(72px, 11.2dvh, 92px);
+                max-height: clamp(70px, 10.8dvh, 88px);
                 max-width: 96%;
             }
             .reward-alan-stage {
-                height: clamp(220px, 31dvh, 255px);
-                margin-bottom: -38px;
+                height: clamp(195px, 27dvh, 228px);
+                margin-bottom: 2px;
                 z-index: 2;
             }
             .reward-alan-img {
                 height: 100%;
                 width: auto;
                 max-width: 100%;
-                transform: scale(1.1);
+                transform: translateY(-6px) scale(1.03);
                 transform-origin: center bottom;
-                image-rendering: auto;
             }
             .reward-frame-box {
-                min-height: 146px;
-                padding: 16px 12px 14px;
+                min-height: 142px;
+                padding: 14px 12px 12px;
                 margin-bottom: 4px;
                 z-index: 3;
             }
             .reward-category-word {
-                margin: 5px 0 7px;
+                margin: 4px 0 6px;
                 font-size: 21px;
             }
             .reward-line-top,
@@ -965,23 +956,25 @@
                (min-width: 376px) and (min-height: 781px),
                (min-height: 816px) {
             .lesson1-reward-banner {
-                transform: translateY(34px) scale(0.97);
+                justify-content: center;
+                gap: 8px;
+                transform: scale(0.99);
             }
 
             .lesson1-reward-banner.visible {
-                transform: translateY(34px) scale(1);
+                transform: scale(1);
             }
 
             .reward-alan-stage {
-                margin-bottom: -44px;
+                margin-bottom: 6px;
             }
 
             .reward-frame-box {
-                transform: translateY(130px);
+                transform: none;
             }
 
             .reward-alan-img {
-                transform: translateY(-18px) scale(1.12);
+                transform: translateY(-14px) scale(1.05);
             }
         }
 
@@ -996,7 +989,7 @@
             padding: 12px 16px 12px;
             position: relative;
             overflow: visible;
-            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease, opacity 0.3s ease;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
         }
 
         .rank-vault.defocused {
@@ -1178,7 +1171,7 @@
             padding: 12px 0 12px;
             position: relative;
             overflow: hidden;
-            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.34s ease, opacity 0.3s ease;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
         }
 
         .memory-vault.defocused {
@@ -3236,7 +3229,6 @@
                 ctx.save();
                 ctx.translate(cx, cy);
                 ctx.rotate(rot);
-                ctx.filter = `blur(${Math.max(0.8, (isCloud ? 4.2 : 1.5) * scale)}px)`;
 
                 traceIrregularSpeckContour(ctx, 0, 0, baseR, baseR * aspect, s + 10);
                 ctx.fillStyle = color;
@@ -3272,7 +3264,6 @@
                 const isLight = seededRand(s + 4) > 0.45;
 
                 ctx.save();
-                ctx.filter = `blur(${Math.max(0.6, 1.2 * scale)}px)`;
                 traceIrregularSpeckContour(ctx, mx, my, mr, mr * (0.65 + seededRand(s + 5) * 0.55), s + 12);
                 ctx.fillStyle = isLight ? 'rgba(206, 209, 216, 0.24)' : 'rgba(116, 120, 132, 0.22)';
                 ctx.fill();
