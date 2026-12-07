@@ -309,11 +309,6 @@
         .retro-board.vault-bg .bg-clouds-page { opacity: 0; }
         .retro-board.vault-bg .bg-vault-page { opacity: 1; }
 
-        .retro-board.blurred-bg .bg-layer {
-            transform: scale(1.06);
-            filter: blur(8px) brightness(0.88);
-        }
-
         .content-wrap {
             width: 100%;
             height: 100%;
@@ -958,6 +953,23 @@
             opacity: 1;
             transform: translateY(0);
             pointer-events: auto;
+        }
+
+        /* LARGE SCREEN REWARD POSITIONING */
+        @media (min-width: 431px),
+               (min-width: 376px) and (min-height: 781px),
+               (min-height: 816px) {
+            .lesson1-reward-banner {
+                transform: translateY(34px) scale(0.97);
+            }
+
+            .lesson1-reward-banner.visible {
+                transform: translateY(34px) scale(1);
+            }
+
+            .reward-alan-img {
+                transform: translateY(-18px) scale(1.12);
+            }
         }
 
         /* SINGLE LARGE CATEGORY CUBE VAULT */
