@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#22183a">
     <meta name="apple-mobile-web-app-title" content="Alan">
     <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Alan%20the%20Alien%22%2C%22short_name%22%3A%22Alan%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%2322183a%22%2C%22theme_color%22%3A%22%2322183a%22%7D">
     <title>Alan the Alien — English through stories</title>
@@ -53,7 +54,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: max(10px, env(safe-area-inset-top)) 0 max(14px, env(safe-area-inset-bottom));
+            padding: max(8px, env(safe-area-inset-top)) 0 max(10px, env(safe-area-inset-bottom));
             overflow: hidden;
         }
 
@@ -245,12 +246,15 @@
             -webkit-user-drag: none;
         }
 
-        /* Crisp full-bleed background layers without blur or stretching */
+        /* Full-bleed background layers extended past safe edges so no top/bottom strip ever shows */
         .bg-layer {
             position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100dvh;
+            top: -56px;
+            left: -24px;
+            right: -24px;
+            bottom: -56px;
+            width: calc(100% + 48px);
+            height: calc(100dvh + 112px);
             background-color: var(--vault-base);
             z-index: 0;
             pointer-events: none;
@@ -3143,8 +3147,8 @@
 
             const blotchCount = 34;
             const darkPalette = useReferenceColors
-                ? ['rgba(124, 128, 138, 0.28)', 'rgba(104, 108, 118, 0.24)', 'rgba(142, 146, 156, 0.22)']
-                : ['rgba(122, 126, 138, 0.34)', 'rgba(102, 106, 118, 0.30)', 'rgba(138, 142, 154, 0.26)'];
+                ? ['rgba(104, 108, 120, 0.34)', 'rgba(86, 90, 102, 0.30)', 'rgba(122, 126, 138, 0.26)']
+                : ['rgba(102, 106, 120, 0.38)', 'rgba(84, 88, 100, 0.34)', 'rgba(120, 124, 136, 0.30)'];
 
             for (let i = 0; i < blotchCount; i++) {
                 const s = seedOffset * 251 + i * 53;
@@ -3197,7 +3201,7 @@
 
                 ctx.save();
                 traceIrregularSpeckContour(ctx, mx, my, mr, mr * (0.65 + seededRand(s + 5) * 0.55), s + 12);
-                ctx.fillStyle = isLight ? 'rgba(206, 209, 216, 0.24)' : 'rgba(116, 120, 132, 0.22)';
+                ctx.fillStyle = isLight ? 'rgba(182, 186, 196, 0.22)' : 'rgba(96, 100, 114, 0.25)';
                 ctx.fill();
                 ctx.restore();
             }
@@ -3272,7 +3276,7 @@
             ctx.drawImage(temp, -size / 2, -size / 2, size, size);
             ctx.restore();
 
-            ctx.fillStyle = 'rgba(164, 168, 178, 0.34)';
+            ctx.fillStyle = 'rgba(138, 143, 156, 0.42)';
             ctx.fillRect(0, 0, size, size);
 
             drawAgedBlottedGreyPatches(ctx, size, seedOffset, true);
@@ -3281,7 +3285,7 @@
         }
 
         function drawFallbackCube1_3Base(ctx, size, seedOffset) {
-            ctx.fillStyle = '#bcc0c9';
+            ctx.fillStyle = '#a6abb8';
             ctx.fillRect(0, 0, size, size);
             drawAgedBlottedGreyPatches(ctx, size, seedOffset, false);
         }
@@ -3300,15 +3304,15 @@
                 const gh = (1.8 + seededRand(s + 4) * 2.6) * scale;
                 const pick = seededRand(s + 5);
 
-                if (pick < 0.42) {
-                    ctx.fillStyle = 'rgba(204, 207, 214, 0.22)';
-                    bctx.fillStyle = 'rgb(162, 162, 162)';
-                } else if (pick < 0.88) {
-                    ctx.fillStyle = 'rgba(112, 116, 126, 0.24)';
-                    bctx.fillStyle = 'rgb(90, 90, 90)';
+                if (pick < 0.36) {
+                    ctx.fillStyle = 'rgba(182, 186, 196, 0.18)';
+                    bctx.fillStyle = 'rgb(158, 158, 158)';
+                } else if (pick < 0.85) {
+                    ctx.fillStyle = 'rgba(98, 102, 114, 0.26)';
+                    bctx.fillStyle = 'rgb(88, 88, 88)';
                 } else {
-                    ctx.fillStyle = 'rgba(72, 75, 84, 0.26)';
-                    bctx.fillStyle = 'rgb(58, 58, 58)';
+                    ctx.fillStyle = 'rgba(62, 65, 75, 0.28)';
+                    bctx.fillStyle = 'rgb(56, 56, 56)';
                 }
 
                 ctx.fillRect(gx, gy, gw, gh);
@@ -3324,14 +3328,14 @@
                 const dx = Math.cos(ang) * len;
                 const dy = Math.sin(ang) * len;
 
-                ctx.strokeStyle = k % 2 === 0 ? 'rgba(208, 211, 218, 0.17)' : 'rgba(92, 96, 106, 0.21)';
+                ctx.strokeStyle = k % 2 === 0 ? 'rgba(186, 190, 200, 0.14)' : 'rgba(78, 82, 94, 0.22)';
                 ctx.lineWidth = scale;
                 ctx.beginPath();
                 ctx.moveTo(sx, sy);
                 ctx.lineTo(sx + dx, sy + dy);
                 ctx.stroke();
 
-                bctx.strokeStyle = k % 2 === 0 ? 'rgb(154, 154, 154)' : 'rgb(84, 84, 84)';
+                bctx.strokeStyle = k % 2 === 0 ? 'rgb(152, 152, 152)' : 'rgb(82, 82, 82)';
                 bctx.lineWidth = scale;
                 ctx.beginPath();
                 bctx.moveTo(sx, sy);
@@ -3397,7 +3401,7 @@
                 ctx.lineWidth = 1.4 * scale;
                 ctx.stroke();
 
-                ctx.fillStyle = 'rgba(233, 213, 255, 0.48)';
+                ctx.fillStyle = 'rgba(233, 213, 255, 0.42)';
                 ctx.beginPath();
                 ctx.ellipse(-rx * 0.25, -ry * 0.25, rx * 0.28, ry * 0.2, -0.3, 0, Math.PI * 2);
                 ctx.fill();
@@ -3459,7 +3463,7 @@
                 }
 
                 ctx.closePath();
-                ctx.fillStyle = i % 2 === 0 ? 'rgba(130, 134, 144, 0.72)' : 'rgba(186, 189, 198, 0.65)';
+                ctx.fillStyle = i % 2 === 0 ? 'rgba(116, 120, 132, 0.76)' : 'rgba(162, 166, 178, 0.68)';
                 ctx.fill();
                 ctx.strokeStyle = 'rgba(24, 24, 27, 0.82)';
                 ctx.lineWidth = 2.1 * scale;
@@ -3492,7 +3496,7 @@
                 ctx.globalAlpha = alpha;
                 ctx.font = fontStr;
                 if (haloWidth > 0) {
-                    ctx.strokeStyle = 'rgba(202, 205, 212, 0.78)';
+                    ctx.strokeStyle = 'rgba(184, 188, 198, 0.78)';
                     ctx.lineWidth = haloWidth * scale;
                     ctx.strokeText(txt, x, y);
                 }
