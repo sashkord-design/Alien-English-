@@ -6,7 +6,6 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#22183a">
     <meta name="apple-mobile-web-app-title" content="Alan">
     <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Alan%20the%20Alien%22%2C%22short_name%22%3A%22Alan%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%2322183a%22%2C%22theme_color%22%3A%22%2322183a%22%7D">
     <title>Alan the Alien — English through stories</title>
@@ -36,8 +35,8 @@
 
         html, body {
             width: 100%;
-            height: 100%;
-            min-height: 100dvh;
+            min-height: 100%;
+            height: calc(100dvh + 48px);
             background-color: var(--vault-base);
             color: var(--ink-dark);
             overflow: hidden;
@@ -46,31 +45,37 @@
 
         .retro-board {
             position: fixed;
-            inset: 0;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: -48px;
             width: 100%;
-            height: 100dvh;
+            height: calc(100dvh + 48px);
             background-color: var(--vault-base);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: max(8px, env(safe-area-inset-top)) 0 max(10px, env(safe-area-inset-bottom));
+            padding: max(10px, env(safe-area-inset-top)) 0 calc(max(14px, env(safe-area-inset-bottom)) + 48px);
             overflow: hidden;
         }
 
         /* START SPLASH PAGE */
         .start-splash {
             position: fixed;
-            inset: 0;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: -48px;
             width: 100%;
-            height: 100dvh;
+            height: calc(100dvh + 48px);
             z-index: 60;
             background: linear-gradient(to bottom, #1c7aa9 0%, #2d8fbe 45%, #8aa95e 76%, #4b4f58 100%);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: flex-end;
-            padding: 24px 16px max(26px, env(safe-area-inset-bottom));
+            padding: 24px 16px calc(max(26px, env(safe-area-inset-bottom)) + 48px);
             overflow: hidden;
             transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: transform;
@@ -78,9 +83,10 @@
 
         .splash-img-direct {
             position: absolute;
-            inset: 0;
+            top: 0;
+            left: 0;
             width: 100%;
-            height: 100%;
+            height: calc(100dvh + 48px);
             object-fit: contain;
             object-position: center center;
             display: block;
@@ -163,9 +169,12 @@
         /* PROLOGUE & CHAPTER BLACKOUT TITLE CURTAIN */
         .prologue-curtain {
             position: fixed;
-            inset: 0;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: -48px;
             width: 100%;
-            height: 100dvh;
+            height: calc(100dvh + 48px);
             z-index: 80;
             background-color: #05060a;
             display: none;
@@ -234,6 +243,7 @@
             object-fit: contain;
             user-select: none;
             -webkit-user-drag: none;
+            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
         }
 
         .cutout-num-img {
@@ -244,25 +254,25 @@
             object-fit: contain;
             user-select: none;
             -webkit-user-drag: none;
+            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
         }
 
-        /* Full-bleed background layers extended past safe edges so no top/bottom strip ever shows */
+        /* Background layers */
         .bg-layer {
             position: fixed;
-            top: -56px;
-            left: -24px;
-            right: -24px;
-            bottom: -56px;
-            width: calc(100% + 48px);
-            height: calc(100dvh + 112px);
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: -48px;
+            width: 100%;
+            height: calc(100dvh + 48px);
             background-color: var(--vault-base);
             z-index: 0;
             pointer-events: none;
-            transform: none !important;
-            filter: none !important;
-            backdrop-filter: none !important;
-            -webkit-backdrop-filter: none !important;
-            transition: opacity 0.2s ease;
+            transform: scale(1);
+            filter: blur(0px);
+            transition: opacity 0.2s ease, filter 0.34s cubic-bezier(0.22, 1, 0.36, 1), transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: filter, transform;
         }
 
         .bg-first-page {
@@ -298,6 +308,11 @@
         .retro-board.vault-bg .bg-first-page,
         .retro-board.vault-bg .bg-clouds-page { opacity: 0; }
         .retro-board.vault-bg .bg-vault-page { opacity: 1; }
+
+        .retro-board.blurred-bg .bg-layer {
+            transform: scale(1.06);
+            filter: blur(8px) brightness(0.88);
+        }
 
         .content-wrap {
             width: 100%;
@@ -615,7 +630,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            padding: 4px 12px 8px;
+            padding: 4px 10px 8px;
             position: relative;
         }
 
@@ -870,10 +885,9 @@
             }
         }
 
-        /* Yellow button matched to frame width and sliding up smoothly from bottom */
         .lesson1-bottom-slot {
             width: 100%;
-            max-width: 100%;
+            max-width: 280px;
             min-height: 48px;
             display: flex;
             align-items: center;
@@ -911,10 +925,11 @@
             padding: 12px 16px 12px;
             position: relative;
             overflow: visible;
-            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease, opacity 0.3s ease;
         }
 
         .rank-vault.defocused {
+            filter: blur(5px) brightness(0.84);
             pointer-events: none;
         }
 
@@ -1093,10 +1108,11 @@
             padding: 12px 0 12px;
             position: relative;
             overflow: hidden;
-            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.34s ease, opacity 0.3s ease;
         }
 
         .memory-vault.defocused {
+            filter: blur(5px) brightness(0.84);
             pointer-events: none;
         }
 
@@ -1230,7 +1246,7 @@
             box-shadow: 1px 1px 0px var(--ink-dark);
         }
 
-        /* THREE.JS WEBGL 3D CUBE STAGE WITH BACKGROUND BLUR */
+        /* THREE.JS WEBGL 3D CUBE STAGE */
         .cube-stage {
             display: none;
             position: fixed;
@@ -1245,16 +1261,6 @@
             z-index: 40;
             padding: 16px;
             cursor: pointer;
-            background-color: rgba(15, 10, 30, 0.12);
-            backdrop-filter: blur(0px);
-            -webkit-backdrop-filter: blur(0px);
-            transition: backdrop-filter 0.32s ease, -webkit-backdrop-filter 0.32s ease, background-color 0.32s ease;
-        }
-
-        .cube-stage.blurred {
-            background-color: rgba(15, 10, 30, 0.34);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
         }
 
         .webgl-cube-holder {
@@ -2006,7 +2012,7 @@
             const board = document.getElementById('retroBoard');
 
             resetLesson1State();
-            board.classList.remove('vault-bg');
+            board.classList.remove('vault-bg', 'blurred-bg');
             board.classList.add('clouds-bg');
 
             transitionPage(scan, lesson1, 'forward');
@@ -2078,7 +2084,7 @@
             stopVaultSpinning();
             disposeVaultMiniCubes();
 
-            board.classList.remove('clouds-bg');
+            board.classList.remove('clouds-bg', 'blurred-bg');
             board.classList.add('vault-bg');
             rankVault.classList.remove('defocused');
 
@@ -2196,7 +2202,7 @@
             stopVaultSpinning();
             disposeVaultMiniCubes();
 
-            board.classList.remove('clouds-bg', 'vault-bg');
+            board.classList.remove('clouds-bg', 'vault-bg', 'blurred-bg');
             setSoloPage('introScreen');
 
             splash.style.display = 'flex';
@@ -2432,7 +2438,7 @@
                 }, 4000);
 
                 const t3 = setTimeout(() => {
-                    board.classList.remove('vault-bg');
+                    board.classList.remove('vault-bg', 'blurred-bg');
                     board.classList.add('clouds-bg');
                     setSoloPage('scanWorkspace');
 
@@ -2458,7 +2464,7 @@
             const ch1 = document.getElementById('chapter1Screen');
             const scan = document.getElementById('scanWorkspace');
             const board = document.getElementById('retroBoard');
-            board.classList.remove('vault-bg');
+            board.classList.remove('vault-bg', 'blurred-bg');
             board.classList.add('clouds-bg');
             transitionPage(ch1, scan, 'backward');
         }
@@ -2474,7 +2480,7 @@
             stopVaultSpinning();
             disposeVaultMiniCubes();
 
-            board.classList.remove('clouds-bg');
+            board.classList.remove('clouds-bg', 'blurred-bg');
             board.classList.add('vault-bg');
             rankVault.classList.remove('defocused');
 
@@ -2632,7 +2638,7 @@
             stopVaultSpinning();
             disposeVaultMiniCubes();
 
-            board.classList.remove('clouds-bg');
+            board.classList.remove('clouds-bg', 'blurred-bg');
             board.classList.add('vault-bg');
             rankVault.classList.remove('defocused');
 
@@ -2650,7 +2656,7 @@
             const workspace = document.getElementById('scanWorkspace');
             const board = document.getElementById('retroBoard');
 
-            board.classList.remove('vault-bg');
+            board.classList.remove('vault-bg', 'blurred-bg');
             board.classList.add('clouds-bg');
 
             transitionPage(rankVault, workspace, 'backward');
@@ -2825,7 +2831,7 @@
 
                 if (holder) { holder.classList.remove('cube-shivering'); }
 
-                board.classList.remove('clouds-bg');
+                board.classList.remove('clouds-bg', 'blurred-bg');
                 board.classList.add('vault-bg');
                 vault.classList.remove('defocused');
                 if (dualRow) dualRow.classList.add('dock-hidden');
@@ -2952,7 +2958,7 @@
             currentVault.classList.remove('pos-center');
             currentVault.classList.add('pos-right');
 
-            board.classList.remove('clouds-bg');
+            board.classList.remove('clouds-bg', 'blurred-bg');
             board.classList.add('vault-bg');
             rankVault.classList.remove('defocused');
             rankVault.style.transition = 'none';
@@ -3049,7 +3055,7 @@
             stopVaultSpinning();
             disposeVaultMiniCubes();
 
-            board.classList.remove('vault-bg');
+            board.classList.remove('vault-bg', 'blurred-bg');
             board.classList.add('clouds-bg');
 
             transitionPage(vault, workspace, 'backward');
@@ -3147,8 +3153,8 @@
 
             const blotchCount = 34;
             const darkPalette = useReferenceColors
-                ? ['rgba(104, 108, 120, 0.34)', 'rgba(86, 90, 102, 0.30)', 'rgba(122, 126, 138, 0.26)']
-                : ['rgba(102, 106, 120, 0.38)', 'rgba(84, 88, 100, 0.34)', 'rgba(120, 124, 136, 0.30)'];
+                ? ['rgba(124, 128, 138, 0.28)', 'rgba(104, 108, 118, 0.24)', 'rgba(142, 146, 156, 0.22)']
+                : ['rgba(122, 126, 138, 0.34)', 'rgba(102, 106, 118, 0.30)', 'rgba(138, 142, 154, 0.26)'];
 
             for (let i = 0; i < blotchCount; i++) {
                 const s = seedOffset * 251 + i * 53;
@@ -3165,6 +3171,7 @@
                 ctx.save();
                 ctx.translate(cx, cy);
                 ctx.rotate(rot);
+                ctx.filter = `blur(${Math.max(0.8, (isCloud ? 4.2 : 1.5) * scale)}px)`;
 
                 traceIrregularSpeckContour(ctx, 0, 0, baseR, baseR * aspect, s + 10);
                 ctx.fillStyle = color;
@@ -3200,8 +3207,9 @@
                 const isLight = seededRand(s + 4) > 0.45;
 
                 ctx.save();
+                ctx.filter = `blur(${Math.max(0.6, 1.2 * scale)}px)`;
                 traceIrregularSpeckContour(ctx, mx, my, mr, mr * (0.65 + seededRand(s + 5) * 0.55), s + 12);
-                ctx.fillStyle = isLight ? 'rgba(182, 186, 196, 0.22)' : 'rgba(96, 100, 114, 0.25)';
+                ctx.fillStyle = isLight ? 'rgba(206, 209, 216, 0.24)' : 'rgba(116, 120, 132, 0.22)';
                 ctx.fill();
                 ctx.restore();
             }
@@ -3276,7 +3284,7 @@
             ctx.drawImage(temp, -size / 2, -size / 2, size, size);
             ctx.restore();
 
-            ctx.fillStyle = 'rgba(138, 143, 156, 0.42)';
+            ctx.fillStyle = 'rgba(164, 168, 178, 0.34)';
             ctx.fillRect(0, 0, size, size);
 
             drawAgedBlottedGreyPatches(ctx, size, seedOffset, true);
@@ -3285,7 +3293,7 @@
         }
 
         function drawFallbackCube1_3Base(ctx, size, seedOffset) {
-            ctx.fillStyle = '#a6abb8';
+            ctx.fillStyle = '#bcc0c9';
             ctx.fillRect(0, 0, size, size);
             drawAgedBlottedGreyPatches(ctx, size, seedOffset, false);
         }
@@ -3304,15 +3312,15 @@
                 const gh = (1.8 + seededRand(s + 4) * 2.6) * scale;
                 const pick = seededRand(s + 5);
 
-                if (pick < 0.36) {
-                    ctx.fillStyle = 'rgba(182, 186, 196, 0.18)';
-                    bctx.fillStyle = 'rgb(158, 158, 158)';
-                } else if (pick < 0.85) {
-                    ctx.fillStyle = 'rgba(98, 102, 114, 0.26)';
-                    bctx.fillStyle = 'rgb(88, 88, 88)';
+                if (pick < 0.42) {
+                    ctx.fillStyle = 'rgba(204, 207, 214, 0.22)';
+                    bctx.fillStyle = 'rgb(162, 162, 162)';
+                } else if (pick < 0.88) {
+                    ctx.fillStyle = 'rgba(112, 116, 126, 0.24)';
+                    bctx.fillStyle = 'rgb(90, 90, 90)';
                 } else {
-                    ctx.fillStyle = 'rgba(62, 65, 75, 0.28)';
-                    bctx.fillStyle = 'rgb(56, 56, 56)';
+                    ctx.fillStyle = 'rgba(72, 75, 84, 0.26)';
+                    bctx.fillStyle = 'rgb(58, 58, 58)';
                 }
 
                 ctx.fillRect(gx, gy, gw, gh);
@@ -3328,18 +3336,18 @@
                 const dx = Math.cos(ang) * len;
                 const dy = Math.sin(ang) * len;
 
-                ctx.strokeStyle = k % 2 === 0 ? 'rgba(186, 190, 200, 0.14)' : 'rgba(78, 82, 94, 0.22)';
+                ctx.strokeStyle = k % 2 === 0 ? 'rgba(208, 211, 218, 0.17)' : 'rgba(92, 96, 106, 0.21)';
                 ctx.lineWidth = scale;
                 ctx.beginPath();
                 ctx.moveTo(sx, sy);
                 ctx.lineTo(sx + dx, sy + dy);
                 ctx.stroke();
 
-                bctx.strokeStyle = k % 2 === 0 ? 'rgb(152, 152, 152)' : 'rgb(82, 82, 82)';
+                bctx.strokeStyle = k % 2 === 0 ? 'rgb(154, 154, 154)' : 'rgb(84, 84, 84)';
                 bctx.lineWidth = scale;
                 ctx.beginPath();
-                bctx.moveTo(sx, sy);
-                bctx.lineTo(sx + dx, sy + dy);
+                ctx.moveTo(sx, sy);
+                ctx.lineTo(sx + dx, sy + dy);
                 bctx.stroke();
             }
         }
@@ -3401,7 +3409,7 @@
                 ctx.lineWidth = 1.4 * scale;
                 ctx.stroke();
 
-                ctx.fillStyle = 'rgba(233, 213, 255, 0.42)';
+                ctx.fillStyle = 'rgba(233, 213, 255, 0.48)';
                 ctx.beginPath();
                 ctx.ellipse(-rx * 0.25, -ry * 0.25, rx * 0.28, ry * 0.2, -0.3, 0, Math.PI * 2);
                 ctx.fill();
@@ -3463,7 +3471,7 @@
                 }
 
                 ctx.closePath();
-                ctx.fillStyle = i % 2 === 0 ? 'rgba(116, 120, 132, 0.76)' : 'rgba(162, 166, 178, 0.68)';
+                ctx.fillStyle = i % 2 === 0 ? 'rgba(130, 134, 144, 0.72)' : 'rgba(186, 189, 198, 0.65)';
                 ctx.fill();
                 ctx.strokeStyle = 'rgba(24, 24, 27, 0.82)';
                 ctx.lineWidth = 2.1 * scale;
@@ -3496,7 +3504,7 @@
                 ctx.globalAlpha = alpha;
                 ctx.font = fontStr;
                 if (haloWidth > 0) {
-                    ctx.strokeStyle = 'rgba(184, 188, 198, 0.78)';
+                    ctx.strokeStyle = 'rgba(202, 205, 212, 0.78)';
                     ctx.lineWidth = haloWidth * scale;
                     ctx.strokeText(txt, x, y);
                 }
@@ -3977,6 +3985,7 @@
             const vault = document.getElementById('memoryVault');
             const cubeStage = document.getElementById('cubeStage');
             const holder = document.getElementById('cubeDepthHolder');
+            const board = document.getElementById('retroBoard');
             const overlay = document.getElementById('inspectionTouchOverlay');
 
             if (activePickedSlot) {
@@ -3986,11 +3995,9 @@
             activePickedMiniEntry = null;
             if (holder) holder.style.transform = '';
             if (overlay) overlay.style.pointerEvents = 'auto';
+            if (board) board.classList.remove('blurred-bg');
             if (vault) vault.classList.remove('defocused');
-            if (cubeStage) {
-                cubeStage.classList.remove('blurred');
-                cubeStage.style.display = 'none';
-            }
+            if (cubeStage) cubeStage.style.display = 'none';
         }
 
         function inspectMemoryCube(wordData, sourceSlot, cubeSeedBase = 1) {
@@ -3999,6 +4006,7 @@
             const vault = document.getElementById('memoryVault');
             const cubeStage = document.getElementById('cubeStage');
             const holder = document.getElementById('cubeDepthHolder');
+            const board = document.getElementById('retroBoard');
             const overlay = document.getElementById('inspectionTouchOverlay');
 
             if (inspectMorphRaf) {
@@ -4012,7 +4020,6 @@
             activePickedSlot = sourceSlot || null;
             activePickedMiniEntry = vaultMiniCubes.find((m) => m.slotEl === sourceSlot) || null;
 
-            cubeStage.classList.remove('blurred');
             cubeStage.style.display = 'flex';
             initThreeCube(wordData, cubeSeedBase);
 
@@ -4037,7 +4044,7 @@
 
             requestAnimationFrame(() => {
                 vault.classList.add('defocused');
-                cubeStage.classList.add('blurred');
+                board.classList.add('blurred-bg');
             });
 
             const duration = 360;
@@ -4080,6 +4087,7 @@
 
             const vault = document.getElementById('memoryVault');
             const holder = document.getElementById('cubeDepthHolder');
+            const board = document.getElementById('retroBoard');
             const overlay = document.getElementById('inspectionTouchOverlay');
 
             if (inspectMorphRaf) {
@@ -4090,7 +4098,7 @@
             isInspectTransitioning = true;
             if (overlay) overlay.style.pointerEvents = 'none';
 
-            cubeStage.classList.remove('blurred');
+            board.classList.remove('blurred-bg');
             vault.classList.remove('defocused');
 
             const { dx, dy, startScale } = getMiniCubeScreenMetrics(activePickedSlot);
