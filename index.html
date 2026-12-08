@@ -245,7 +245,7 @@
             -webkit-user-drag: none;
         }
 
-        /* Crisp full-bleed background layers without blur or stretching */
+        /* Background layers with contain so nothing is cropped on screen edges */
         .bg-layer {
             position: fixed;
             inset: 0;
@@ -264,7 +264,7 @@
         .bg-first-page {
             background-color: #163352;
             background-image: url('Background0.jpeg'), url('Background0.webp'), url('Background0.png');
-            background-size: cover;
+            background-size: contain;
             background-position: center center;
             background-repeat: no-repeat;
             opacity: 1;
@@ -273,7 +273,7 @@
         .bg-clouds-page {
             background-color: #c88d7c;
             background-image: url('Background3.webp'), url('Background3.png'), url('Background3.jpg'), url('Background3.jpeg');
-            background-size: cover;
+            background-size: contain;
             background-position: center center;
             background-repeat: no-repeat;
             opacity: 0;
@@ -282,7 +282,7 @@
         .bg-vault-page {
             background-color: var(--vault-base);
             background-image: url('Background2.webp');
-            background-size: cover;
+            background-size: contain;
             background-position: center center;
             background-repeat: no-repeat;
             opacity: 0;
@@ -629,7 +629,7 @@
             align-items: center;
             justify-content: center;
             position: relative;
-            overflow: hidden;
+            overflow: visible;
         }
 
         .lesson1-content {
@@ -749,7 +749,7 @@
         .lesson1-option-box.correct::before { background-color: rgba(34, 197, 94, 0.82); }
         .lesson1-option-box.correct { border-color: #166534; color: #ffffff; }
 
-        /* WELL DONE REWARD LAYOUT + GUARANTEED KEYFRAME ANIMATIONS (NO CLIPPING) */
+        /* WELL DONE REWARD LAYOUT — FULL IMAGE VISIBLE WITHOUT CLIPPING */
         .lesson1-reward-banner {
             width: 100%;
             height: 100%;
@@ -759,7 +759,7 @@
             justify-content: space-between;
             gap: 6px;
             padding: 4px 0;
-            overflow: hidden;
+            overflow: visible;
         }
 
         .lesson1-reward-banner.visible {
@@ -802,8 +802,8 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 0 4px;
-            overflow: hidden;
+            padding: 2px 4px;
+            overflow: visible;
             pointer-events: none;
         }
 
@@ -822,35 +822,35 @@
         }
 
         .lesson1-reward-banner.visible .reward-composite-img {
-            animation: alan-frame-zoom-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+            animation: alan-frame-zoom-in 0.46s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
         }
 
         @keyframes welldone-drop-in {
             0% {
                 opacity: 0;
-                transform: translateY(-28px) scale(0.95);
+                transform: translateY(-20px);
             }
             100% {
                 opacity: 1;
-                transform: translateY(0) scale(1);
+                transform: translateY(0);
             }
         }
 
         @keyframes alan-frame-zoom-in {
             0% {
                 opacity: 0;
-                transform: scale(0.84) translateZ(0);
+                transform: translateY(8px);
             }
             100% {
                 opacity: 1;
-                transform: scale(1) translateZ(0);
+                transform: translateY(0);
             }
         }
 
         @keyframes yellow-btn-rise-in {
             0% {
                 opacity: 0;
-                transform: translateY(24px);
+                transform: translateY(20px);
             }
             100% {
                 opacity: 1;
@@ -879,7 +879,7 @@
         .lesson1-go-cube-btn {
             width: 100%;
             opacity: 0;
-            transform: translateY(24px);
+            transform: translateY(20px);
             pointer-events: none;
             will-change: transform, opacity;
         }
@@ -1224,7 +1224,7 @@
             box-shadow: 1px 1px 0px var(--ink-dark);
         }
 
-        /* THREE.JS WEBGL 3D CUBE STAGE WITH BACKGROUND BLUR */
+        /* THREE.JS WEBGL 3D CUBE STAGE */
         .cube-stage {
             display: none;
             position: fixed;
@@ -1239,16 +1239,12 @@
             z-index: 40;
             padding: 16px;
             cursor: pointer;
-            background-color: rgba(15, 10, 30, 0.12);
-            backdrop-filter: blur(0px);
-            -webkit-backdrop-filter: blur(0px);
-            transition: backdrop-filter 0.32s ease, -webkit-backdrop-filter 0.32s ease, background-color 0.32s ease;
+            background-color: rgba(15, 10, 30, 0.24);
+            transition: background-color 0.25s ease;
         }
 
         .cube-stage.blurred {
-            background-color: rgba(15, 10, 30, 0.34);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
+            background-color: rgba(15, 10, 30, 0.42);
         }
 
         .webgl-cube-holder {
@@ -3331,9 +3327,9 @@
 
                 bctx.strokeStyle = k % 2 === 0 ? 'rgb(154, 154, 154)' : 'rgb(84, 84, 84)';
                 bctx.lineWidth = scale;
-                ctx.beginPath();
-                ctx.moveTo(sx, sy);
-                ctx.lineTo(sx + dx, sy + dy);
+                bctx.beginPath();
+                bctx.moveTo(sx, sy);
+                bctx.lineTo(sx + dx, sy + dy);
                 bctx.stroke();
             }
         }
