@@ -243,7 +243,6 @@
             object-fit: contain;
             user-select: none;
             -webkit-user-drag: none;
-            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
         }
 
         .cutout-num-img {
@@ -254,10 +253,9 @@
             object-fit: contain;
             user-select: none;
             -webkit-user-drag: none;
-            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
         }
 
-        /* Background layers */
+        /* Crisp full-bleed background layers (no blur or scale distortion) */
         .bg-layer {
             position: fixed;
             top: 0;
@@ -269,10 +267,9 @@
             background-color: var(--vault-base);
             z-index: 0;
             pointer-events: none;
-            transform: scale(1);
-            filter: blur(0px);
-            transition: opacity 0.2s ease, filter 0.34s cubic-bezier(0.22, 1, 0.36, 1), transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-            will-change: filter, transform;
+            transform: none !important;
+            filter: none !important;
+            transition: opacity 0.2s ease;
         }
 
         .bg-first-page {
@@ -310,8 +307,8 @@
         .retro-board.vault-bg .bg-vault-page { opacity: 1; }
 
         .retro-board.blurred-bg .bg-layer {
-            transform: scale(1.06);
-            filter: blur(8px) brightness(0.88);
+            transform: none !important;
+            filter: none !important;
         }
 
         .content-wrap {
@@ -630,7 +627,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            padding: 4px 10px 8px;
+            padding: 4px 12px 8px;
             position: relative;
         }
 
@@ -762,25 +759,20 @@
         .lesson1-option-box.correct::before { background-color: rgba(34, 197, 94, 0.82); }
         .lesson1-option-box.correct { border-color: #166534; color: #ffffff; }
 
-        /* WELL DONE REWARD LAYOUT — LARGE SCREEN */
+        /* WELL DONE REWARD LAYOUT */
         .lesson1-reward-banner {
             width: 100%;
             height: 100%;
             display: none;
             flex-direction: column;
             align-items: center;
-            justify-content: flex-start;
-            padding: 2px 0 4px;
+            justify-content: space-between;
+            padding: 0;
             overflow: visible;
-            opacity: 0;
-            transform: scale(0.97);
-            transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .lesson1-reward-banner.visible {
             display: flex;
-            opacity: 1;
-            transform: scale(1);
         }
 
         .reward-welldone-header {
@@ -788,8 +780,8 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-top: 2px;
-            margin-bottom: 4px;
+            margin-top: clamp(18px, 3.2dvh, 36px);
+            margin-bottom: 2px;
             flex-shrink: 0;
             z-index: 14;
             pointer-events: none;
@@ -798,166 +790,101 @@
         .reward-welldone-img {
             display: block;
             width: auto;
-            max-width: 98%;
-            max-height: clamp(86px, 12.2dvh, 114px);
+            max-width: 100%;
+            max-height: clamp(90px, 13.2dvh, 122px);
             object-fit: contain;
             user-select: none;
             -webkit-user-drag: none;
-            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.25));
+            opacity: 0;
+            transform: translateY(-28px) scale(0.96);
+            transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform, opacity;
         }
 
-        .reward-alan-stage {
+        .lesson1-reward-banner.visible .reward-welldone-img {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .reward-composite-stage {
             position: relative;
             width: 100%;
-            height: clamp(285px, 38dvh, 360px);
-            flex-shrink: 0;
+            flex: 1 1 auto;
+            min-height: 0;
             display: flex;
-            align-items: flex-end;
+            align-items: center;
             justify-content: center;
-            z-index: 12;
-            margin-bottom: -44px;
+            padding: 0;
             overflow: visible;
             pointer-events: none;
         }
 
-        .reward-alan-img {
+        .reward-composite-img {
             display: block;
             width: auto;
-            height: 100%;
+            height: auto;
             max-width: 100%;
+            max-height: 100%;
             object-fit: contain;
-            object-position: center bottom;
-            transform: scale(1.12);
-            transform-origin: center bottom;
-            image-rendering: -webkit-optimize-contrast;
-            image-rendering: crisp-edges;
+            object-position: center center;
             user-select: none;
             -webkit-user-drag: none;
-            filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.24));
+            opacity: 0;
+            transform: scale(0.68) translateZ(0);
+            transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform, opacity;
         }
 
-        .reward-frame-box {
-            position: relative;
-            z-index: 3;
-            width: 100%;
-            min-height: clamp(160px, 20.5dvh, 190px);
-            flex-shrink: 0;
-            background-image: url('frame.png');
-            background-size: cover;
-            background-position: center;
-            border: 2px solid var(--ink-dark);
-            border-radius: 15px;
-            overflow: hidden;
-            padding: 18px 14px 16px;
-            box-shadow: 2px 3px 0px var(--ink-dark);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
+        .lesson1-reward-banner.visible .reward-composite-img {
+            opacity: 1;
+            transform: scale(1) translateZ(0);
         }
 
-        .reward-message-block {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            color: var(--ink-dark);
-            gap: 4px;
-        }
-
-        .reward-line-top,
-        .reward-line-bottom {
-            font-size: clamp(14.5px, 3.7vw, 17px);
-            line-height: 1.32;
-            font-weight: 600;
-            letter-spacing: -0.015em;
-            white-space: nowrap;
-        }
-
-        .reward-category-word {
-            margin: 8px 0 12px;
-            font-size: clamp(23px, 5.8vw, 28px);
-            line-height: 1.1;
-            font-weight: 800;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            color: var(--ink-dark);
-        }
-
-        /* SMALL SCREEN OVERRIDES */
+        /* SMALL SCREEN OVERRIDES FOR REWARD */
         @media (max-width: 430px) and (max-height: 780px), (max-width: 375px) and (max-height: 815px) {
-            .lesson1-reward-banner {
-                justify-content: flex-start;
-                padding: 0 0 4px;
-            }
             .reward-welldone-header {
-                margin-top: 0;
-                margin-bottom: 2px;
-                z-index: 14;
+                margin-top: clamp(12px, 2.4dvh, 22px);
+                margin-bottom: 0;
             }
             .reward-welldone-img {
-                max-height: clamp(72px, 11.2dvh, 92px);
-                max-width: 96%;
-            }
-            .reward-alan-stage {
-                height: clamp(220px, 31dvh, 255px);
-                margin-bottom: -38px;
-                z-index: 12;
-            }
-            .reward-alan-img {
-                height: 100%;
-                width: auto;
-                max-width: 100%;
-                transform: scale(1.1);
-                transform-origin: center bottom;
-                image-rendering: auto;
-            }
-            .reward-frame-box {
-                min-height: 146px;
-                padding: 16px 12px 14px;
-                margin-bottom: 4px;
-                z-index: 3;
-            }
-            .reward-category-word {
-                margin: 5px 0 7px;
-                font-size: 21px;
-            }
-            .reward-line-top,
-            .reward-line-bottom {
-                font-size: 14.5px;
-                line-height: 1.28;
-                letter-spacing: 0;
-                white-space: normal;
+                max-height: clamp(78px, 12dvh, 97px);
                 max-width: 100%;
             }
-            .lesson1-bottom-slot {
-                margin-top: 2px;
+            .reward-composite-stage {
+                padding: 0;
             }
         }
 
+        /* Yellow button matched to frame width and sliding up smoothly from bottom */
         .lesson1-bottom-slot {
             width: 100%;
-            max-width: 280px;
-            min-height: 46px;
+            max-width: 100%;
+            min-height: 48px;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
+            padding: 2px 0 4px;
         }
 
         .lesson1-go-cube-btn {
+            width: 100%;
             opacity: 0;
-            transform: translateY(8px);
+            transform: translateY(28px);
             pointer-events: none;
-            transition: opacity 0.35s ease, transform 0.35s ease;
+            transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform, opacity;
         }
 
         .lesson1-go-cube-btn.visible {
             opacity: 1;
             transform: translateY(0);
             pointer-events: auto;
+        }
+
+        .lesson1-go-cube-btn.visible:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px var(--ink-dark);
         }
 
         /* SINGLE LARGE CATEGORY CUBE VAULT */
@@ -971,11 +898,10 @@
             padding: 12px 16px 12px;
             position: relative;
             overflow: visible;
-            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease, opacity 0.3s ease;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
         }
 
         .rank-vault.defocused {
-            filter: blur(5px) brightness(0.84);
             pointer-events: none;
         }
 
@@ -1154,11 +1080,10 @@
             padding: 12px 0 12px;
             position: relative;
             overflow: hidden;
-            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.34s ease, opacity 0.3s ease;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
         }
 
         .memory-vault.defocused {
-            filter: blur(5px) brightness(0.84);
             pointer-events: none;
         }
 
@@ -1292,7 +1217,7 @@
             box-shadow: 1px 1px 0px var(--ink-dark);
         }
 
-        /* THREE.JS WEBGL 3D CUBE STAGE */
+        /* THREE.JS WEBGL 3D CUBE STAGE WITH BACKGROUND BLUR */
         .cube-stage {
             display: none;
             position: fixed;
@@ -1307,6 +1232,16 @@
             z-index: 40;
             padding: 16px;
             cursor: pointer;
+            background-color: rgba(15, 10, 30, 0.12);
+            backdrop-filter: blur(0px);
+            -webkit-backdrop-filter: blur(0px);
+            transition: backdrop-filter 0.32s ease, -webkit-backdrop-filter 0.32s ease, background-color 0.32s ease;
+        }
+
+        .cube-stage.blurred {
+            background-color: rgba(15, 10, 30, 0.34);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
         }
 
         .webgl-cube-holder {
@@ -1520,22 +1455,14 @@
                             >
                         </div>
 
-                        <div class="reward-alan-stage">
+                        <div class="reward-composite-stage">
                             <img
-                                src="alan_nature.png"
-                                alt="Alan with Nature cube"
-                                class="reward-alan-img"
-                                data-fallbacks='["alan_nature.webp","alan_well_done.png","alan_well_done.webp"]'
+                                src="alan_nature_2.png"
+                                alt="Alan with Nature cube and unlocked category message"
+                                class="reward-composite-img"
+                                data-fallbacks='["alan_nature_2.webp","alan_nature.png","alan_nature.webp"]'
                                 onerror="cycleImgSrc(this)"
                             >
-                        </div>
-
-                        <div class="reward-frame-box">
-                            <div class="reward-message-block">
-                                <p class="reward-line-top">You’ve unlocked the first category:</p>
-                                <p class="reward-category-word">NATURE</p>
-                                <p class="reward-line-bottom">Go to the memory cube to see new words.</p>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -1872,6 +1799,8 @@
                 'num_1.webp',
                 'title_welldone.png',
                 'title_welldone.webp',
+                'alan_nature_2.png',
+                'alan_nature_2.webp',
                 'alan_nature.png',
                 'alan_nature.webp',
                 'nr_i1.webp',
@@ -2109,8 +2038,14 @@
             const goCubeBtn = document.getElementById('lesson1GoCubeBtn');
 
             if (content) { content.classList.add('hidden-step'); }
-            if (banner) { banner.classList.add('visible'); }
-            if (goCubeBtn) { goCubeBtn.classList.add('visible'); }
+            if (banner) {
+                banner.classList.remove('visible');
+                banner.offsetHeight;
+                requestAnimationFrame(() => {
+                    banner.classList.add('visible');
+                    if (goCubeBtn) goCubeBtn.classList.add('visible');
+                });
+            }
             requestAnimationFrame(fitVisibleNarrativeText);
         }
 
@@ -3213,7 +3148,6 @@
                 ctx.save();
                 ctx.translate(cx, cy);
                 ctx.rotate(rot);
-                ctx.filter = `blur(${Math.max(0.8, (isCloud ? 4.2 : 1.5) * scale)}px)`;
 
                 traceIrregularSpeckContour(ctx, 0, 0, baseR, baseR * aspect, s + 10);
                 ctx.fillStyle = color;
@@ -3249,7 +3183,6 @@
                 const isLight = seededRand(s + 4) > 0.45;
 
                 ctx.save();
-                ctx.filter = `blur(${Math.max(0.6, 1.2 * scale)}px)`;
                 traceIrregularSpeckContour(ctx, mx, my, mr, mr * (0.65 + seededRand(s + 5) * 0.55), s + 12);
                 ctx.fillStyle = isLight ? 'rgba(206, 209, 216, 0.24)' : 'rgba(116, 120, 132, 0.22)';
                 ctx.fill();
@@ -3387,9 +3320,9 @@
 
                 bctx.strokeStyle = k % 2 === 0 ? 'rgb(154, 154, 154)' : 'rgb(84, 84, 84)';
                 bctx.lineWidth = scale;
-                ctx.beginPath();
-                ctx.moveTo(sx, sy);
-                ctx.lineTo(sx + dx, sy + dy);
+                bctx.beginPath();
+                bctx.moveTo(sx, sy);
+                bctx.lineTo(sx + dx, sy + dy);
                 bctx.stroke();
             }
         }
@@ -4039,7 +3972,10 @@
             if (overlay) overlay.style.pointerEvents = 'auto';
             if (board) board.classList.remove('blurred-bg');
             if (vault) vault.classList.remove('defocused');
-            if (cubeStage) cubeStage.style.display = 'none';
+            if (cubeStage) {
+                cubeStage.classList.remove('blurred');
+                cubeStage.style.display = 'none';
+            }
         }
 
         function inspectMemoryCube(wordData, sourceSlot, cubeSeedBase = 1) {
@@ -4062,6 +3998,7 @@
             activePickedSlot = sourceSlot || null;
             activePickedMiniEntry = vaultMiniCubes.find((m) => m.slotEl === sourceSlot) || null;
 
+            cubeStage.classList.remove('blurred');
             cubeStage.style.display = 'flex';
             initThreeCube(wordData, cubeSeedBase);
 
@@ -4086,7 +4023,7 @@
 
             requestAnimationFrame(() => {
                 vault.classList.add('defocused');
-                board.classList.add('blurred-bg');
+                cubeStage.classList.add('blurred');
             });
 
             const duration = 360;
@@ -4140,6 +4077,7 @@
             isInspectTransitioning = true;
             if (overlay) overlay.style.pointerEvents = 'none';
 
+            cubeStage.classList.remove('blurred');
             board.classList.remove('blurred-bg');
             vault.classList.remove('defocused');
 
