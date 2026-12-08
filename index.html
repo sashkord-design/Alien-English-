@@ -7,7 +7,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Alan">
-    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Alan%20the%20Alien%22%2C%22short_name%22%3A%22Alan%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%231577a6%22%2C%22theme_color%22%3A%22%231577a6%22%7D">
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Alan%20the%20Alien%22%2C%22short_name%22%3A%22Alan%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%23163352%22%2C%22theme_color%22%3A%22%23163352%22%7D">
     <title>Alan the Alien — English through stories</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
@@ -34,11 +34,12 @@
         }
 
         html, body {
-            width: 100%;
-            height: 100%;
-            min-height: 100vh;
-            min-height: -webkit-fill-available;
-            background-color: #1577a6;
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            background-color: #163352;
             color: var(--ink-dark);
             overflow: hidden;
             overscroll-behavior: none;
@@ -47,8 +48,9 @@
         .retro-board {
             position: fixed;
             inset: 0;
-            width: 100%;
-            height: 100%;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
             background-color: var(--vault-base);
             display: flex;
             flex-direction: column;
@@ -58,19 +60,23 @@
             overflow: hidden;
         }
 
-        /* START SPLASH PAGE — FULL BLEED */
+        /* START SPLASH PAGE — FULL BLEED WITHOUT BOTTOM/TOP GAPS */
         .start-splash {
             position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
+            top: -54px;
+            bottom: -54px;
+            left: 0;
+            right: 0;
+            width: 100vw;
+            height: calc(100vh + 108px);
+            height: calc(100dvh + 108px);
             z-index: 60;
-            background-color: #1577a6;
+            background-color: #1475a3;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: flex-end;
-            padding: 24px 16px max(28px, env(safe-area-inset-bottom));
+            padding: 78px 16px calc(82px + env(safe-area-inset-bottom));
             overflow: hidden;
             transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: transform;
@@ -82,7 +88,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center center;
+            object-position: center bottom;
             display: block;
             z-index: 0;
             pointer-events: none;
@@ -101,8 +107,8 @@
             inset: 0;
             background: linear-gradient(
                 to top,
-                rgba(16, 24, 39, 0.18) 0%,
-                rgba(16, 24, 39, 0.02) 18%,
+                rgba(16, 24, 39, 0.14) 0%,
+                rgba(16, 24, 39, 0.02) 20%,
                 rgba(16, 24, 39, 0) 40%
             );
             pointer-events: none;
@@ -163,9 +169,13 @@
         /* PROLOGUE & CHAPTER BLACKOUT TITLE CURTAIN */
         .prologue-curtain {
             position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
+            top: -54px;
+            bottom: -54px;
+            left: 0;
+            right: 0;
+            width: 100vw;
+            height: calc(100vh + 108px);
+            height: calc(100dvh + 108px);
             z-index: 80;
             background-color: #05060a;
             display: none;
@@ -246,12 +256,16 @@
             -webkit-user-drag: none;
         }
 
-        /* Background layers */
+        /* Background layers — Oversized vertically to completely cover iOS safe-area top & bottom */
         .bg-layer {
             position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
+            top: -54px;
+            bottom: -54px;
+            left: 0;
+            right: 0;
+            width: 100vw;
+            height: calc(100vh + 108px);
+            height: calc(100dvh + 108px);
             background-color: var(--vault-base);
             z-index: 0;
             pointer-events: none;
@@ -1050,8 +1064,9 @@
             display: none;
             position: fixed;
             inset: 0;
-            width: 100%;
-            height: 100%;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
             z-index: 45;
             pointer-events: none;
         }
@@ -1215,9 +1230,13 @@
         .cube-stage {
             display: none;
             position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
+            top: -54px;
+            bottom: -54px;
+            left: 0;
+            right: 0;
+            width: 100vw;
+            height: calc(100vh + 108px);
+            height: calc(100dvh + 108px);
             flex-direction: column;
             align-items: center;
             justify-content: center;
@@ -1779,16 +1798,6 @@
             ];
             coreAssets.forEach(preloadSingleImage);
         }
-
-        const refCubeImage = new Image();
-        let refCubeImageReady = false;
-        refCubeImage.onload = () => {
-            refCubeImageReady = true;
-            if (document.getElementById('rankVault').style.display === 'flex') {
-                rebuildCategoryCubeMesh();
-            }
-        };
-        refCubeImage.src = 'Cube1.webp';
 
         let scene, camera, renderer, stoneCubeGroup;
         let targetRotX = 0;
@@ -3154,84 +3163,7 @@
             }
         }
 
-        function sampleRealCubeFace(ctx, size, seedOffset) {
-            if (!refCubeImageReady || !refCubeImage.naturalWidth) return false;
-
-            const w = refCubeImage.naturalWidth;
-            const h = refCubeImage.naturalHeight;
-            const faceVariant = seedOffset % 3;
-
-            let p00, p10, p01, p11;
-            if (faceVariant === 0) {
-                p00 = { x: 0.21 * w, y: 0.34 * h };
-                p10 = { x: 0.48 * w, y: 0.42 * h };
-                p01 = { x: 0.23 * w, y: 0.75 * h };
-                p11 = { x: 0.48 * w, y: 0.83 * h };
-            } else if (faceVariant === 1) {
-                p00 = { x: 0.52 * w, y: 0.42 * h };
-                p10 = { x: 0.79 * w, y: 0.34 * h };
-                p01 = { x: 0.52 * w, y: 0.83 * h };
-                p11 = { x: 0.77 * w, y: 0.75 * h };
-            } else {
-                p00 = { x: 0.50 * w, y: 0.19 * h };
-                p10 = { x: 0.76 * w, y: 0.30 * h };
-                p01 = { x: 0.24 * w, y: 0.30 * h };
-                p11 = { x: 0.50 * w, y: 0.39 * h };
-            }
-
-            const temp = document.createElement('canvas');
-            temp.width = size;
-            temp.height = size;
-            const tctx = temp.getContext('2d');
-
-            const strips = 36;
-            for (let i = 0; i < strips; i++) {
-                const u0 = i / strips;
-                const u1 = (i + 1) / strips;
-                const um = (u0 + u1) * 0.5;
-
-                const topX = p00.x + (p10.x - p00.x) * um;
-                const topY = p00.y + (p10.y - p00.y) * um;
-                const botX = p01.x + (p11.x - p01.x) * um;
-                const botY = p01.y + (p11.y - p01.y) * um;
-
-                const dx = botX - topX;
-                const dy = botY - topY;
-                const segLen = Math.hypot(dx, dy) || 1;
-                const angle = Math.atan2(dy, dx) - Math.PI / 2;
-
-                tctx.save();
-                tctx.beginPath();
-                tctx.rect(u0 * size, 0, (u1 - u0) * size + 1.5, size);
-                tctx.clip();
-
-                tctx.translate(u0 * size, 0);
-                tctx.scale((size / strips) / (segLen * 0.22), size / segLen);
-                tctx.rotate(-angle);
-                tctx.translate(-topX, -topY);
-                tctx.drawImage(refCubeImage, 0, 0);
-                tctx.restore();
-            }
-
-            const rotStep = Math.floor(seededRand(seedOffset * 41) * 4);
-            const flipX = seededRand(seedOffset * 73) > 0.5 ? -1 : 1;
-
-            ctx.save();
-            ctx.translate(size / 2, size / 2);
-            ctx.rotate((rotStep * Math.PI) / 2);
-            ctx.scale(flipX, 1);
-            ctx.drawImage(temp, -size / 2, -size / 2, size, size);
-            ctx.restore();
-
-            ctx.fillStyle = 'rgba(164, 168, 178, 0.34)';
-            ctx.fillRect(0, 0, size, size);
-
-            drawAgedBlottedGreyPatches(ctx, size, seedOffset, true);
-
-            return true;
-        }
-
-        function drawFallbackCubeBase(ctx, size, seedOffset) {
+        function drawClassicStoneBase(ctx, size, seedOffset) {
             ctx.fillStyle = '#bcc0c9';
             ctx.fillRect(0, 0, size, size);
             drawAgedBlottedGreyPatches(ctx, size, seedOffset, false);
@@ -3284,9 +3216,9 @@
 
                 bctx.strokeStyle = k % 2 === 0 ? 'rgb(154, 154, 154)' : 'rgb(84, 84, 84)';
                 bctx.lineWidth = scale;
-                bctx.beginPath();
-                bctx.moveTo(sx, sy);
-                bctx.lineTo(sx + dx, sy + dy);
+                ctx.beginPath();
+                ctx.moveTo(sx, sy);
+                ctx.lineTo(sx + dx, sy + dy);
                 bctx.stroke();
             }
         }
@@ -3526,12 +3458,9 @@
             bumpCanvas.height = size;
             const bctx = bumpCanvas.getContext('2d');
 
-            const sampled = sampleRealCubeFace(ctx, size, seedOffset);
-            if (!sampled) {
-                drawFallbackCubeBase(ctx, size, seedOffset);
-            }
-
+            drawClassicStoneBase(ctx, size, seedOffset);
             applySurfaceRoughness(ctx, bctx, size, seedOffset);
+
             if (options.hasPurplePebbles) {
                 drawPurplePebblesOnSurface(ctx, bctx, size, seedOffset);
             }
