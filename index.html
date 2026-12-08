@@ -62,9 +62,8 @@
         .start-splash {
             position: fixed;
             inset: 0;
-            width: 100vw;
-            height: 100vh;
-            height: -webkit-fill-available;
+            width: 100%;
+            height: 100%;
             z-index: 60;
             background-color: #1577a6;
             display: flex;
@@ -266,7 +265,7 @@
         .bg-first-page {
             background-color: #163352;
             background-image: url('Background0.jpeg'), url('Background0.webp'), url('Background0.png');
-            background-size: contain;
+            background-size: cover;
             background-position: center center;
             background-repeat: no-repeat;
             opacity: 1;
@@ -275,7 +274,7 @@
         .bg-clouds-page {
             background-color: #c88d7c;
             background-image: url('Background3.webp'), url('Background3.png'), url('Background3.jpg'), url('Background3.jpeg');
-            background-size: contain;
+            background-size: cover;
             background-position: center center;
             background-repeat: no-repeat;
             opacity: 0;
@@ -284,7 +283,7 @@
         .bg-vault-page {
             background-color: var(--vault-base);
             background-image: url('Background2.webp');
-            background-size: contain;
+            background-size: cover;
             background-position: center center;
             background-repeat: no-repeat;
             opacity: 0;
@@ -330,12 +329,14 @@
             width: 100%;
             max-width: var(--card-max-w);
             height: 100%;
+            min-height: 0;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
             padding: 4px 12px 6px;
+            overflow: hidden;
         }
 
         .intro-frame-box {
@@ -360,7 +361,7 @@
             width: 100%;
             height: 100%;
             display: block;
-            object-fit: contain;
+            object-fit: cover;
             object-position: center center;
             user-select: none;
             -webkit-user-drag: none;
@@ -548,12 +549,14 @@
             width: 100%;
             max-width: var(--card-max-w);
             height: 100%;
+            min-height: 0;
             display: none;
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
             padding: 4px 12px 6px;
+            overflow: hidden;
         }
 
         .scan-bottom-actions {
@@ -751,7 +754,7 @@
         .lesson1-option-box.correct::before { background-color: rgba(34, 197, 94, 0.82); }
         .lesson1-option-box.correct { border-color: #166534; color: #ffffff; }
 
-        /* WELL DONE REWARD LAYOUT — FULL IMAGE VISIBLE WITHOUT CLIPPING */
+        /* WELL DONE REWARD LAYOUT */
         .lesson1-reward-banner {
             width: 100%;
             height: 100%;
@@ -828,36 +831,18 @@
         }
 
         @keyframes welldone-drop-in {
-            0% {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            0% { opacity: 0; transform: translateY(-20px); }
+            100% { opacity: 1; transform: translateY(0); }
         }
 
         @keyframes alan-frame-zoom-in {
-            0% {
-                opacity: 0;
-                transform: translateY(8px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            0% { opacity: 0; transform: translateY(8px); }
+            100% { opacity: 1; transform: translateY(0); }
         }
 
         @keyframes yellow-btn-rise-in {
-            0% {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
         }
 
         @media (max-width: 430px) and (max-height: 780px), (max-width: 375px) and (max-height: 815px) {
@@ -1462,10 +1447,10 @@
 
                         <div class="reward-composite-stage">
                             <img
-                                src="alan_nature_2.png"
+                                src="alan_nature.png"
                                 alt="Alan with Nature cube and unlocked category message"
                                 class="reward-composite-img"
-                                data-fallbacks='["alan_nature_2.webp","alan_nature.png","alan_nature.webp"]'
+                                data-fallbacks='["alan_nature_2.png","alan_nature_2.webp","alan_nature.webp"]'
                                 onerror="cycleImgSrc(this)"
                             >
                         </div>
@@ -1760,8 +1745,8 @@
             },
             {
                 text: "So begins a story of hard but exciting adventures. Will he be able to learn a strange new language and truly belong in this amazing place? It is all in his hands!",
-                img: "nr_i3.png",
-                fallbacks: ["nr_i3.webp", "nr_i3.jpg", "nr_i3.jpeg"]
+                img: "nr_i3.webp",
+                fallbacks: ["nr_i3.png", "nr_i3.jpg", "nr_i3.jpeg"]
             }
         ];
 
@@ -1785,43 +1770,14 @@
             }
         }
 
-        function preloadAllAssets() {
-            const assets = [
+        function preloadCoreAssets() {
+            const coreAssets = [
                 'start page.webp',
-                'start%20page.webp',
-                'start page.png',
-                'start page.jpg',
-                'Background0.jpeg',
-                'Background0.webp',
-                'Background3.webp',
-                'Background3.png',
-                'Background3.jpg',
-                'Background2.webp',
                 'frame.png',
-                'Cube1_3.webp',
-                'title_prologue.webp',
-                'title_chapter.webp',
-                'num_1.webp',
-                'title_welldone.png',
-                'title_welldone.webp',
-                'alan_nature_2.png',
-                'alan_nature_2.webp',
-                'alan_nature.png',
-                'alan_nature.webp',
-                'nr_i1.webp',
-                'nr_i1.png',
-                'nr_i1.jpg',
-                'nr_i2.webp',
-                'nr_i2.png',
-                'nr_i2.jpg',
-                'nr_i3.png',
-                'nr_i3.webp',
-                'nr_i3.jpg',
-                'nr_i4.webp',
-                'nr_i4.png',
-                'nr_i4.jpg'
+                'Background0.jpeg',
+                'nr_i1.webp'
             ];
-            assets.forEach(preloadSingleImage);
+            coreAssets.forEach(preloadSingleImage);
         }
 
         const refCubeImage = new Image();
@@ -1832,7 +1788,7 @@
                 rebuildCategoryCubeMesh();
             }
         };
-        refCubeImage.src = 'Cube1_3.webp';
+        refCubeImage.src = 'Cube1.webp';
 
         let scene, camera, renderer, stoneCubeGroup;
         let targetRotX = 0;
@@ -2109,7 +2065,6 @@
                 btn.classList.add('pressed');
             }
 
-            preloadAllAssets();
             clearPrologueTimers();
 
             narrativeIndex = 0;
@@ -3276,7 +3231,7 @@
             return true;
         }
 
-        function drawFallbackCube1_3Base(ctx, size, seedOffset) {
+        function drawFallbackCubeBase(ctx, size, seedOffset) {
             ctx.fillStyle = '#bcc0c9';
             ctx.fillRect(0, 0, size, size);
             drawAgedBlottedGreyPatches(ctx, size, seedOffset, false);
@@ -3573,7 +3528,7 @@
 
             const sampled = sampleRealCubeFace(ctx, size, seedOffset);
             if (!sampled) {
-                drawFallbackCube1_3Base(ctx, size, seedOffset);
+                drawFallbackCubeBase(ctx, size, seedOffset);
             }
 
             applySurfaceRoughness(ctx, bctx, size, seedOffset);
@@ -4160,7 +4115,7 @@
             }
         });
 
-        preloadAllAssets();
+        preloadCoreAssets();
         updateNarrativeView();
         updateScanNarrativeView();
         resetLesson1State();
