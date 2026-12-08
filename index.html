@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Alan">
-    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Alan%20the%20Alien%22%2C%22short_name%22%3A%22Alan%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%2322183a%22%2C%22theme_color%22%3A%22%2322183a%22%7D">
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Alan%20the%20Alien%22%2C%22short_name%22%3A%22Alan%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%231577a6%22%2C%22theme_color%22%3A%22%231577a6%22%7D">
     <title>Alan the Alien — English through stories</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
@@ -36,8 +36,9 @@
         html, body {
             width: 100%;
             height: 100%;
-            min-height: 100dvh;
-            background-color: var(--vault-base);
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            background-color: #1577a6;
             color: var(--ink-dark);
             overflow: hidden;
             overscroll-behavior: none;
@@ -47,29 +48,30 @@
             position: fixed;
             inset: 0;
             width: 100%;
-            height: 100dvh;
+            height: 100%;
             background-color: var(--vault-base);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: max(10px, env(safe-area-inset-top)) 0 max(14px, env(safe-area-inset-bottom));
+            padding: max(12px, env(safe-area-inset-top)) 0 max(14px, env(safe-area-inset-bottom));
             overflow: hidden;
         }
 
-        /* START SPLASH PAGE */
+        /* START SPLASH PAGE — FULL BLEED */
         .start-splash {
             position: fixed;
             inset: 0;
-            width: 100%;
-            height: 100dvh;
+            width: 100vw;
+            height: 100vh;
+            height: -webkit-fill-available;
             z-index: 60;
-            background: linear-gradient(to bottom, #1c7aa9 0%, #2d8fbe 45%, #8aa95e 76%, #4b4f58 100%);
+            background-color: #1577a6;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: flex-end;
-            padding: 24px 16px max(26px, env(safe-area-inset-bottom));
+            padding: 24px 16px max(28px, env(safe-area-inset-bottom));
             overflow: hidden;
             transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: transform;
@@ -80,7 +82,7 @@
             inset: 0;
             width: 100%;
             height: 100%;
-            object-fit: contain;
+            object-fit: cover;
             object-position: center center;
             display: block;
             z-index: 0;
@@ -100,9 +102,9 @@
             inset: 0;
             background: linear-gradient(
                 to top,
-                rgba(16, 24, 39, 0.22) 0%,
-                rgba(16, 24, 39, 0.04) 20%,
-                rgba(16, 24, 39, 0) 45%
+                rgba(16, 24, 39, 0.18) 0%,
+                rgba(16, 24, 39, 0.02) 18%,
+                rgba(16, 24, 39, 0) 40%
             );
             pointer-events: none;
             z-index: 1;
@@ -164,7 +166,7 @@
             position: fixed;
             inset: 0;
             width: 100%;
-            height: 100dvh;
+            height: 100%;
             z-index: 80;
             background-color: #05060a;
             display: none;
@@ -245,12 +247,12 @@
             -webkit-user-drag: none;
         }
 
-        /* Background layers with contain so nothing is cropped on screen edges */
+        /* Background layers */
         .bg-layer {
             position: fixed;
             inset: 0;
             width: 100%;
-            height: 100dvh;
+            height: 100%;
             background-color: var(--vault-base);
             z-index: 0;
             pointer-events: none;
@@ -782,7 +784,7 @@
             width: auto;
             height: auto;
             max-width: 96%;
-            max-height: clamp(68px, 11dvh, 108px);
+            max-height: clamp(68px, 11vh, 108px);
             object-fit: contain;
             user-select: none;
             -webkit-user-drag: none;
@@ -860,7 +862,7 @@
 
         @media (max-width: 430px) and (max-height: 780px), (max-width: 375px) and (max-height: 815px) {
             .reward-welldone-img {
-                max-height: clamp(60px, 10.5dvh, 88px);
+                max-height: clamp(60px, 10.5vh, 88px);
                 max-width: 96%;
             }
         }
