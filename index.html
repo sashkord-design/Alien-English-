@@ -37,10 +37,10 @@
             position: fixed;
             inset: 0;
             width: 100vw;
-            min-height: 100%;
-            height: 100svh;
-            height: 100dvh;
-            background-color: transparent;
+            height: 100vh;
+            height: -webkit-fill-available;
+            min-height: 100vh;
+            background-color: #163352;
             color: var(--ink-dark);
             overflow: hidden;
             overscroll-behavior: none;
@@ -50,9 +50,9 @@
             position: fixed;
             inset: 0;
             width: 100vw;
-            min-height: 100%;
-            height: 100svh;
-            height: 100dvh;
+            height: 100vh;
+            height: -webkit-fill-available;
+            min-height: 100vh;
             background-color: transparent;
             display: flex;
             flex-direction: column;
@@ -65,20 +65,21 @@
         /* START SPLASH PAGE — FULL BLEED WITHOUT BOTTOM/TOP GAPS */
         .start-splash {
             position: fixed;
-            top: -60px;
-            left: -2px;
-            right: -2px;
-            bottom: -80px;
-            width: calc(100vw + 4px);
-            height: auto;
-            min-height: calc(100dvh + 140px);
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100vw;
+            height: 100vh;
+            height: -webkit-fill-available;
+            min-height: 100vh;
             z-index: 60;
             background-color: #1475a3;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: flex-end;
-            padding: 84px 16px calc(108px + env(safe-area-inset-bottom));
+            padding: 24px 16px calc(38px + env(safe-area-inset-bottom));
             overflow: hidden;
             transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: transform;
@@ -171,13 +172,11 @@
         /* PROLOGUE & CHAPTER BLACKOUT TITLE CURTAIN */
         .prologue-curtain {
             position: fixed;
-            top: -60px;
-            left: -2px;
-            right: -2px;
-            bottom: -80px;
-            width: calc(100vw + 4px);
-            height: auto;
-            min-height: calc(100dvh + 140px);
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            height: -webkit-fill-available;
+            min-height: 100vh;
             z-index: 80;
             background-color: #05060a;
             display: none;
@@ -258,16 +257,14 @@
             -webkit-user-drag: none;
         }
 
-        /* Background layers — Oversized vertically to completely cover iOS safe-area top & bottom */
+        /* Background layers — Full 100vh / -webkit-fill-available coverage for iOS standalone PWA */
         .bg-layer {
             position: fixed;
-            top: -60px;
-            left: -2px;
-            right: -2px;
-            bottom: -80px;
-            width: calc(100vw + 4px);
-            height: auto;
-            min-height: calc(100dvh + 140px);
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            height: -webkit-fill-available;
+            min-height: 100vh;
             background-color: var(--vault-base);
             background-size: cover;
             background-position: center center;
@@ -1071,7 +1068,8 @@
             inset: 0;
             width: 100vw;
             height: 100vh;
-            height: 100dvh;
+            height: -webkit-fill-available;
+            min-height: 100vh;
             z-index: 45;
             pointer-events: none;
         }
@@ -1235,13 +1233,11 @@
         .cube-stage {
             display: none;
             position: fixed;
-            top: -60px;
-            left: -2px;
-            right: -2px;
-            bottom: -80px;
-            width: calc(100vw + 4px);
-            height: auto;
-            min-height: calc(100dvh + 140px);
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            height: -webkit-fill-available;
+            min-height: 100vh;
             flex-direction: column;
             align-items: center;
             justify-content: center;
