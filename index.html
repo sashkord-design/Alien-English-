@@ -300,8 +300,8 @@
         .bg-vault-page {
             background-color: var(--vault-base);
             background-image: url('Background2.webp');
-            background-size: cover;
-            background-position: center center;
+            background-size: 112% 112%;
+            background-position: center 22%;
             background-repeat: no-repeat;
             opacity: 0;
         }
@@ -1095,6 +1095,7 @@
         }
 
         .memory-vault.defocused {
+            filter: blur(6px);
             pointer-events: none;
         }
 
@@ -1244,11 +1245,15 @@
             padding: 16px;
             cursor: pointer;
             background-color: rgba(15, 10, 30, 0.24);
-            transition: background-color 0.25s ease;
+            backdrop-filter: blur(0px);
+            -webkit-backdrop-filter: blur(0px);
+            transition: background-color 0.25s ease, backdrop-filter 0.25s ease, -webkit-backdrop-filter 0.25s ease;
         }
 
         .cube-stage.blurred {
             background-color: rgba(15, 10, 30, 0.42);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
         }
 
         .webgl-cube-holder {
