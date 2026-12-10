@@ -1505,6 +1505,7 @@
 
                 <div class="lesson1-bottom-slot">
                     <button class="btn-action lesson1-go-cube-btn" id="lesson1GoCubeBtn" onclick="openRankVaultFromLesson1()"><span>to memory cube</span></button>
+                    <button class="btn-action" id="lesson1BackToChapter1Btn" onclick="returnFromLesson1ToChapter1()"><span>back to chapter 1</span></button>
                 </div>
             </div>
 
@@ -1994,6 +1995,19 @@
             board.classList.add('clouds-bg');
 
             transitionPage(scan, lesson1, 'forward');
+        }
+
+        function returnFromLesson1ToChapter1() {
+            if (isTransitioning) return;
+            clearLesson1Timers();
+            const lesson1 = document.getElementById('lesson1Screen');
+            const scan = document.getElementById('scanWorkspace');
+            const board = document.getElementById('retroBoard');
+
+            board.classList.remove('vault-bg');
+            board.classList.add('clouds-bg');
+
+            transitionPage(lesson1, scan, 'backward');
         }
 
         function selectLesson1Option(optionIdx) {
