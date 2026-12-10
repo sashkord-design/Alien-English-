@@ -20,7 +20,7 @@
             --cat-cube-size: clamp(368px, 100vw, 540px);
             --inspect-cube-size: clamp(250px, 72vw, 364px);
             --card-max-w: min(94vw, 468px);
-            --story-font-size: 28px;
+            --story-font-size: 26px;
             --story-line-height: 1.35;
         }
 
@@ -448,14 +448,14 @@
 
         @media (min-height: 816px) and (max-width: 460px) {
             :root {
-                --story-font-size: 17px;
+                --story-font-size: 15px;
                 --story-line-height: 1.32;
             }
         }
 
         @media (min-height: 860px) and (min-width: 461px) {
             :root {
-                --story-font-size: 30px;
+                --story-font-size: 28px;
                 --story-line-height: 1.36;
             }
         }
@@ -1419,7 +1419,7 @@
                 <div class="narrative-box">
                     <div class="narrative-body">
                         <p class="narrative-text" id="narrativeText">
-                            Once, in a galaxy far, far away, there was a wonderful planet, full of life—until corruption and wars caused a big disaster. As a result, almost all of its people had to leave and look for a new home.
+                            Once, in a galaxy far, far away, there was a wonderful planet, full of life—until greedy and foolish politicians caused an ecological disaster. As a result, almost all of its inhabitants had to leave and look for a new home.
                         </p>
                     </div>
                     <div class="narrative-pager">
@@ -1780,7 +1780,7 @@
 
         const PROLOGUE_SLIDES = [
             {
-                text: "Once, in a galaxy far, far away, there was a wonderful planet, full of life—until corruption and wars caused a big disaster. As a result, almost all of its people had to leave and look for a new home.",
+                text: "Once, in a galaxy far, far away, there was a wonderful planet, full of life—until greedy and foolish politicians caused an ecological disaster. As a result, almost all of its inhabitants had to leave and look for a new home.",
                 img: "nr_i1.webp",
                 fallbacks: ["nr_i1.png", "nr_i1.jpg", "nr_i1.jpeg"]
             },
@@ -1800,7 +1800,7 @@
             "Alan left the capsule, which fell among tall trees. Luckily, he was not hurt, so he took his backpack and went deeper into the forest.",
             "Soon, he came out into an open green field and saw a huge red sky—the sun was going down toward the horizon. Alan heard the sound of the river and decided to walk down to the water.",
             "As he came closer, he saw two people—one small and one big. They looked like him, only the color of their skin was different. They also looked like each other, and Alan guessed they were a father and his little daughter.",
-            "Alan hid behind a big stone so they could not see him, took a small thing out of his backpack—a memory cube that could remember words and images—and began to listen to what they were talking about."
+            "Alan hid behind a tree so they could not see him, took a small thing out of his backpack—a memory cube that could remember words and images—and began to listen to what they were talking about."
         ];
 
         const preloadedImageCache = new Map();
@@ -2198,12 +2198,12 @@
                 return { fontSize: 14, lineHeight: 1.28 };
             }
             if (h >= 816 && w <= 460) {
-                return { fontSize: 17, lineHeight: 1.32 };
+                return { fontSize: 15, lineHeight: 1.32 };
             }
             if (h >= 860 && w >= 461) {
-                return { fontSize: 30, lineHeight: 1.36 };
+                return { fontSize: 28, lineHeight: 1.36 };
             }
-            return { fontSize: 28, lineHeight: 1.35 };
+            return { fontSize: 26, lineHeight: 1.35 };
         }
 
         function fitLargeNarrativeText(textEl) {
