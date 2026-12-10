@@ -415,8 +415,8 @@
             -webkit-hyphens: none;
         }
 
-        /* Group 1: Compact smartphones (e.g. iPhone SE / mini, width <= 375px or height <= 700px) */
-        @media (max-width: 375px), (max-height: 700px) {
+        /* Group 1: Compact smartphones (width <= 375px) */
+        @media (max-width: 375px) {
             :root {
                 --story-font-size: 14px;
                 --story-line-height: 1.28;
@@ -451,8 +451,8 @@
             }
         }
 
-        /* Group 2: Standard smartphones 6.1"–6.4" (e.g. iPhone 15 Pro, 390–413px wide) -> 1.8x (26px) */
-        @media (min-width: 376px) and (max-width: 413px) and (min-height: 701px) {
+        /* Group 2: Standard smartphones 6.1"–6.4" (e.g. iPhone 15 Pro, width 376px–413px) -> 1.8x (26px) */
+        @media (min-width: 376px) and (max-width: 413px) {
             :root {
                 --story-font-size: 26px;
                 --story-line-height: 1.32;
@@ -463,8 +463,8 @@
             }
         }
 
-        /* Group 3: Large smartphones 6.5"–6.9" (Pro Max / Plus / Ultra, width >= 414px or height >= 856px) -> 2x (30px) */
-        @media (min-width: 414px) and (min-height: 701px), (min-width: 376px) and (min-height: 856px) {
+        /* Group 3: Large smartphones 6.5"–6.9" (Pro Max / Plus / Ultra, width >= 414px) -> 2x (30px) */
+        @media (min-width: 414px) {
             :root {
                 --story-font-size: 30px;
                 --story-line-height: 1.35;
@@ -862,7 +862,7 @@
             100% { opacity: 1; transform: translateY(0); }
         }
 
-        @media (max-width: 375px), (max-height: 700px) {
+        @media (max-width: 375px) {
             .reward-welldone-img {
                 max-height: clamp(60px, 10.5vh, 88px);
                 max-width: 96%;
@@ -1627,8 +1627,7 @@
     <script>
         function isSmallScreenDevice() {
             const w = window.innerWidth || 375;
-            const h = window.innerHeight || 760;
-            return w <= 375 || h <= 700;
+            return w <= 375;
         }
 
         function isLargeMobileVaultScreen() {
@@ -2207,17 +2206,16 @@
 
         function getTargetStoryTypography() {
             const w = window.innerWidth || 375;
-            const h = window.innerHeight || 760;
 
-            // Group 1: Compact smartphones (<= 375px wide or <= 700px tall)
-            if (w <= 375 || h <= 700) {
+            // Group 1: Compact smartphones (width <= 375px)
+            if (w <= 375) {
                 return { fontSize: 14, lineHeight: 1.28 };
             }
-            // Group 3: Large smartphones 6.5"–6.9" (Pro Max / Plus / Ultra: >= 414px wide or >= 856px tall) -> 2x (30px)
-            if (w >= 414 || h >= 856) {
+            // Group 3: Large smartphones 6.5"–6.9" (Pro Max / Plus / Ultra: width >= 414px) -> 2x (30px)
+            if (w >= 414) {
                 return { fontSize: 30, lineHeight: 1.35 };
             }
-            // Group 2: Standard smartphones 6.1"–6.4" (e.g. iPhone 15 Pro: 376–413px wide) -> 1.8x (26px)
+            // Group 2: Standard smartphones 6.1"–6.4" (e.g. iPhone 15 Pro: width 376px–413px) -> 1.8x (26px)
             return { fontSize: 26, lineHeight: 1.32 };
         }
 
