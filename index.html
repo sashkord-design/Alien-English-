@@ -39,7 +39,8 @@
             width: 100%;
             height: 100%;
             min-height: 100dvh;
-            background-color: #163352;
+            max-height: 100dvh;
+            background-color: #05060a;
             color: var(--ink-dark);
             overflow: hidden;
             overscroll-behavior: none;
@@ -52,7 +53,8 @@
             right: 0;
             bottom: 0;
             width: 100%;
-            height: 100dvh;
+            height: 100%;
+            min-height: 100dvh;
             max-height: 100dvh;
             background-color: transparent;
             display: flex;
@@ -71,10 +73,11 @@
             right: 0;
             bottom: 0;
             width: 100%;
-            height: 100lvh;
+            height: 100%;
             min-height: 100dvh;
+            max-height: 100dvh;
             z-index: 60;
-            background-color: #163352;
+            background-color: #05060a;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -90,8 +93,7 @@
             top: 0;
             left: 0;
             width: 100%;
-            height: calc(100% + 90px);
-            transform: translateY(-22px);
+            height: 100%;
             object-fit: cover;
             object-position: center bottom;
             display: block;
@@ -164,6 +166,8 @@
             inset: 0;
             width: 100%;
             height: 100%;
+            min-height: 100dvh;
+            max-height: 100dvh;
             z-index: 80;
             background-color: #05060a;
             display: none;
@@ -253,7 +257,7 @@
             bottom: 0;
             width: 100%;
             height: 100%;
-            background-color: transparent;
+            background-color: #05060a;
             background-size: cover;
             background-position: center center;
             background-repeat: no-repeat;
@@ -267,7 +271,7 @@
         }
 
         .bg-first-page {
-            background-color: transparent;
+            background-color: #05060a;
             background-image: url('Background0.jpeg'), url('Background0.webp'), url('Background0.png');
             background-size: cover;
             background-position: center center;
@@ -455,7 +459,14 @@
 
         @media (min-height: 860px) and (min-width: 461px) {
             :root {
-                --story-font-size: 28px;
+                --story-font-size: 30px;
+                --story-line-height: 1.36;
+            }
+        }
+
+        @media (min-width: 768px) {
+            :root {
+                --story-font-size: 30px;
                 --story-line-height: 1.36;
             }
         }
@@ -1366,7 +1377,7 @@
         <button class="splash-start-btn" id="splashStartBtn" onclick="enterFromSplash(this)"><span>to start</span></button>
     </div>
 
-    <!-- Prologue & Chapter Blackout Title Overlay -->
+    <!-- Prologue & Chapter Blackout Title Curtain -->
     <div class="prologue-curtain" id="prologueCurtain">
         <div class="prologue-title-card" id="prologueTitleCard">
             <div class="title-artwork-wrapper" id="curtainTitleGraphic" style="display: none;">
@@ -1419,7 +1430,7 @@
                 <div class="narrative-box">
                     <div class="narrative-body">
                         <p class="narrative-text" id="narrativeText">
-                            Once, in a galaxy far, far away, there was a wonderful planet, full of life—until greedy and foolish politicians caused an ecological disaster. As a result, almost all of its inhabitants had to leave and look for a new home.
+                            Once, in a galaxy far, far away, there was a wonderful planet, full of life—until corruption and wars caused a big disaster. As a result, almost all of its people had to leave and look for a new home.
                         </p>
                     </div>
                     <div class="narrative-pager">
@@ -1780,7 +1791,7 @@
 
         const PROLOGUE_SLIDES = [
             {
-                text: "Once, in a galaxy far, far away, there was a wonderful planet, full of life—until greedy and foolish politicians caused an ecological disaster. As a result, almost all of its inhabitants had to leave and look for a new home.",
+                text: "Once, in a galaxy far, far away, there was a wonderful planet, full of life—until corruption and wars caused a big disaster. As a result, almost all of its people had to leave and look for a new home.",
                 img: "nr_i1.webp",
                 fallbacks: ["nr_i1.png", "nr_i1.jpg", "nr_i1.jpeg"]
             },
@@ -1800,7 +1811,7 @@
             "Alan left the capsule, which fell among tall trees. Luckily, he was not hurt, so he took his backpack and went deeper into the forest.",
             "Soon, he came out into an open green field and saw a huge red sky—the sun was going down toward the horizon. Alan heard the sound of the river and decided to walk down to the water.",
             "As he came closer, he saw two people—one small and one big. They looked like him, only the color of their skin was different. They also looked like each other, and Alan guessed they were a father and his little daughter.",
-            "Alan hid behind a tree so they could not see him, took a small thing out of his backpack—a memory cube that could remember words and images—and began to listen to what they were talking about."
+            "Alan hid behind a big stone so they could not see him, took a small thing out of his backpack—a memory cube that could remember words and images—and began to listen to what they were talking about."
         ];
 
         const preloadedImageCache = new Map();
@@ -2200,8 +2211,8 @@
             if (h >= 816 && w <= 460) {
                 return { fontSize: 15, lineHeight: 1.32 };
             }
-            if (h >= 860 && w >= 461) {
-                return { fontSize: 28, lineHeight: 1.36 };
+            if (w >= 768 || (h >= 860 && w >= 461)) {
+                return { fontSize: 30, lineHeight: 1.36 };
             }
             return { fontSize: 26, lineHeight: 1.35 };
         }
