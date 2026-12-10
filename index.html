@@ -1308,9 +1308,19 @@
             grid-template-rows: 1fr 1fr 1fr;
             pointer-events: auto;
             border-radius: 16px;
+            touch-action: manipulation;
+            -webkit-touch-callout: none;
         }
 
-        .zone { cursor: pointer; background: transparent; border: none; }
+        .zone {
+            cursor: pointer;
+            background: transparent;
+            border: none;
+            outline: none;
+            box-shadow: none;
+            touch-action: manipulation;
+            -webkit-touch-callout: none;
+        }
 
         /* CHAPTER 1 SCREEN */
         .chapter1-screen {
@@ -1521,11 +1531,11 @@
                         </div>
 
                         <div class="category-face-hit-layer" id="categoryFaceHitLayer">
-                            <button class="cat-hit-btn cat-tl" data-slot="tl" onclick="onCategorySpotTap('tl')" aria-label="Top-left category"></button>
-                            <button class="cat-hit-btn cat-tr" data-slot="tr" onclick="onCategorySpotTap('tr')" aria-label="Top-right category"></button>
-                            <button class="cat-hit-btn cat-center" data-slot="center" onclick="onCategorySpotTap('center')" aria-label="Center category"></button>
-                            <button class="cat-hit-btn cat-bl" data-slot="bl" onclick="onCategorySpotTap('bl')" aria-label="Bottom-left category"></button>
-                            <button class="cat-hit-btn cat-br" data-slot="br" onclick="onCategorySpotTap('br')" aria-label="Bottom-right category"></button>
+                            <button type="button" class="cat-hit-btn cat-tl" data-slot="tl" aria-label="Top-left category"></button>
+                            <button type="button" class="cat-hit-btn cat-tr" data-slot="tr" aria-label="Top-right category"></button>
+                            <button type="button" class="cat-hit-btn cat-center" data-slot="center" aria-label="Center category"></button>
+                            <button type="button" class="cat-hit-btn cat-bl" data-slot="bl" aria-label="Bottom-left category"></button>
+                            <button type="button" class="cat-hit-btn cat-br" data-slot="br" aria-label="Bottom-right category"></button>
                         </div>
                     </div>
                 </div>
@@ -3605,12 +3615,18 @@
             }
         }
 
+        let lastCategorySpotTapTime = 0;
+
         function onCategorySpotTap(spotKey) {
+            const now = performance.now();
+            if (now - lastCategorySpotTapTime < 220) return;
+            lastCategorySpotTapTime = now;
+
             const faceMap = CUBE_FACES_CATEGORIES[frontFaceIndex];
             const categoryLabel = faceMap ? faceMap[spotKey] : '';
             if (!categoryLabel || !unlockedCategories.has(categoryLabel)) return;
 
-            if (isCategoryTransitioning) return;
+            isCategoryTransitioning = false;
             isTransitioning = false;
             openMemoryVaultFromCategory();
         }
@@ -4038,6 +4054,13 @@
         });
 
         document.addEventListener('pointerdown', (e) => {
+            const catBtn = e.target.closest('.cat-hit-btn');
+            if (catBtn && catBtn.dataset.slot) {
+                e.preventDefault();
+                onCategorySpotTap(catBtn.dataset.slot);
+                return;
+            }
+
             const btn = e.target.closest('button');
             if (!btn || btn.disabled) return;
             btn.classList.remove('btn-recess-active');
@@ -4046,7 +4069,7 @@
             window.setTimeout(() => {
                 btn.classList.remove('btn-recess-active');
             }, 500);
-        }, { passive: true });
+        }, { passive: false });
 
         preloadCoreAssets();
         updateNarrativeView();
