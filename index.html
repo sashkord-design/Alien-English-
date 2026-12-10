@@ -865,12 +865,25 @@
             padding: 2px 12px 4px;
         }
 
+        .lesson1-back-ch1-btn {
+            width: 100%;
+        }
+
+        .lesson1-bottom-slot.reward-mode .lesson1-back-ch1-btn {
+            display: none;
+        }
+
         .lesson1-go-cube-btn {
+            display: none;
             width: 100%;
             opacity: 0;
             transform: translateY(20px);
             pointer-events: none;
             will-change: transform, opacity;
+        }
+
+        .lesson1-bottom-slot.reward-mode .lesson1-go-cube-btn {
+            display: flex;
         }
 
         .lesson1-go-cube-btn.visible {
@@ -1503,7 +1516,8 @@
                     </div>
                 </div>
 
-                <div class="lesson1-bottom-slot">
+                <div class="lesson1-bottom-slot" id="lesson1BottomSlot">
+                    <button class="btn-action lesson1-back-ch1-btn" id="lesson1BackToCh1Btn" onclick="returnFromLesson1ToChapter1()"><span>back to chapter 1</span></button>
                     <button class="btn-action lesson1-go-cube-btn" id="lesson1GoCubeBtn" onclick="openRankVaultFromLesson1()"><span>to memory cube</span></button>
                 </div>
             </div>
@@ -1974,13 +1988,31 @@
 
             const content = document.getElementById('lesson1Content');
             const banner = document.getElementById('lesson1RewardBanner');
+            const bottomSlot = document.getElementById('lesson1BottomSlot');
             const goCubeBtn = document.getElementById('lesson1GoCubeBtn');
 
             if (content) { content.classList.remove('hidden-step'); }
             if (banner) { banner.classList.remove('visible'); }
+            if (bottomSlot) { bottomSlot.classList.remove('reward-mode'); }
             if (goCubeBtn) { goCubeBtn.classList.remove('visible'); }
 
             renderLesson1Step(0);
+        }
+
+        function returnFromLesson1ToChapter1() {
+            if (isTransitioning) return;
+            clearLesson1Timers();
+            const lesson1 = document.getElementById('lesson1Screen');
+            const scan = document.getElementById('scanWorkspace');
+            const board = document.getElementById('retroBoard');
+
+            scanNarrativeIndex = 0;
+            updateScanNarrativeView();
+
+            board.classList.remove('vault-bg');
+            board.classList.add('clouds-bg');
+
+            transitionPage(lesson1, scan, 'backward');
         }
 
         function openLesson1() {
@@ -2032,9 +2064,11 @@
         function showLesson1RewardSequence() {
             const content = document.getElementById('lesson1Content');
             const banner = document.getElementById('lesson1RewardBanner');
+            const bottomSlot = document.getElementById('lesson1BottomSlot');
             const goCubeBtn = document.getElementById('lesson1GoCubeBtn');
 
             if (content) { content.classList.add('hidden-step'); }
+            if (bottomSlot) { bottomSlot.classList.add('reward-mode'); }
             if (banner) {
                 banner.classList.remove('visible');
                 if (goCubeBtn) goCubeBtn.classList.remove('visible');
