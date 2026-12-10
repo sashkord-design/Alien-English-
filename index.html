@@ -31,6 +31,8 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             -webkit-tap-highlight-color: transparent;
             -webkit-font-smoothing: antialiased;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
         }
 
         html, body {
@@ -415,8 +417,8 @@
             -webkit-hyphens: none;
         }
 
-        /* Group 1: Compact smartphones (width <= 375px) */
-        @media (max-width: 375px) {
+        /* Group 1: Compact smartphones (e.g. iPhone SE / mini: width <= 360px or screen height <= 680px) */
+        @media (max-width: 360px), (max-device-height: 680px) {
             :root {
                 --story-font-size: 14px;
                 --story-line-height: 1.28;
@@ -451,8 +453,8 @@
             }
         }
 
-        /* Group 2: Standard smartphones 6.1"–6.4" (e.g. iPhone 15 Pro, width 376px–413px) -> 1.8x (26px) */
-        @media (min-width: 376px) and (max-width: 413px) {
+        /* Group 2: Standard smartphones 6.1"–6.4" (e.g. iPhone 15 Pro, standard & zoomed: width 361px–413px) -> 1.8x (26px) */
+        @media (min-width: 361px) and (max-width: 413px) and (min-device-height: 681px) {
             :root {
                 --story-font-size: 26px;
                 --story-line-height: 1.32;
@@ -463,8 +465,8 @@
             }
         }
 
-        /* Group 3: Large smartphones 6.5"–6.9" (Pro Max / Plus / Ultra, width >= 414px) -> 2x (30px) */
-        @media (min-width: 414px) {
+        /* Group 3: Large smartphones 6.5"–6.9" (Pro Max / Plus / Ultra: width >= 414px) -> 2x (30px) */
+        @media (min-width: 414px) and (min-device-height: 681px) {
             :root {
                 --story-font-size: 30px;
                 --story-line-height: 1.35;
@@ -862,7 +864,7 @@
             100% { opacity: 1; transform: translateY(0); }
         }
 
-        @media (max-width: 375px) {
+        @media (max-width: 360px), (max-device-height: 680px) {
             .reward-welldone-img {
                 max-height: clamp(60px, 10.5vh, 88px);
                 max-width: 96%;
@@ -1625,9 +1627,18 @@
     </div>
 
     <script>
+        function getEffectiveScreenWidth() {
+            return Math.max(window.innerWidth || 0, document.documentElement.clientWidth || 0) || 393;
+        }
+
+        function getEffectiveScreenHeight() {
+            return Math.max(window.screen?.height || 0, window.innerHeight || 0) || 852;
+        }
+
         function isSmallScreenDevice() {
-            const w = window.innerWidth || 375;
-            return w <= 375;
+            const w = getEffectiveScreenWidth();
+            const sh = getEffectiveScreenHeight();
+            return w <= 360 || sh <= 680;
         }
 
         function isLargeMobileVaultScreen() {
@@ -2205,25 +2216,26 @@
         }
 
         function getTargetStoryTypography() {
-            const w = window.innerWidth || 375;
+            const w = getEffectiveScreenWidth();
+            const sh = getEffectiveScreenHeight();
 
-            // Group 1: Compact smartphones (width <= 375px)
-            if (w <= 375) {
+            // Group 1: Compact smartphones (e.g. iPhone SE / mini: width <= 360px or screen height <= 680px)
+            if (w <= 360 || sh <= 680) {
                 return { fontSize: 14, lineHeight: 1.28 };
             }
             // Group 3: Large smartphones 6.5"–6.9" (Pro Max / Plus / Ultra: width >= 414px) -> 2x (30px)
             if (w >= 414) {
                 return { fontSize: 30, lineHeight: 1.35 };
             }
-            // Group 2: Standard smartphones 6.1"–6.4" (e.g. iPhone 15 Pro: width 376px–413px) -> 1.8x (26px)
+            // Group 2: Standard smartphones 6.1"–6.4" (e.g. iPhone 15 Pro, standard & zoomed: 361px–413px) -> 1.8x (26px)
             return { fontSize: 26, lineHeight: 1.32 };
         }
 
         function fitLargeNarrativeText(textEl) {
             if (!textEl) return;
             const { fontSize, lineHeight } = getTargetStoryTypography();
-            textEl.style.fontSize = `${fontSize}px`;
-            textEl.style.lineHeight = String(lineHeight);
+            textEl.style.setProperty('font-size', `${fontSize}px`, 'important');
+            textEl.style.setProperty('line-height', String(lineHeight), 'important');
         }
 
         function fitVisibleNarrativeText() {
@@ -2231,6 +2243,11 @@
         }
 
         window.addEventListener('resize', () => requestAnimationFrame(fitVisibleNarrativeText));
+        window.addEventListener('load', () => {
+            fitVisibleNarrativeText();
+            setTimeout(fitVisibleNarrativeText, 120);
+            setTimeout(fitVisibleNarrativeText, 400);
+        });
         const narrativeResizeObserver = new ResizeObserver(() => requestAnimationFrame(fitVisibleNarrativeText));
         document.querySelectorAll('.narrative-body').forEach(body => narrativeResizeObserver.observe(body));
 
@@ -4088,6 +4105,7 @@
         updateNarrativeView();
         updateScanNarrativeView();
         resetLesson1State();
+        fitVisibleNarrativeText();
     </script>
 </body>
 </html>
