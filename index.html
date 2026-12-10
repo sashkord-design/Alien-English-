@@ -79,7 +79,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: flex-end;
-            padding: 24px 16px calc(38px + env(safe-area-inset-bottom));
+            padding: 24px 16px calc(18px + env(safe-area-inset-bottom));
             overflow: hidden;
             transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: transform;
@@ -123,26 +123,25 @@
         .splash-start-btn {
             position: relative;
             z-index: 2;
-            min-width: 184px;
-            max-width: 260px;
+            min-width: 152px;
+            max-width: 210px;
             background-color: #fcd34d;
             background-image: url('frame.png');
             background-size: cover;
             background-position: center;
             border: 2px solid var(--ink-dark);
-            border-radius: 13px;
+            border-radius: 12px;
             overflow: hidden;
             color: var(--ink-dark);
-            padding: 13px 26px;
-            font-size: 14px;
+            padding: 10px 20px;
+            font-size: 12.5px;
             font-weight: 800;
             letter-spacing: 0.05em;
             text-transform: uppercase;
             white-space: nowrap;
             cursor: pointer;
             box-shadow: 2px 2px 0px var(--ink-dark);
-            animation: splash-levitate 3.2s ease-in-out infinite;
-            transition: transform 0.16s ease, box-shadow 0.16s ease;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .splash-start-btn::before {
@@ -157,18 +156,6 @@
         .splash-start-btn span {
             position: relative;
             z-index: 1;
-        }
-
-        .splash-start-btn:active,
-        .splash-start-btn.pressed {
-            animation: none;
-            transform: translate(2px, 2px);
-            box-shadow: 1px 1px 0px var(--ink-dark);
-        }
-
-        @keyframes splash-levitate {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-6px); }
         }
 
         /* PROLOGUE & CHAPTER BLACKOUT TITLE CURTAIN */
@@ -541,7 +528,7 @@
             white-space: nowrap;
             cursor: pointer;
             box-shadow: 2px 2px 0px var(--ink-dark);
-            transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.2s ease;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
         }
 
         .enter-lesson-btn::before {
@@ -555,11 +542,6 @@
 
         .enter-lesson-btn span { position: relative; z-index: 1; }
         .enter-lesson-btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: 1px 1px 0px var(--ink-dark); }
-        .enter-lesson-btn:not(:disabled):active,
-        .enter-lesson-btn:not(:disabled).pressed {
-            transform: translate(2px, 2px);
-            box-shadow: 1px 1px 0px var(--ink-dark);
-        }
 
         /* WORD / SCENE PAGE WITH PROLOGUE FRAME STRUCTURE */
         .scan-workspace {
@@ -609,6 +591,7 @@
             align-items: center;
             justify-content: center;
             text-align: center;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .btn-action::before {
@@ -621,11 +604,6 @@
         }
 
         .btn-action span { position: relative; z-index: 1; }
-
-        .btn-action:active {
-            transform: translate(2px, 2px);
-            box-shadow: 1px 1px 0px var(--ink-dark);
-        }
 
         /* LESSON 1 */
         .lesson1-screen {
@@ -746,7 +724,7 @@
             line-height: 1.35;
             text-align: left;
             cursor: pointer;
-            transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.2s ease, border-color 0.2s ease;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
         }
 
         .lesson1-option-box::before {
@@ -760,11 +738,6 @@
         }
 
         .lesson1-option-box span { position: relative; z-index: 1; display: block; }
-
-        .lesson1-option-box:active {
-            transform: translate(2px, 2px);
-            box-shadow: 1px 1px 0px var(--ink-dark);
-        }
 
         .lesson1-option-box.wrong::before { background-color: rgba(239, 68, 68, 0.78); }
         .lesson1-option-box.wrong { border-color: #991b1b; color: #ffffff; }
@@ -824,14 +797,14 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 2px 4px;
+            padding: 2px 12px;
             overflow: visible;
             pointer-events: none;
         }
 
         .reward-composite-img {
             display: block;
-            width: auto;
+            width: 100%;
             height: auto;
             max-width: 100%;
             max-height: 100%;
@@ -877,7 +850,7 @@
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            padding: 2px 0 4px;
+            padding: 2px 12px 4px;
         }
 
         .lesson1-go-cube-btn {
@@ -889,13 +862,10 @@
         }
 
         .lesson1-go-cube-btn.visible {
+            opacity: 1;
+            transform: translateY(0);
             pointer-events: auto;
             animation: yellow-btn-rise-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
-        }
-
-        .lesson1-go-cube-btn.visible:active {
-            transform: translate(2px, 2px);
-            box-shadow: 1px 1px 0px var(--ink-dark);
         }
 
         /* SINGLE LARGE CATEGORY CUBE VAULT */
@@ -1212,6 +1182,7 @@
             z-index: 30;
             white-space: nowrap;
             flex-shrink: 0;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .bottom-nav-btn::before {
@@ -1224,9 +1195,24 @@
         }
 
         .bottom-nav-btn span { position: relative; z-index: 1; }
-        .bottom-nav-btn:active {
-            transform: translate(2px, 2px);
-            box-shadow: 1px 1px 0px var(--ink-dark);
+
+        @keyframes btn-recess-pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 2px 2px 0px var(--ink-dark);
+            }
+            25% {
+                transform: scale(0.92);
+                box-shadow: 1px 1px 0px var(--ink-dark);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 2px 2px 0px var(--ink-dark);
+            }
+        }
+
+        button.btn-recess-active {
+            animation: btn-recess-pulse 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
         }
 
         /* THREE.JS WEBGL 3D CUBE STAGE */
@@ -4021,6 +4007,17 @@
                 renderer.setSize(inspectSize, inspectSize, false);
             }
         });
+
+        document.addEventListener('pointerdown', (e) => {
+            const btn = e.target.closest('button');
+            if (!btn || btn.disabled) return;
+            btn.classList.remove('btn-recess-active');
+            void btn.offsetWidth;
+            btn.classList.add('btn-recess-active');
+            window.setTimeout(() => {
+                btn.classList.remove('btn-recess-active');
+            }, 500);
+        }, { passive: true });
 
         preloadCoreAssets();
         updateNarrativeView();
