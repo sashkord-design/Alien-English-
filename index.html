@@ -420,7 +420,7 @@
         /* Group 1: Compact smartphones (e.g. iPhone SE / mini: width <= 360px or screen height <= 680px) */
         @media (max-width: 360px), (max-device-height: 680px) {
             :root {
-                --story-font-size: 14px;
+                --story-font-size: 20px;
                 --story-line-height: 1.28;
                 --cat-cube-size: min(89vw, 322px);
                 --inspect-cube-size: min(90vw, 328px);
@@ -2221,7 +2221,7 @@
 
             // Group 1: Compact smartphones (e.g. iPhone SE / mini: width <= 360px or screen height <= 680px)
             if (w <= 360 || sh <= 680) {
-                return { fontSize: 14, lineHeight: 1.28 };
+                return { fontSize: 20, lineHeight: 1.28 };
             }
             // Group 3: Large smartphones 6.5"–6.9" (Pro Max / Plus / Ultra: width >= 414px) -> 2x (30px)
             if (w >= 414) {
@@ -2234,8 +2234,25 @@
         function fitLargeNarrativeText(textEl) {
             if (!textEl) return;
             const { fontSize, lineHeight } = getTargetStoryTypography();
-            textEl.style.setProperty('font-size', `${fontSize}px`, 'important');
+            const minFontSize = 13;
+            let currentSize = fontSize;
+
+            textEl.style.setProperty('font-size', `${currentSize}px`, 'important');
             textEl.style.setProperty('line-height', String(lineHeight), 'important');
+
+            const bodyEl = textEl.closest('.narrative-body');
+            if (!bodyEl || bodyEl.clientHeight <= 0 || bodyEl.clientWidth <= 0) return;
+
+            let guard = 0;
+            while (
+                currentSize > minFontSize &&
+                (textEl.scrollHeight > bodyEl.clientHeight + 1 || textEl.scrollWidth > bodyEl.clientWidth + 1) &&
+                guard < 30
+            ) {
+                currentSize -= 1;
+                textEl.style.setProperty('font-size', `${currentSize}px`, 'important');
+                guard++;
+            }
         }
 
         function fitVisibleNarrativeText() {
