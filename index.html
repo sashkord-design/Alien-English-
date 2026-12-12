@@ -1017,70 +1017,120 @@
             pointer-events: none;
         }
 
-        /* One-time "The Thing"-inspired light leaking from under NATURE letters */
+        /* Individual light beams emerging from beneath each letter of NATURE */
         .nature-thing-light {
             position: absolute;
             left: 50%;
             top: 50%;
-            width: 34%;
-            height: 13%;
+            width: 31%;
+            height: 9.5%;
             transform: translate(-50%, -50%);
             z-index: 12;
             pointer-events: none;
             opacity: 0;
-            border-radius: 999px;
-            background:
-                radial-gradient(ellipse at 50% 50%, rgba(224, 247, 255, 0.92) 0%, rgba(56, 189, 248, 0.62) 42%, rgba(14, 165, 233, 0) 76%),
-                conic-gradient(
-                    from 20deg at 50% 50%,
-                    transparent 0deg,
-                    rgba(125, 211, 252, 0.72) 18deg,
-                    transparent 34deg,
-                    rgba(186, 230, 253, 0.8) 58deg,
-                    transparent 76deg,
-                    rgba(56, 189, 248, 0.72) 108deg,
-                    transparent 128deg,
-                    rgba(186, 230, 253, 0.82) 156deg,
-                    transparent 178deg,
-                    rgba(125, 211, 252, 0.75) 215deg,
-                    transparent 236deg,
-                    rgba(186, 230, 253, 0.82) 268deg,
-                    transparent 290deg,
-                    rgba(56, 189, 248, 0.75) 326deg,
-                    transparent 360deg
-                );
-            filter: blur(5px);
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            align-items: center;
             mix-blend-mode: screen;
-            transition: opacity 0.25s ease-out;
-            will-change: opacity, transform, filter;
+            transition: opacity 0.22s ease-out;
+            will-change: opacity;
         }
 
         .nature-thing-light.active {
             opacity: 1;
-            animation: thing-light-leak 2.2s ease-in-out infinite;
         }
 
         .nature-thing-light.dismissed {
             opacity: 0 !important;
-            animation: none !important;
             pointer-events: none;
         }
 
-        @keyframes thing-light-leak {
+        .nature-thing-light .letter-ray {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background:
+                radial-gradient(
+                    ellipse at 50% 50%,
+                    rgba(15, 23, 42, 0.0) 0%,
+                    rgba(15, 23, 42, 0.25) 26%,
+                    rgba(56, 189, 248, 0.85) 54%,
+                    rgba(14, 165, 233, 0.28) 76%,
+                    rgba(14, 165, 233, 0) 100%
+                ),
+                conic-gradient(
+                    from 12deg at 50% 50%,
+                    transparent 0deg,
+                    rgba(125, 211, 252, 0.92) 22deg,
+                    transparent 42deg,
+                    rgba(56, 189, 248, 0.88) 76deg,
+                    transparent 96deg,
+                    rgba(186, 230, 253, 0.95) 138deg,
+                    transparent 158deg,
+                    rgba(56, 189, 248, 0.9) 204deg,
+                    transparent 226deg,
+                    rgba(125, 211, 252, 0.92) 272deg,
+                    transparent 294deg,
+                    rgba(186, 230, 253, 0.88) 334deg,
+                    transparent 360deg
+                );
+            filter: blur(2.6px);
+            transform: scale(1.28, 1.35);
+            will-change: transform, opacity;
+        }
+
+        .nature-thing-light.active .letter-ray:nth-child(1) {
+            animation: thing-letter-flicker-a 1.85s ease-in-out 0.00s infinite;
+        }
+        .nature-thing-light.active .letter-ray:nth-child(2) {
+            animation: thing-letter-flicker-b 2.10s ease-in-out 0.22s infinite;
+        }
+        .nature-thing-light.active .letter-ray:nth-child(3) {
+            animation: thing-letter-flicker-a 1.70s ease-in-out 0.45s infinite;
+        }
+        .nature-thing-light.active .letter-ray:nth-child(4) {
+            animation: thing-letter-flicker-b 2.25s ease-in-out 0.14s infinite;
+        }
+        .nature-thing-light.active .letter-ray:nth-child(5) {
+            animation: thing-letter-flicker-a 1.95s ease-in-out 0.36s infinite;
+        }
+        .nature-thing-light.active .letter-ray:nth-child(6) {
+            animation: thing-letter-flicker-b 1.80s ease-in-out 0.54s infinite;
+        }
+
+        .nature-thing-light.dismissed .letter-ray {
+            animation: none !important;
+            opacity: 0 !important;
+        }
+
+        @keyframes thing-letter-flicker-a {
             0%, 100% {
-                opacity: 0.74;
-                transform: translate(-50%, -50%) scale(0.96, 0.94);
-                filter: blur(4.5px);
+                opacity: 0.58;
+                transform: scale(1.16, 1.22) rotate(-3deg);
             }
-            45% {
+            42% {
                 opacity: 1;
-                transform: translate(-50%, -50%) scale(1.08, 1.06);
-                filter: blur(6px);
+                transform: scale(1.42, 1.52) rotate(2deg);
             }
-            72% {
-                opacity: 0.82;
-                transform: translate(-50%, -50%) scale(1.01, 0.98);
-                filter: blur(5px);
+            74% {
+                opacity: 0.72;
+                transform: scale(1.24, 1.30) rotate(-1deg);
+            }
+        }
+
+        @keyframes thing-letter-flicker-b {
+            0%, 100% {
+                opacity: 0.65;
+                transform: scale(1.20, 1.26) rotate(3deg);
+            }
+            48% {
+                opacity: 0.98;
+                transform: scale(1.38, 1.48) rotate(-2deg);
+            }
+            78% {
+                opacity: 0.68;
+                transform: scale(1.22, 1.28) rotate(1deg);
             }
         }
 
@@ -1579,7 +1629,14 @@
                 <div class="category-cube-stage" id="categoryCubeStage">
                     <div class="category-cube-holder" id="categoryCubeHolder">
                         <div id="categoryCubeCanvasHost"></div>
-                        <div class="nature-thing-light" id="natureThingLight" aria-hidden="true"></div>
+                        <div class="nature-thing-light" id="natureThingLight" aria-hidden="true">
+                            <span class="letter-ray"></span>
+                            <span class="letter-ray"></span>
+                            <span class="letter-ray"></span>
+                            <span class="letter-ray"></span>
+                            <span class="letter-ray"></span>
+                            <span class="letter-ray"></span>
+                        </div>
 
                         <div class="touch-overlay" id="categoryFlipOverlay">
                             <div class="zone" onclick="flipCategoryCube('up')"></div>
