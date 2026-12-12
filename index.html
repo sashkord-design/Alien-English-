@@ -1017,7 +1017,7 @@
             pointer-events: none;
         }
 
-        /* Soft light glow emerging from beneath NATURE + duplicated crisp label on top */
+        /* Intense dark-pink sharp rays emerging beneath NATURE + clean duplicated label on top */
         .nature-thing-light {
             position: absolute;
             left: 50%;
@@ -1046,22 +1046,59 @@
 
         .nature-thing-light .nature-glow-layer {
             position: absolute;
-            inset: -32% -16%;
-            border-radius: 999px;
-            background: radial-gradient(
-                ellipse at 50% 50%,
-                rgba(186, 230, 253, 0.78) 0%,
-                rgba(125, 211, 252, 0.56) 42%,
-                rgba(56, 189, 248, 0.24) 68%,
-                rgba(14, 165, 233, 0) 100%
-            );
-            filter: blur(8px);
-            mix-blend-mode: screen;
+            width: 190%;
+            height: 280%;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background:
+                conic-gradient(
+                    from 0deg at 50% 50%,
+                    transparent 0deg,
+                    rgba(219, 39, 119, 0.92) 6deg,
+                    transparent 13deg,
+                    transparent 28deg,
+                    rgba(244, 114, 182, 0.95) 35deg,
+                    transparent 42deg,
+                    transparent 62deg,
+                    rgba(190, 24, 93, 0.92) 70deg,
+                    transparent 78deg,
+                    transparent 104deg,
+                    rgba(236, 72, 153, 0.96) 112deg,
+                    transparent 120deg,
+                    transparent 148deg,
+                    rgba(219, 39, 119, 0.92) 156deg,
+                    transparent 164deg,
+                    transparent 192deg,
+                    rgba(244, 114, 182, 0.95) 200deg,
+                    transparent 208deg,
+                    transparent 234deg,
+                    rgba(190, 24, 93, 0.94) 242deg,
+                    transparent 250deg,
+                    transparent 278deg,
+                    rgba(236, 72, 153, 0.96) 286deg,
+                    transparent 294deg,
+                    transparent 320deg,
+                    rgba(219, 39, 119, 0.92) 328deg,
+                    transparent 336deg,
+                    transparent 360deg
+                ),
+                radial-gradient(
+                    ellipse at 50% 50%,
+                    rgba(236, 72, 153, 0.85) 0%,
+                    rgba(219, 39, 119, 0.58) 45%,
+                    rgba(190, 24, 93, 0.22) 70%,
+                    transparent 100%
+                );
+            -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 18%, rgba(0, 0, 0, 0.85) 55%, transparent 92%);
+            mask-image: radial-gradient(ellipse at 50% 50%, #000 18%, rgba(0, 0, 0, 0.85) 55%, transparent 92%);
+            filter: blur(1.4px);
+            mix-blend-mode: multiply;
             will-change: transform, opacity;
         }
 
         .nature-thing-light.active .nature-glow-layer {
-            animation: thing-glow-pulse 2.2s ease-in-out infinite;
+            animation: thing-rays-pulse 1.9s ease-in-out infinite;
         }
 
         .nature-thing-light.dismissed .nature-glow-layer {
@@ -1069,7 +1106,7 @@
             opacity: 0 !important;
         }
 
-        /* Duplicated crisp NATURE label over the glow so light spills out from underneath */
+        /* Clean duplicated NATURE label without shadow/stroke on top of rays */
         .nature-thing-light .nature-top-label {
             position: relative;
             z-index: 2;
@@ -1078,20 +1115,18 @@
             line-height: 1;
             letter-spacing: 0.02em;
             color: #111215;
-            -webkit-text-stroke: 2.2px rgba(202, 205, 212, 0.85);
-            paint-order: stroke fill;
             white-space: nowrap;
             user-select: none;
         }
 
-        @keyframes thing-glow-pulse {
+        @keyframes thing-rays-pulse {
             0%, 100% {
-                opacity: 0.72;
-                transform: scale(0.96);
+                opacity: 0.78;
+                transform: translate(-50%, -50%) scale(0.95) rotate(-1.5deg);
             }
             50% {
                 opacity: 1;
-                transform: scale(1.08);
+                transform: translate(-50%, -50%) scale(1.12) rotate(1.5deg);
             }
         }
 
