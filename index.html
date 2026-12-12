@@ -1017,13 +1017,13 @@
             pointer-events: none;
         }
 
-        /* Individual light beams emerging from beneath each letter of NATURE */
+        /* Individual light beams emerging around edges of each letter of NATURE */
         .nature-thing-light {
             position: absolute;
             left: 50%;
             top: 50%;
-            width: 31%;
-            height: 9.5%;
+            width: 32%;
+            height: 10.5%;
             transform: translate(-50%, -50%);
             z-index: 12;
             pointer-events: none;
@@ -1049,35 +1049,55 @@
             position: relative;
             width: 100%;
             height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            will-change: transform, opacity;
+        }
+
+        .nature-thing-light .letter-ray::before {
+            content: '';
+            position: absolute;
+            inset: -28%;
             border-radius: 50%;
             background:
                 radial-gradient(
-                    ellipse at 50% 50%,
-                    rgba(15, 23, 42, 0.0) 0%,
-                    rgba(15, 23, 42, 0.25) 26%,
-                    rgba(56, 189, 248, 0.85) 54%,
-                    rgba(14, 165, 233, 0.28) 76%,
+                    circle at 50% 50%,
+                    rgba(0, 0, 0, 0) 0%,
+                    rgba(0, 0, 0, 0) 24%,
+                    rgba(56, 189, 248, 0.78) 48%,
+                    rgba(125, 211, 252, 0.35) 68%,
                     rgba(14, 165, 233, 0) 100%
                 ),
                 conic-gradient(
-                    from 12deg at 50% 50%,
+                    from 15deg at 50% 50%,
                     transparent 0deg,
-                    rgba(125, 211, 252, 0.92) 22deg,
-                    transparent 42deg,
-                    rgba(56, 189, 248, 0.88) 76deg,
-                    transparent 96deg,
-                    rgba(186, 230, 253, 0.95) 138deg,
-                    transparent 158deg,
-                    rgba(56, 189, 248, 0.9) 204deg,
-                    transparent 226deg,
-                    rgba(125, 211, 252, 0.92) 272deg,
-                    transparent 294deg,
-                    rgba(186, 230, 253, 0.88) 334deg,
+                    rgba(125, 211, 252, 0.85) 20deg,
+                    transparent 45deg,
+                    rgba(56, 189, 248, 0.8) 78deg,
+                    transparent 102deg,
+                    rgba(186, 230, 253, 0.9) 140deg,
+                    transparent 165deg,
+                    rgba(56, 189, 248, 0.85) 205deg,
+                    transparent 230deg,
+                    rgba(125, 211, 252, 0.85) 275deg,
+                    transparent 300deg,
+                    rgba(186, 230, 253, 0.8) 338deg,
                     transparent 360deg
                 );
-            filter: blur(2.6px);
-            transform: scale(1.28, 1.35);
-            will-change: transform, opacity;
+            filter: blur(2.4px);
+        }
+
+        .nature-thing-light .letter-ray::after {
+            content: attr(data-letter);
+            position: relative;
+            z-index: 2;
+            font-weight: 900;
+            font-size: clamp(13px, 3.6vw, 18px);
+            line-height: 1;
+            color: #000000;
+            opacity: 0.92;
+            filter: blur(0.4px);
         }
 
         .nature-thing-light.active .letter-ray:nth-child(1) {
@@ -1106,31 +1126,31 @@
 
         @keyframes thing-letter-flicker-a {
             0%, 100% {
-                opacity: 0.58;
-                transform: scale(1.16, 1.22) rotate(-3deg);
+                opacity: 0.62;
+                transform: scale(1.04) rotate(-2deg);
             }
             42% {
                 opacity: 1;
-                transform: scale(1.42, 1.52) rotate(2deg);
+                transform: scale(1.22) rotate(2deg);
             }
             74% {
-                opacity: 0.72;
-                transform: scale(1.24, 1.30) rotate(-1deg);
+                opacity: 0.74;
+                transform: scale(1.08) rotate(-1deg);
             }
         }
 
         @keyframes thing-letter-flicker-b {
             0%, 100% {
-                opacity: 0.65;
-                transform: scale(1.20, 1.26) rotate(3deg);
+                opacity: 0.66;
+                transform: scale(1.06) rotate(2deg);
             }
             48% {
                 opacity: 0.98;
-                transform: scale(1.38, 1.48) rotate(-2deg);
+                transform: scale(1.20) rotate(-2deg);
             }
             78% {
-                opacity: 0.68;
-                transform: scale(1.22, 1.28) rotate(1deg);
+                opacity: 0.70;
+                transform: scale(1.07) rotate(1deg);
             }
         }
 
@@ -1630,12 +1650,12 @@
                     <div class="category-cube-holder" id="categoryCubeHolder">
                         <div id="categoryCubeCanvasHost"></div>
                         <div class="nature-thing-light" id="natureThingLight" aria-hidden="true">
-                            <span class="letter-ray"></span>
-                            <span class="letter-ray"></span>
-                            <span class="letter-ray"></span>
-                            <span class="letter-ray"></span>
-                            <span class="letter-ray"></span>
-                            <span class="letter-ray"></span>
+                            <span class="letter-ray" data-letter="N"></span>
+                            <span class="letter-ray" data-letter="A"></span>
+                            <span class="letter-ray" data-letter="T"></span>
+                            <span class="letter-ray" data-letter="U"></span>
+                            <span class="letter-ray" data-letter="R"></span>
+                            <span class="letter-ray" data-letter="E"></span>
                         </div>
 
                         <div class="touch-overlay" id="categoryFlipOverlay">
