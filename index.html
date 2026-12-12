@@ -1017,6 +1017,73 @@
             pointer-events: none;
         }
 
+        /* One-time "The Thing"-inspired light leaking from under NATURE letters */
+        .nature-thing-light {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 34%;
+            height: 13%;
+            transform: translate(-50%, -50%);
+            z-index: 12;
+            pointer-events: none;
+            opacity: 0;
+            border-radius: 999px;
+            background:
+                radial-gradient(ellipse at 50% 50%, rgba(224, 247, 255, 0.92) 0%, rgba(56, 189, 248, 0.62) 42%, rgba(14, 165, 233, 0) 76%),
+                conic-gradient(
+                    from 20deg at 50% 50%,
+                    transparent 0deg,
+                    rgba(125, 211, 252, 0.72) 18deg,
+                    transparent 34deg,
+                    rgba(186, 230, 253, 0.8) 58deg,
+                    transparent 76deg,
+                    rgba(56, 189, 248, 0.72) 108deg,
+                    transparent 128deg,
+                    rgba(186, 230, 253, 0.82) 156deg,
+                    transparent 178deg,
+                    rgba(125, 211, 252, 0.75) 215deg,
+                    transparent 236deg,
+                    rgba(186, 230, 253, 0.82) 268deg,
+                    transparent 290deg,
+                    rgba(56, 189, 248, 0.75) 326deg,
+                    transparent 360deg
+                );
+            filter: blur(5px);
+            mix-blend-mode: screen;
+            transition: opacity 0.25s ease-out;
+            will-change: opacity, transform, filter;
+        }
+
+        .nature-thing-light.active {
+            opacity: 1;
+            animation: thing-light-leak 2.2s ease-in-out infinite;
+        }
+
+        .nature-thing-light.dismissed {
+            opacity: 0 !important;
+            animation: none !important;
+            pointer-events: none;
+        }
+
+        @keyframes thing-light-leak {
+            0%, 100% {
+                opacity: 0.74;
+                transform: translate(-50%, -50%) scale(0.96, 0.94);
+                filter: blur(4.5px);
+            }
+            45% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.08, 1.06);
+                filter: blur(6px);
+            }
+            72% {
+                opacity: 0.82;
+                transform: translate(-50%, -50%) scale(1.01, 0.98);
+                filter: blur(5px);
+            }
+        }
+
         .category-face-hit-layer {
             position: absolute;
             inset: 15.7%;
@@ -1512,6 +1579,7 @@
                 <div class="category-cube-stage" id="categoryCubeStage">
                     <div class="category-cube-holder" id="categoryCubeHolder">
                         <div id="categoryCubeCanvasHost"></div>
+                        <div class="nature-thing-light" id="natureThingLight" aria-hidden="true"></div>
 
                         <div class="touch-overlay" id="categoryFlipOverlay">
                             <div class="zone" onclick="flipCategoryCube('up')"></div>
@@ -1701,6 +1769,7 @@
         let isSolved = false;
         let unlockedCategories = new Set(['NATURE']);
         let hasEngravedFirstNature = false;
+        let hasClickedNatureHint = false;
         let isCategoryTransitioning = false;
         let letterRevealTimer = null;
         let entrySpinTimer = null;
@@ -2513,6 +2582,34 @@
             }
         }
 
+        function syncNatureThingLight() {
+            const lightEl = document.getElementById('natureThingLight');
+            if (!lightEl) return;
+
+            const isNatureEngraved = Boolean(engravedByFace[4] && engravedByFace[4].center === 'NATURE');
+            const isFrontNature = frontFaceIndex === 4;
+
+            if (hasClickedNatureHint || !isNatureEngraved || !isFrontNature || isCategoryTransitioning) {
+                lightEl.classList.remove('active');
+                if (hasClickedNatureHint) {
+                    lightEl.classList.add('dismissed');
+                }
+            } else {
+                lightEl.classList.remove('dismissed');
+                lightEl.classList.add('active');
+            }
+        }
+
+        function dismissNatureThingLight() {
+            if (hasClickedNatureHint) return;
+            hasClickedNatureHint = true;
+            const lightEl = document.getElementById('natureThingLight');
+            if (lightEl) {
+                lightEl.classList.remove('active');
+                lightEl.classList.add('dismissed');
+            }
+        }
+
         function clearCategoryTimers() {
             if (letterRevealTimer) {
                 clearInterval(letterRevealTimer);
@@ -2529,6 +2626,10 @@
             const holder = document.getElementById('categoryCubeHolder');
             if (holder) {
                 holder.classList.remove('cube-shivering');
+            }
+            const lightEl = document.getElementById('natureThingLight');
+            if (lightEl) {
+                lightEl.classList.remove('active');
             }
             catCameraPulseZ = 0;
             if (catCamera) {
@@ -2565,6 +2666,7 @@
                 entrySpinTimer = setTimeout(() => {
                     holder.classList.remove('assemble-fade-in');
                     holder.classList.add('settled');
+                    syncNatureThingLight();
                 }, 320);
                 return;
             }
@@ -2597,12 +2699,16 @@
 
                 if (unlockedCategories.has('NATURE') && !hasEngravedFirstNature) {
                     hasEngravedFirstNature = true;
-                    engraveWordLetterByLetter('NATURE', 4, 'center');
+                    engraveWordLetterByLetter('NATURE', 4, 'center', () => {
+                        syncNatureThingLight();
+                    });
+                } else {
+                    syncNatureThingLight();
                 }
             }, 980);
         }
 
-        function engraveWordLetterByLetter(fullWord, faceIdx, slotKey) {
+        function engraveWordLetterByLetter(fullWord, faceIdx, slotKey, onComplete) {
             if (letterRevealTimer) {
                 clearInterval(letterRevealTimer);
                 letterRevealTimer = null;
@@ -2624,6 +2730,7 @@
                 if (idx >= fullWord.length) {
                     clearInterval(letterRevealTimer);
                     letterRevealTimer = null;
+                    if (typeof onComplete === 'function') onComplete();
                 }
             }, 65);
         }
@@ -2789,6 +2896,7 @@
 
         function openMemoryVaultFromCategory() {
             if (isCategoryTransitioning) return;
+            dismissNatureThingLight();
             isTransitioning = false;
             clearCategoryTimers();
             stopSplitAnimation();
@@ -3637,6 +3745,7 @@
             } else {
                 frontFaceIndex = normY === 0 ? 4 : normY === 1 ? 1 : normY === 2 ? 5 : 0;
             }
+            syncNatureThingLight();
         }
 
         let lastCategorySpotTapTime = 0;
@@ -3649,6 +3758,10 @@
             const faceMap = CUBE_FACES_CATEGORIES[frontFaceIndex];
             const categoryLabel = faceMap ? faceMap[spotKey] : '';
             if (!categoryLabel || !unlockedCategories.has(categoryLabel)) return;
+
+            if (categoryLabel === 'NATURE') {
+                dismissNatureThingLight();
+            }
 
             isCategoryTransitioning = false;
             isTransitioning = false;
