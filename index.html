@@ -9,9 +9,12 @@
     <meta name="apple-mobile-web-app-title" content="Alan">
     <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Alan%20the%20Alien%22%2C%22short_name%22%3A%22Alan%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%23163352%22%2C%22theme_color%22%3A%22%23163352%22%7D">
     <title>Alan the Alien — English through stories</title>
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@400&display=swap">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
         :root {
+            --app-font: 'Chillax', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             --ink-dark: #18181b;
             --story-bg: #163352;
             --vault-base: #22183a;
@@ -28,7 +31,8 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: var(--app-font);
+            font-weight: 400;
             -webkit-tap-highlight-color: transparent;
             -webkit-font-smoothing: antialiased;
             -webkit-text-size-adjust: 100%;
@@ -127,8 +131,8 @@
             overflow: hidden;
             color: var(--ink-dark);
             padding: 10px 20px;
-            font-size: 12.5px;
-            font-weight: 800;
+            font-size: 13px;
+            font-weight: 400;
             letter-spacing: 0.05em;
             text-transform: uppercase;
             white-space: nowrap;
@@ -399,7 +403,7 @@
             font-size: var(--story-font-size);
             line-height: var(--story-line-height);
             color: var(--ink-dark);
-            font-weight: 600;
+            font-weight: 400;
             text-align: justify;
             text-justify: inter-word;
             hyphens: none;
@@ -481,7 +485,7 @@
             box-shadow: none;
             color: var(--ink-dark);
             font-size: 16px;
-            font-weight: 800;
+            font-weight: 400;
             line-height: 1;
             cursor: pointer;
             display: inline-flex;
@@ -506,7 +510,7 @@
 
         .narrative-page-indicator {
             font-size: 13px;
-            font-weight: 800;
+            font-weight: 400;
             color: var(--ink-dark);
             letter-spacing: 0.04em;
             min-width: 20px;
@@ -536,8 +540,8 @@
             overflow: hidden;
             color: var(--ink-dark);
             padding: 12px 18px;
-            font-size: 13px;
-            font-weight: 800;
+            font-size: 13.5px;
+            font-weight: 400;
             letter-spacing: 0.05em;
             text-transform: uppercase;
             white-space: nowrap;
@@ -593,8 +597,8 @@
             overflow: hidden;
             color: var(--ink-dark);
             padding: 12px 10px;
-            font-size: clamp(11px, 3vw, 12.5px);
-            font-weight: 800;
+            font-size: clamp(11.5px, 3.1vw, 13px);
+            font-weight: 400;
             letter-spacing: 0.04em;
             text-transform: uppercase;
             white-space: nowrap;
@@ -695,8 +699,8 @@
         .lesson1-step-tag {
             position: relative;
             z-index: 1;
-            font-size: 11px;
-            font-weight: 800;
+            font-size: 11.5px;
+            font-weight: 400;
             letter-spacing: 0.08em;
             text-transform: uppercase;
             color: #475569;
@@ -705,9 +709,9 @@
         .lesson1-question-text {
             position: relative;
             z-index: 1;
-            font-size: clamp(14px, 3.7vw, 16.5px);
+            font-size: clamp(15px, 3.9vw, 17.5px);
             line-height: 1.48;
-            font-weight: 700;
+            font-weight: 400;
             color: var(--ink-dark);
             text-align: center;
         }
@@ -719,9 +723,9 @@
             justify-content: center;
             min-width: 96px;
             padding: 0 4px;
-            border-bottom: 2.5px solid var(--ink-dark);
+            border-bottom: 2px solid var(--ink-dark);
             color: transparent;
-            font-weight: 800;
+            font-weight: 400;
             vertical-align: baseline;
             transition: border-color 0.25s ease, color 0.2s ease, min-width 0.25s ease;
         }
@@ -741,8 +745,9 @@
             position: fixed;
             z-index: 120;
             pointer-events: none;
-            font-size: clamp(14px, 3.7vw, 16.5px);
-            font-weight: 800;
+            font-family: var(--app-font);
+            font-size: clamp(15px, 3.9vw, 17.5px);
+            font-weight: 400;
             line-height: 1.35;
             color: #15803d;
             text-shadow: 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 12px rgba(21, 128, 61, 0.25);
@@ -773,8 +778,8 @@
             padding: 14px 18px;
             box-shadow: 2px 2px 0px var(--ink-dark);
             color: var(--ink-dark);
-            font-size: clamp(13.5px, 3.5vw, 15.5px);
-            font-weight: 700;
+            font-size: clamp(14.5px, 3.7vw, 16.5px);
+            font-weight: 400;
             line-height: 1.35;
             text-align: left;
             cursor: pointer;
@@ -970,8 +975,8 @@
             overflow: hidden;
             color: var(--ink-dark);
             padding: 11px 22px;
-            font-size: 12.5px;
-            font-weight: 800;
+            font-size: 13px;
+            font-weight: 400;
             letter-spacing: 0.05em;
             text-transform: uppercase;
             text-align: center;
@@ -1244,7 +1249,7 @@
             width: 100%;
             margin: 0;
             padding: 12px 8px;
-            font-size: clamp(10.5px, 2.8vw, 12px);
+            font-size: clamp(11px, 2.9vw, 12.5px);
         }
 
         .bottom-nav-btn {
@@ -1260,8 +1265,8 @@
             overflow: hidden;
             color: var(--ink-dark);
             padding: 11px 22px;
-            font-size: 12.5px;
-            font-weight: 800;
+            font-size: 13px;
+            font-weight: 400;
             letter-spacing: 0.05em;
             text-transform: uppercase;
             cursor: pointer;
@@ -1672,6 +1677,8 @@
     </div>
 
     <script>
+        const CUBE_FONT_STACK = '"Chillax", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+
         function getEffectiveScreenWidth() {
             return Math.max(window.innerWidth || 0, document.documentElement.clientWidth || 0) || 393;
         }
@@ -3639,7 +3646,7 @@
                     if (!label) return;
                     const basePx = spot.key === 'center' ? 42 : 35;
                     const fontPx = Math.round(basePx * scale);
-                    const fontStr = `900 ${fontPx}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+                    const fontStr = `400 ${fontPx}px ${CUBE_FONT_STACK}`;
 
                     drawCrispText(label, spot.x, spot.y, fontStr, '#111215', 4.5, 1);
                 });
@@ -3648,16 +3655,16 @@
             } else if (options.isMiniWord) {
                 const word = lines[0];
                 const baseFont = word.length > 6 ? 50 : 62;
-                drawCrispText(word, size / 2, size / 2 + 2 * scale, `900 ${Math.round(baseFont * scale)}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`, '#111215', 5);
+                drawCrispText(word, size / 2, size / 2 + 2 * scale, `400 ${Math.round(baseFont * scale)}px ${CUBE_FONT_STACK}`, '#111215', 5);
             } else if (options.isTitle) {
-                drawCrispText(lines[0], size / 2, size / 2 - 20 * scale, `900 ${Math.round(66 * scale)}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`, '#111215', 5);
+                drawCrispText(lines[0], size / 2, size / 2 - 20 * scale, `400 ${Math.round(66 * scale)}px ${CUBE_FONT_STACK}`, '#111215', 5);
                 if (lines[1]) {
-                    drawCrispText(lines[1], size / 2, size / 2 + 42 * scale, `700 ${Math.round(30 * scale)}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`, '#1f2026', 4);
+                    drawCrispText(lines[1], size / 2, size / 2 + 42 * scale, `400 ${Math.round(30 * scale)}px ${CUBE_FONT_STACK}`, '#1f2026', 4);
                 }
             } else {
                 const baseFont = options.fontSize || 34;
                 const fontPx = Math.round(baseFont * scale);
-                const fontStr = `700 ${fontPx}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+                const fontStr = `400 ${fontPx}px ${CUBE_FONT_STACK}`;
                 ctx.font = fontStr;
                 const text = lines.join(' ');
                 const words = text.split(' ');
@@ -4307,6 +4314,13 @@
                 btn.classList.remove('btn-recess-active');
             }, 500);
         }, { passive: false });
+
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => {
+                fitVisibleNarrativeText();
+                if (catCubeGroup) rebuildCategoryCubeMesh();
+            });
+        }
 
         preloadCoreAssets();
         updateNarrativeView();
