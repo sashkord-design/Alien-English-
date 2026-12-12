@@ -1017,97 +1017,67 @@
             pointer-events: none;
         }
 
-        /* Intense dark-pink sharp rays emerging beneath NATURE + clean duplicated label on top */
-        .nature-thing-light {
+        /* Subtle pulsing NATURE prompt + 0.5s dark-pink flash + imprint into cube surface */
+        .nature-prompt-overlay {
             position: absolute;
             left: 50%;
             top: 50%;
             width: 34%;
-            height: 11%;
+            height: 12%;
             transform: translate(-50%, -50%);
             z-index: 12;
             pointer-events: none;
-            opacity: 0;
-            display: flex;
+            display: none;
             align-items: center;
             justify-content: center;
-            transition: opacity 0.22s ease-out;
-            will-change: opacity;
-        }
-
-        .nature-thing-light.active {
-            opacity: 1;
-        }
-
-        .nature-thing-light.dismissed {
-            opacity: 0 !important;
-            pointer-events: none;
-        }
-
-        .nature-thing-light .nature-glow-layer {
-            position: absolute;
-            width: 190%;
-            height: 280%;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            background:
-                conic-gradient(
-                    from 0deg at 50% 50%,
-                    transparent 0deg,
-                    rgba(219, 39, 119, 0.92) 6deg,
-                    transparent 13deg,
-                    transparent 28deg,
-                    rgba(244, 114, 182, 0.95) 35deg,
-                    transparent 42deg,
-                    transparent 62deg,
-                    rgba(190, 24, 93, 0.92) 70deg,
-                    transparent 78deg,
-                    transparent 104deg,
-                    rgba(236, 72, 153, 0.96) 112deg,
-                    transparent 120deg,
-                    transparent 148deg,
-                    rgba(219, 39, 119, 0.92) 156deg,
-                    transparent 164deg,
-                    transparent 192deg,
-                    rgba(244, 114, 182, 0.95) 200deg,
-                    transparent 208deg,
-                    transparent 234deg,
-                    rgba(190, 24, 93, 0.94) 242deg,
-                    transparent 250deg,
-                    transparent 278deg,
-                    rgba(236, 72, 153, 0.96) 286deg,
-                    transparent 294deg,
-                    transparent 320deg,
-                    rgba(219, 39, 119, 0.92) 328deg,
-                    transparent 336deg,
-                    transparent 360deg
-                ),
-                radial-gradient(
-                    ellipse at 50% 50%,
-                    rgba(236, 72, 153, 0.85) 0%,
-                    rgba(219, 39, 119, 0.58) 45%,
-                    rgba(190, 24, 93, 0.22) 70%,
-                    transparent 100%
-                );
-            -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 18%, rgba(0, 0, 0, 0.85) 55%, transparent 92%);
-            mask-image: radial-gradient(ellipse at 50% 50%, #000 18%, rgba(0, 0, 0, 0.85) 55%, transparent 92%);
-            filter: blur(1.4px);
-            mix-blend-mode: multiply;
             will-change: transform, opacity;
         }
 
-        .nature-thing-light.active .nature-glow-layer {
-            animation: thing-rays-pulse 1.9s ease-in-out infinite;
+        .nature-prompt-overlay.visible {
+            display: flex;
         }
 
-        .nature-thing-light.dismissed .nature-glow-layer {
-            animation: none !important;
-            opacity: 0 !important;
+        .nature-prompt-overlay .nature-pink-flash {
+            position: absolute;
+            width: 155%;
+            height: 210%;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%) scale(0.75);
+            border-radius: 999px;
+            background: radial-gradient(
+                ellipse at 50% 50%,
+                rgba(236, 72, 153, 0.92) 0%,
+                rgba(190, 24, 93, 0.65) 45%,
+                rgba(157, 23, 77, 0.22) 70%,
+                transparent 100%
+            );
+            filter: blur(7px);
+            opacity: 0;
+            pointer-events: none;
+            will-change: transform, opacity;
         }
 
-        /* Clean duplicated NATURE label without shadow/stroke on top of rays */
-        .nature-thing-light .nature-top-label {
+        .nature-prompt-overlay.flashing .nature-pink-flash {
+            animation: nature-dark-pink-flash-05s 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes nature-dark-pink-flash-05s {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.7);
+            }
+            22% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.22);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1.42);
+            }
+        }
+
+        .nature-prompt-overlay .nature-pulse-label {
             position: relative;
             z-index: 2;
             font-weight: 900;
@@ -1117,16 +1087,46 @@
             color: #111215;
             white-space: nowrap;
             user-select: none;
+            will-change: transform, opacity, filter;
         }
 
-        @keyframes thing-rays-pulse {
+        .nature-prompt-overlay.pulsing .nature-pulse-label {
+            animation: nature-gentle-hint-pulse 1.8s ease-in-out infinite;
+        }
+
+        @keyframes nature-gentle-hint-pulse {
             0%, 100% {
-                opacity: 0.78;
-                transform: translate(-50%, -50%) scale(0.95) rotate(-1.5deg);
+                transform: scale(1);
+                opacity: 0.88;
             }
             50% {
+                transform: scale(1.09);
                 opacity: 1;
-                transform: translate(-50%, -50%) scale(1.12) rotate(1.5deg);
+            }
+        }
+
+        .nature-prompt-overlay.imprinting .nature-pulse-label {
+            animation: nature-stamp-into-cube 0.28s cubic-bezier(0.2, 0.85, 0.35, 1) forwards;
+        }
+
+        @keyframes nature-stamp-into-cube {
+            0% {
+                transform: scale(1.06);
+                opacity: 1;
+                color: #111215;
+                text-shadow: none;
+            }
+            45% {
+                transform: scale(0.94);
+                opacity: 0.92;
+                color: #27272a;
+                text-shadow: 0 -1px 0 rgba(255, 255, 255, 0.55), 0 1px 1px rgba(0, 0, 0, 0.55);
+            }
+            100% {
+                transform: scale(0.97);
+                opacity: 0.78;
+                color: #27272a;
+                text-shadow: 0 -1px 0 rgba(255, 255, 255, 0.45), 0 1px 1px rgba(0, 0, 0, 0.45);
             }
         }
 
@@ -1625,9 +1625,9 @@
                 <div class="category-cube-stage" id="categoryCubeStage">
                     <div class="category-cube-holder" id="categoryCubeHolder">
                         <div id="categoryCubeCanvasHost"></div>
-                        <div class="nature-thing-light" id="natureThingLight" aria-hidden="true">
-                            <span class="nature-glow-layer"></span>
-                            <span class="nature-top-label">NATURE</span>
+                        <div class="nature-prompt-overlay" id="naturePromptOverlay" aria-hidden="true">
+                            <span class="nature-pink-flash"></span>
+                            <span class="nature-pulse-label" id="naturePulseLabel">NATURE</span>
                         </div>
 
                         <div class="touch-overlay" id="categoryFlipOverlay">
@@ -1817,10 +1817,10 @@
 
         let isSolved = false;
         let unlockedCategories = new Set(['NATURE']);
-        let hasEngravedFirstNature = false;
-        let hasClickedNatureHint = false;
+        let hasPressedFirstNature = false;
+        let isNatureStampPlaying = false;
         let isCategoryTransitioning = false;
-        let letterRevealTimer = null;
+        let stampFinishTimer = null;
         let entrySpinTimer = null;
         let rushStepTimer = null;
         let splitAnimRaf = null;
@@ -1965,7 +1965,7 @@
         let catCameraPulseZ = 0;
         let frontFaceIndex = 4;
         let engravedByFace = {
-            4: { center: '', tl: '', tr: '', bl: '', br: '' }
+            4: { center: 'NATURE', tl: '', tr: '', bl: '', br: '' }
         };
 
         let splitScene, splitCamera, splitRenderer, splitCubeEntries = [];
@@ -2631,38 +2631,61 @@
             }
         }
 
-        function syncNatureThingLight() {
-            const lightEl = document.getElementById('natureThingLight');
-            if (!lightEl) return;
+        function syncNaturePromptState() {
+            const overlay = document.getElementById('naturePromptOverlay');
+            if (!overlay) return;
 
-            const isNatureEngraved = Boolean(engravedByFace[4] && engravedByFace[4].center === 'NATURE');
-            const isFrontNature = frontFaceIndex === 4;
+            const shouldShow =
+                unlockedCategories.has('NATURE') &&
+                !hasPressedFirstNature &&
+                frontFaceIndex === 4 &&
+                !isCategoryTransitioning;
 
-            if (hasClickedNatureHint || !isNatureEngraved || !isFrontNature || isCategoryTransitioning) {
-                lightEl.classList.remove('active');
-                if (hasClickedNatureHint) {
-                    lightEl.classList.add('dismissed');
+            if (shouldShow) {
+                overlay.classList.add('visible');
+                if (!isNatureStampPlaying) {
+                    overlay.classList.remove('flashing', 'imprinting');
+                    overlay.classList.add('pulsing');
                 }
-            } else {
-                lightEl.classList.remove('dismissed');
-                lightEl.classList.add('active');
+            } else if (!isNatureStampPlaying) {
+                overlay.classList.remove('visible', 'pulsing', 'flashing', 'imprinting');
             }
         }
 
-        function dismissNatureThingLight() {
-            if (hasClickedNatureHint) return;
-            hasClickedNatureHint = true;
-            const lightEl = document.getElementById('natureThingLight');
-            if (lightEl) {
-                lightEl.classList.remove('active');
-                lightEl.classList.add('dismissed');
+        function triggerNatureStampAndSplit() {
+            if (isCategoryTransitioning || isNatureStampPlaying) return;
+            isTransitioning = false;
+            clearCategoryTimers();
+            stopSplitAnimation();
+
+            hasPressedFirstNature = true;
+            isNatureStampPlaying = true;
+            isTransitioning = true;
+            isCategoryTransitioning = true;
+
+            const overlay = document.getElementById('naturePromptOverlay');
+            if (overlay) {
+                overlay.classList.add('visible');
+                overlay.classList.remove('pulsing', 'flashing', 'imprinting');
+                void overlay.offsetWidth;
+                overlay.classList.add('flashing', 'imprinting');
             }
+
+            stampFinishTimer = setTimeout(() => {
+                isNatureStampPlaying = false;
+                if (overlay) {
+                    overlay.classList.remove('visible', 'pulsing', 'flashing', 'imprinting');
+                }
+                isCategoryTransitioning = false;
+                isTransitioning = false;
+                openMemoryVaultFromCategory();
+            }, 500);
         }
 
         function clearCategoryTimers() {
-            if (letterRevealTimer) {
-                clearInterval(letterRevealTimer);
-                letterRevealTimer = null;
+            if (stampFinishTimer) {
+                clearTimeout(stampFinishTimer);
+                stampFinishTimer = null;
             }
             if (entrySpinTimer) {
                 clearTimeout(entrySpinTimer);
@@ -2672,13 +2695,17 @@
                 clearTimeout(rushStepTimer);
                 rushStepTimer = null;
             }
+            isNatureStampPlaying = false;
             const holder = document.getElementById('categoryCubeHolder');
             if (holder) {
                 holder.classList.remove('cube-shivering');
             }
-            const lightEl = document.getElementById('natureThingLight');
-            if (lightEl) {
-                lightEl.classList.remove('active');
+            const overlay = document.getElementById('naturePromptOverlay');
+            if (overlay) {
+                overlay.classList.remove('pulsing', 'flashing', 'imprinting');
+                if (hasPressedFirstNature) {
+                    overlay.classList.remove('visible');
+                }
             }
             catCameraPulseZ = 0;
             if (catCamera) {
@@ -2715,7 +2742,7 @@
                 entrySpinTimer = setTimeout(() => {
                     holder.classList.remove('assemble-fade-in');
                     holder.classList.add('settled');
-                    syncNatureThingLight();
+                    syncNaturePromptState();
                 }, 320);
                 return;
             }
@@ -2745,43 +2772,8 @@
                 if (catCubeGroup) {
                     catCubeGroup.rotation.set(0, 0, 0);
                 }
-
-                if (unlockedCategories.has('NATURE') && !hasEngravedFirstNature) {
-                    hasEngravedFirstNature = true;
-                    engraveWordLetterByLetter('NATURE', 4, 'center', () => {
-                        syncNatureThingLight();
-                    });
-                } else {
-                    syncNatureThingLight();
-                }
+                syncNaturePromptState();
             }, 980);
-        }
-
-        function engraveWordLetterByLetter(fullWord, faceIdx, slotKey, onComplete) {
-            if (letterRevealTimer) {
-                clearInterval(letterRevealTimer);
-                letterRevealTimer = null;
-            }
-
-            if (!engravedByFace[faceIdx]) {
-                engravedByFace[faceIdx] = { center: '', tl: '', tr: '', bl: '', br: '' };
-            }
-
-            let idx = 0;
-            engravedByFace[faceIdx][slotKey] = '';
-            rebuildCategoryCubeMesh();
-
-            letterRevealTimer = setInterval(() => {
-                idx++;
-                engravedByFace[faceIdx][slotKey] = fullWord.slice(0, idx);
-                rebuildCategoryCubeMesh();
-
-                if (idx >= fullWord.length) {
-                    clearInterval(letterRevealTimer);
-                    letterRevealTimer = null;
-                    if (typeof onComplete === 'function') onComplete();
-                }
-            }, 65);
         }
 
         function openRankVault() {
@@ -2945,7 +2937,6 @@
 
         function openMemoryVaultFromCategory() {
             if (isCategoryTransitioning) return;
-            dismissNatureThingLight();
             isTransitioning = false;
             clearCategoryTimers();
             stopSplitAnimation();
@@ -3581,10 +3572,12 @@
                 spots.forEach((spot) => {
                     const label = engraved[spot.key];
                     if (!label) return;
+                    if (spot.key === 'center' && label === 'NATURE' && options.faceIdx === 4 && !hasPressedFirstNature) {
+                        return;
+                    }
                     const basePx = spot.key === 'center' ? 42 : 35;
                     const fontPx = Math.round(basePx * scale);
                     const fontStr = `900 ${fontPx}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
-
                     drawCrispText(label, spot.x, spot.y, fontStr, '#111215', 4.5, 1);
                 });
             } else if (options.isEmoji) {
@@ -3689,7 +3682,7 @@
                 const faceSeed = 500 + faceIdx * 19;
                 const faceEngraved = engravedByFace[faceIdx];
                 const stoneSet = faceEngraved
-                    ? createMultiStoneTextures([], { isCategoryCluster: true, hasPurplePebbles: true, engraved: faceEngraved }, faceSeed)
+                    ? createMultiStoneTextures([], { isCategoryCluster: true, hasPurplePebbles: true, engraved: faceEngraved, faceIdx }, faceSeed)
                     : createMultiStoneTextures([], { hasPurplePebbles: true }, faceSeed);
 
                 return new THREE.MeshStandardMaterial({
@@ -3770,7 +3763,7 @@
         }
 
         function flipCategoryCube(direction) {
-            if (isCategoryTransitioning) return;
+            if (isCategoryTransitioning || isNatureStampPlaying) return;
             if (direction === 'up') {
                 catTargetRotY = Math.round(catTargetRotY / 360) * 360;
                 catTargetRotX = catTargetRotX > 0 ? 0 : -90;
@@ -3794,12 +3787,13 @@
             } else {
                 frontFaceIndex = normY === 0 ? 4 : normY === 1 ? 1 : normY === 2 ? 5 : 0;
             }
-            syncNatureThingLight();
+            syncNaturePromptState();
         }
 
         let lastCategorySpotTapTime = 0;
 
         function onCategorySpotTap(spotKey) {
+            if (isNatureStampPlaying) return;
             const now = performance.now();
             if (now - lastCategorySpotTapTime < 220) return;
             lastCategorySpotTapTime = now;
@@ -3808,8 +3802,9 @@
             const categoryLabel = faceMap ? faceMap[spotKey] : '';
             if (!categoryLabel || !unlockedCategories.has(categoryLabel)) return;
 
-            if (categoryLabel === 'NATURE') {
-                dismissNatureThingLight();
+            if (categoryLabel === 'NATURE' && !hasPressedFirstNature && frontFaceIndex === 4) {
+                triggerNatureStampAndSplit();
+                return;
             }
 
             isCategoryTransitioning = false;
