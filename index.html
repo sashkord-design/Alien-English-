@@ -605,7 +605,7 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
         }
 
         .btn-action::before {
@@ -618,6 +618,7 @@
         }
 
         .btn-action span { position: relative; z-index: 1; }
+        .btn-action:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: 1px 1px 0px var(--ink-dark); }
 
         .lesson1-screen {
             width: 100%;
@@ -628,7 +629,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            padding: 4px 12px 8px;
+            padding: 4px 12px 6px;
             position: relative;
             overflow: visible;
         }
@@ -705,10 +706,50 @@
             position: relative;
             z-index: 1;
             font-size: clamp(14px, 3.7vw, 16.5px);
-            line-height: 1.42;
+            line-height: 1.48;
             font-weight: 700;
             color: var(--ink-dark);
             text-align: center;
+        }
+
+        /* Gap slot inside fill-in-the-blank questions */
+        .lesson1-gap-slot {
+            display: inline-flex;
+            align-items: baseline;
+            justify-content: center;
+            min-width: 96px;
+            padding: 0 4px;
+            border-bottom: 2.5px solid var(--ink-dark);
+            color: transparent;
+            font-weight: 800;
+            vertical-align: baseline;
+            transition: border-color 0.25s ease, color 0.2s ease, min-width 0.25s ease;
+        }
+
+        .lesson1-gap-slot.filled {
+            border-bottom-color: transparent;
+            color: #15803d;
+            min-width: auto;
+            padding: 0 2px;
+        }
+
+        .lesson1-gap-slot.awaiting-flight {
+            color: transparent;
+        }
+
+        .flying-gap-word {
+            position: fixed;
+            z-index: 120;
+            pointer-events: none;
+            font-size: clamp(14px, 3.7vw, 16.5px);
+            font-weight: 800;
+            line-height: 1.35;
+            color: #15803d;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 12px rgba(21, 128, 61, 0.25);
+            white-space: nowrap;
+            will-change: transform, opacity;
+            transform: translate3d(0, 0, 0) scale(1);
+            transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), color 0.28s ease;
         }
 
         .lesson1-options-list {
@@ -867,12 +908,25 @@
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            padding: 2px 12px 4px;
+            padding: 2px 0 4px;
             overflow: visible;
         }
 
-        .lesson1-go-cube-btn {
+        .lesson1-nav-actions {
             width: 100%;
+            max-width: 340px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .lesson1-nav-actions.hidden-step {
+            display: none;
+        }
+
+        .lesson1-go-cube-btn {
+            display: none;
+            width: calc(100% - 24px);
             opacity: 0;
             transform: translateY(120vh);
             pointer-events: none;
@@ -880,6 +934,7 @@
         }
 
         .lesson1-go-cube-btn.visible {
+            display: flex;
             opacity: 1;
             transform: translateY(0);
             pointer-events: auto;
@@ -1507,6 +1562,10 @@
                 </div>
 
                 <div class="lesson1-bottom-slot">
+                    <div class="lesson1-nav-actions" id="lesson1NavActions">
+                        <button class="btn-action" id="lesson1BackBtn" onclick="prevLesson1Step()"><span>back</span></button>
+                        <button class="btn-action" id="lesson1NextBtn" onclick="nextLesson1Step()" disabled><span>next</span></button>
+                    </div>
                     <button class="btn-action lesson1-go-cube-btn" id="lesson1GoCubeBtn" onclick="openRankVaultFromLesson1()"><span>to memory cube</span></button>
                 </div>
             </div>
@@ -1716,6 +1775,7 @@
         let lesson1Timers = [];
         let lesson1StepIndex = 0;
         let lesson1Advancing = false;
+        let lesson1SolvedSteps = new Set();
 
         let vaultSpinRaf = null;
         let activePickedSlot = null;
@@ -1957,22 +2017,122 @@
             lesson1Timers = [];
         }
 
+        function clearFlyingGapWords() {
+            document.querySelectorAll('.flying-gap-word').forEach((el) => el.remove());
+        }
+
+        function extractCleanOptionWord(optionText) {
+            return String(optionText || '').replace(/^[a-zA-Z]\)\s*/, '').trim();
+        }
+
+        function renderLesson1QuestionMarkup(questionText, filledWord, awaitingFlight = false) {
+            const questionEl = document.getElementById('lesson1QuestionText');
+            if (!questionEl) return;
+
+            questionEl.innerHTML = '';
+            const gapMatch = questionText.match(/_{3,}/);
+
+            if (!gapMatch) {
+                questionEl.textContent = questionText;
+                return;
+            }
+
+            const parts = questionText.split(/_{3,}/);
+            questionEl.appendChild(document.createTextNode(parts[0]));
+
+            const gapSpan = document.createElement('span');
+            gapSpan.className = 'lesson1-gap-slot';
+            gapSpan.id = 'lesson1GapSlot';
+
+            if (filledWord) {
+                gapSpan.textContent = filledWord;
+                gapSpan.classList.add('filled');
+                if (awaitingFlight) {
+                    gapSpan.classList.add('awaiting-flight');
+                }
+            } else {
+                gapSpan.innerHTML = '&nbsp;';
+            }
+
+            questionEl.appendChild(gapSpan);
+            questionEl.appendChild(document.createTextNode(parts.slice(1).join('')));
+        }
+
+        function animateWordIntoGap(btnEl, cleanWord, onComplete) {
+            const gapEl = document.getElementById('lesson1GapSlot');
+            if (!btnEl || !gapEl) {
+                if (typeof onComplete === 'function') onComplete();
+                return;
+            }
+
+            const btnSpan = btnEl.querySelector('span') || btnEl;
+            const startRect = btnSpan.getBoundingClientRect();
+            const prefixMatch = (btnSpan.textContent || '').match(/^[a-zA-Z]\)\s*/);
+            const prefixOffset = prefixMatch ? prefixMatch[0].length * 7.5 : 0;
+
+            const targetRect = gapEl.getBoundingClientRect();
+
+            const flyer = document.createElement('span');
+            flyer.className = 'flying-gap-word';
+            flyer.textContent = cleanWord;
+            document.body.appendChild(flyer);
+
+            const flyerRect = flyer.getBoundingClientRect();
+            const startX = startRect.left + prefixOffset;
+            const startY = startRect.top + (startRect.height - flyerRect.height) * 0.5;
+            const endX = targetRect.left + (targetRect.width - flyerRect.width) * 0.5;
+            const endY = targetRect.top + (targetRect.height - flyerRect.height) * 0.5;
+
+            flyer.style.left = `${startX}px`;
+            flyer.style.top = `${startY}px`;
+            flyer.getBoundingClientRect();
+
+            const dx = endX - startX;
+            const dy = endY - startY;
+
+            requestAnimationFrame(() => {
+                flyer.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(1)`;
+            });
+
+            const finishTimer = setTimeout(() => {
+                gapEl.classList.remove('awaiting-flight');
+                flyer.remove();
+                if (typeof onComplete === 'function') onComplete();
+            }, 490);
+
+            lesson1Timers.push(finishTimer);
+        }
+
         function renderLesson1Step(stepIdx) {
+            clearFlyingGapWords();
             lesson1StepIndex = stepIdx;
             lesson1Advancing = false;
             const item = LESSON_1_QUESTIONS[stepIdx];
             if (!item) return;
 
+            const isAlreadySolved = lesson1SolvedSteps.has(stepIdx);
+            const cleanCorrectWord = extractCleanOptionWord(item.options[item.correctIndex]);
+
             const stepTag = document.getElementById('lesson1StepTag');
-            const questionText = document.getElementById('lesson1QuestionText');
+            const nextBtn = document.getElementById('lesson1NextBtn');
+            const navActions = document.getElementById('lesson1NavActions');
+            const goCubeBtn = document.getElementById('lesson1GoCubeBtn');
+
             if (stepTag) stepTag.textContent = `Question ${stepIdx + 1} / ${LESSON_1_QUESTIONS.length}`;
-            if (questionText) questionText.textContent = item.question;
+            renderLesson1QuestionMarkup(item.question, isAlreadySolved ? cleanCorrectWord : '', false);
+
+            if (navActions) navActions.classList.remove('hidden-step');
+            if (goCubeBtn) goCubeBtn.classList.remove('visible');
+            if (nextBtn) nextBtn.disabled = !isAlreadySolved;
 
             item.options.forEach((optText, idx) => {
                 const btn = document.getElementById(`lesson1Opt${idx}`);
                 if (!btn) return;
                 btn.classList.remove('wrong', 'correct');
-                btn.disabled = false;
+                btn.disabled = isAlreadySolved;
+                if (isAlreadySolved && idx === item.correctIndex) {
+                    btn.classList.add('correct');
+                }
                 const span = btn.querySelector('span');
                 if (span) span.textContent = optText;
             });
@@ -1980,15 +2140,19 @@
 
         function resetLesson1State() {
             clearLesson1Timers();
+            clearFlyingGapWords();
             lesson1StepIndex = 0;
             lesson1Advancing = false;
+            lesson1SolvedSteps.clear();
 
             const content = document.getElementById('lesson1Content');
             const banner = document.getElementById('lesson1RewardBanner');
+            const navActions = document.getElementById('lesson1NavActions');
             const goCubeBtn = document.getElementById('lesson1GoCubeBtn');
 
             if (content) { content.classList.remove('hidden-step'); }
             if (banner) { banner.classList.remove('visible'); }
+            if (navActions) { navActions.classList.remove('hidden-step'); }
             if (goCubeBtn) { goCubeBtn.classList.remove('visible'); }
 
             renderLesson1Step(0);
@@ -2008,7 +2172,7 @@
         }
 
         function selectLesson1Option(optionIdx) {
-            if (lesson1Advancing) return;
+            if (lesson1Advancing || lesson1SolvedSteps.has(lesson1StepIndex)) return;
             const item = LESSON_1_QUESTIONS[lesson1StepIndex];
             if (!item) return;
 
@@ -2029,23 +2193,64 @@
                 if (otherBtn) otherBtn.disabled = true;
             }
 
-            const tNext = setTimeout(() => {
-                if (lesson1StepIndex < LESSON_1_QUESTIONS.length - 1) {
-                    renderLesson1Step(lesson1StepIndex + 1);
-                } else {
-                    showLesson1RewardSequence();
-                }
-            }, 520);
+            const hasGap = /_{3,}/.test(item.question);
+            const cleanWord = extractCleanOptionWord(item.options[item.correctIndex]);
+            const nextBtn = document.getElementById('lesson1NextBtn');
 
-            lesson1Timers.push(tNext);
+            if (hasGap) {
+                renderLesson1QuestionMarkup(item.question, cleanWord, true);
+                animateWordIntoGap(btn, cleanWord, () => {
+                    lesson1SolvedSteps.add(lesson1StepIndex);
+                    lesson1Advancing = false;
+                    if (nextBtn) nextBtn.disabled = false;
+                });
+            } else {
+                lesson1SolvedSteps.add(lesson1StepIndex);
+                lesson1Advancing = false;
+                if (nextBtn) nextBtn.disabled = false;
+            }
+        }
+
+        function prevLesson1Step() {
+            if (isTransitioning || lesson1Advancing) return;
+            clearLesson1Timers();
+            clearFlyingGapWords();
+
+            if (lesson1StepIndex > 0) {
+                renderLesson1Step(lesson1StepIndex - 1);
+                return;
+            }
+
+            const lesson1 = document.getElementById('lesson1Screen');
+            const scan = document.getElementById('scanWorkspace');
+            const board = document.getElementById('retroBoard');
+            board.classList.remove('vault-bg');
+            board.classList.add('clouds-bg');
+            transitionPage(lesson1, scan, 'backward');
+        }
+
+        function nextLesson1Step() {
+            if (isTransitioning || lesson1Advancing) return;
+            if (!lesson1SolvedSteps.has(lesson1StepIndex)) return;
+
+            clearLesson1Timers();
+            clearFlyingGapWords();
+
+            if (lesson1StepIndex < LESSON_1_QUESTIONS.length - 1) {
+                renderLesson1Step(lesson1StepIndex + 1);
+            } else {
+                showLesson1RewardSequence();
+            }
         }
 
         function showLesson1RewardSequence() {
             const content = document.getElementById('lesson1Content');
             const banner = document.getElementById('lesson1RewardBanner');
+            const navActions = document.getElementById('lesson1NavActions');
             const goCubeBtn = document.getElementById('lesson1GoCubeBtn');
 
             if (content) { content.classList.add('hidden-step'); }
+            if (navActions) { navActions.classList.add('hidden-step'); }
             if (banner) {
                 banner.classList.remove('visible');
                 if (goCubeBtn) goCubeBtn.classList.remove('visible');
@@ -2064,6 +2269,7 @@
         function openRankVaultFromLesson1() {
             if (isTransitioning) return;
             clearLesson1Timers();
+            clearFlyingGapWords();
             const lesson1 = document.getElementById('lesson1Screen');
             const rankVault = document.getElementById('rankVault');
             const board = document.getElementById('retroBoard');
@@ -2170,6 +2376,7 @@
 
             clearPrologueTimers();
             clearLesson1Timers();
+            clearFlyingGapWords();
             if (transitionTimer) {
                 clearTimeout(transitionTimer);
                 transitionTimer = null;
