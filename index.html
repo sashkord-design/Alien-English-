@@ -1017,21 +1017,20 @@
             pointer-events: none;
         }
 
-        /* Individual light beams emerging around edges of each letter of NATURE */
+        /* Soft light glow emerging from beneath NATURE + duplicated crisp label on top */
         .nature-thing-light {
             position: absolute;
             left: 50%;
             top: 50%;
-            width: 32%;
-            height: 10.5%;
+            width: 34%;
+            height: 11%;
             transform: translate(-50%, -50%);
             z-index: 12;
             pointer-events: none;
             opacity: 0;
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
+            display: flex;
             align-items: center;
-            mix-blend-mode: screen;
+            justify-content: center;
             transition: opacity 0.22s ease-out;
             will-change: opacity;
         }
@@ -1045,112 +1044,54 @@
             pointer-events: none;
         }
 
-        .nature-thing-light .letter-ray {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .nature-thing-light .nature-glow-layer {
+            position: absolute;
+            inset: -32% -16%;
+            border-radius: 999px;
+            background: radial-gradient(
+                ellipse at 50% 50%,
+                rgba(186, 230, 253, 0.78) 0%,
+                rgba(125, 211, 252, 0.56) 42%,
+                rgba(56, 189, 248, 0.24) 68%,
+                rgba(14, 165, 233, 0) 100%
+            );
+            filter: blur(8px);
+            mix-blend-mode: screen;
             will-change: transform, opacity;
         }
 
-        .nature-thing-light .letter-ray::before {
-            content: '';
-            position: absolute;
-            inset: -28%;
-            border-radius: 50%;
-            background:
-                radial-gradient(
-                    circle at 50% 50%,
-                    rgba(0, 0, 0, 0) 0%,
-                    rgba(0, 0, 0, 0) 24%,
-                    rgba(56, 189, 248, 0.78) 48%,
-                    rgba(125, 211, 252, 0.35) 68%,
-                    rgba(14, 165, 233, 0) 100%
-                ),
-                conic-gradient(
-                    from 15deg at 50% 50%,
-                    transparent 0deg,
-                    rgba(125, 211, 252, 0.85) 20deg,
-                    transparent 45deg,
-                    rgba(56, 189, 248, 0.8) 78deg,
-                    transparent 102deg,
-                    rgba(186, 230, 253, 0.9) 140deg,
-                    transparent 165deg,
-                    rgba(56, 189, 248, 0.85) 205deg,
-                    transparent 230deg,
-                    rgba(125, 211, 252, 0.85) 275deg,
-                    transparent 300deg,
-                    rgba(186, 230, 253, 0.8) 338deg,
-                    transparent 360deg
-                );
-            filter: blur(2.4px);
+        .nature-thing-light.active .nature-glow-layer {
+            animation: thing-glow-pulse 2.2s ease-in-out infinite;
         }
 
-        .nature-thing-light .letter-ray::after {
-            content: attr(data-letter);
-            position: relative;
-            z-index: 2;
-            font-weight: 900;
-            font-size: clamp(13px, 3.6vw, 18px);
-            line-height: 1;
-            color: #000000;
-            opacity: 0.92;
-            filter: blur(0.4px);
-        }
-
-        .nature-thing-light.active .letter-ray:nth-child(1) {
-            animation: thing-letter-flicker-a 1.85s ease-in-out 0.00s infinite;
-        }
-        .nature-thing-light.active .letter-ray:nth-child(2) {
-            animation: thing-letter-flicker-b 2.10s ease-in-out 0.22s infinite;
-        }
-        .nature-thing-light.active .letter-ray:nth-child(3) {
-            animation: thing-letter-flicker-a 1.70s ease-in-out 0.45s infinite;
-        }
-        .nature-thing-light.active .letter-ray:nth-child(4) {
-            animation: thing-letter-flicker-b 2.25s ease-in-out 0.14s infinite;
-        }
-        .nature-thing-light.active .letter-ray:nth-child(5) {
-            animation: thing-letter-flicker-a 1.95s ease-in-out 0.36s infinite;
-        }
-        .nature-thing-light.active .letter-ray:nth-child(6) {
-            animation: thing-letter-flicker-b 1.80s ease-in-out 0.54s infinite;
-        }
-
-        .nature-thing-light.dismissed .letter-ray {
+        .nature-thing-light.dismissed .nature-glow-layer {
             animation: none !important;
             opacity: 0 !important;
         }
 
-        @keyframes thing-letter-flicker-a {
-            0%, 100% {
-                opacity: 0.62;
-                transform: scale(1.04) rotate(-2deg);
-            }
-            42% {
-                opacity: 1;
-                transform: scale(1.22) rotate(2deg);
-            }
-            74% {
-                opacity: 0.74;
-                transform: scale(1.08) rotate(-1deg);
-            }
+        /* Duplicated crisp NATURE label over the glow so light spills out from underneath */
+        .nature-thing-light .nature-top-label {
+            position: relative;
+            z-index: 2;
+            font-weight: 900;
+            font-size: clamp(13px, 3.6vw, 17.5px);
+            line-height: 1;
+            letter-spacing: 0.02em;
+            color: #111215;
+            -webkit-text-stroke: 2.2px rgba(202, 205, 212, 0.85);
+            paint-order: stroke fill;
+            white-space: nowrap;
+            user-select: none;
         }
 
-        @keyframes thing-letter-flicker-b {
+        @keyframes thing-glow-pulse {
             0%, 100% {
-                opacity: 0.66;
-                transform: scale(1.06) rotate(2deg);
+                opacity: 0.72;
+                transform: scale(0.96);
             }
-            48% {
-                opacity: 0.98;
-                transform: scale(1.20) rotate(-2deg);
-            }
-            78% {
-                opacity: 0.70;
-                transform: scale(1.07) rotate(1deg);
+            50% {
+                opacity: 1;
+                transform: scale(1.08);
             }
         }
 
@@ -1650,12 +1591,8 @@
                     <div class="category-cube-holder" id="categoryCubeHolder">
                         <div id="categoryCubeCanvasHost"></div>
                         <div class="nature-thing-light" id="natureThingLight" aria-hidden="true">
-                            <span class="letter-ray" data-letter="N"></span>
-                            <span class="letter-ray" data-letter="A"></span>
-                            <span class="letter-ray" data-letter="T"></span>
-                            <span class="letter-ray" data-letter="U"></span>
-                            <span class="letter-ray" data-letter="R"></span>
-                            <span class="letter-ray" data-letter="E"></span>
+                            <span class="nature-glow-layer"></span>
+                            <span class="nature-top-label">NATURE</span>
                         </div>
 
                         <div class="touch-overlay" id="categoryFlipOverlay">
