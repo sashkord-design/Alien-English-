@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Alan">
-    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Alan%20the%20Alien%22%2C%22short_name%22%3A%22Alan%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%2318181b%22%2C%22theme_color%22%3A%22%2318181b%22%7D">
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Alan%20the%20Alien%22%2C%22short_name%22%3A%22Alan%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%23163352%22%2C%22theme_color%22%3A%22%23163352%22%7D">
     <title>Alan the Alien — English through stories</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
@@ -39,10 +39,8 @@
             margin: 0;
             padding: 0;
             width: 100%;
-            height: 100%;
             min-height: 100dvh;
-            max-height: 100dvh;
-            background-color: #05060a;
+            background-color: var(--story-bg);
             color: var(--ink-dark);
             overflow: hidden;
             overscroll-behavior: none;
@@ -50,15 +48,11 @@
 
         .retro-board {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
+            inset: 0;
             width: 100%;
-            height: 100%;
-            min-height: 100dvh;
-            max-height: 100dvh;
-            background-color: transparent;
+            height: 100dvh;
+            min-height: -webkit-fill-available;
+            background-color: var(--story-bg);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -70,14 +64,10 @@
         /* START SPLASH PAGE — FULL BLEED WITHOUT BOTTOM/TOP GAPS */
         .start-splash {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
+            inset: 0;
             width: 100%;
-            height: 100%;
-            min-height: 100dvh;
-            max-height: 100dvh;
+            height: 100dvh;
+            min-height: -webkit-fill-available;
             z-index: 60;
             background-color: #05060a;
             display: flex;
@@ -92,8 +82,7 @@
 
         .splash-img-direct {
             position: absolute;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -167,9 +156,8 @@
             position: fixed;
             inset: 0;
             width: 100%;
-            height: 100%;
-            min-height: 100dvh;
-            max-height: 100dvh;
+            height: 100dvh;
+            min-height: -webkit-fill-available;
             z-index: 80;
             background-color: #05060a;
             display: none;
@@ -253,13 +241,11 @@
         /* Background layers */
         .bg-layer {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
+            inset: 0;
             width: 100%;
-            height: 100%;
-            background-color: #05060a;
+            height: 100dvh;
+            min-height: -webkit-fill-available;
+            background-color: var(--story-bg);
             background-size: cover;
             background-position: center center;
             background-repeat: no-repeat;
@@ -273,7 +259,7 @@
         }
 
         .bg-first-page {
-            background-color: #05060a;
+            background-color: var(--story-bg);
             background-image: url('Background0.jpeg'), url('Background0.webp'), url('Background0.png');
             background-size: cover;
             background-position: center center;
@@ -298,6 +284,9 @@
             background-repeat: no-repeat;
             opacity: 0;
         }
+
+        .retro-board.clouds-bg { background-color: #c88d7c; }
+        .retro-board.vault-bg { background-color: var(--vault-base); }
 
         .retro-board.clouds-bg .bg-first-page,
         .retro-board.clouds-bg .bg-vault-page { opacity: 0; }
@@ -417,7 +406,6 @@
             -webkit-hyphens: none;
         }
 
-        /* Group 1: Compact smartphones (e.g. iPhone SE / mini: width <= 360px or screen height <= 680px) */
         @media (max-width: 360px), (max-device-height: 680px) {
             :root {
                 --story-font-size: 20px;
@@ -453,7 +441,6 @@
             }
         }
 
-        /* Group 2: Standard smartphones 6.1"–6.4" (e.g. iPhone 15 Pro, standard & zoomed: width 361px–413px) -> 1.8x (26px) */
         @media (min-width: 361px) and (max-width: 413px) and (min-device-height: 681px) {
             :root {
                 --story-font-size: 26px;
@@ -465,7 +452,6 @@
             }
         }
 
-        /* Group 3: Large smartphones 6.5"–6.9" (Pro Max / Plus / Ultra: width >= 414px) -> 2x (30px) */
         @media (min-width: 414px) and (min-device-height: 681px) {
             :root {
                 --story-font-size: 30px;
@@ -572,7 +558,6 @@
         .enter-lesson-btn span { position: relative; z-index: 1; }
         .enter-lesson-btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: 1px 1px 0px var(--ink-dark); }
 
-        /* WORD / SCENE PAGE WITH PROLOGUE FRAME STRUCTURE */
         .scan-workspace {
             width: 100%;
             max-width: var(--card-max-w);
@@ -634,7 +619,6 @@
 
         .btn-action span { position: relative; z-index: 1; }
 
-        /* LESSON 1 */
         .lesson1-screen {
             width: 100%;
             max-width: var(--card-max-w);
@@ -773,7 +757,6 @@
         .lesson1-option-box.correct::before { background-color: rgba(34, 197, 94, 0.82); }
         .lesson1-option-box.correct { border-color: #166534; color: #ffffff; }
 
-        /* WELL DONE REWARD LAYOUT */
         .lesson1-reward-banner {
             width: 100%;
             height: 100%;
@@ -897,7 +880,6 @@
             animation: yellow-btn-rise-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
         }
 
-        /* SINGLE LARGE CATEGORY CUBE VAULT */
         .rank-vault {
             display: none;
             flex-direction: column;
@@ -1077,13 +1059,13 @@
         .cat-hit-btn.cat-bl { left: 25%; top: 76%; width: 45%; height: 19%; }
         .cat-hit-btn.cat-br { left: 75%; top: 76%; width: 45%; height: 19%; }
 
-        /* Fullscreen WebGL Stage */
         .split-webgl-stage {
             display: none;
             position: fixed;
             inset: 0;
             width: 100%;
-            height: 100%;
+            height: 100dvh;
+            min-height: -webkit-fill-available;
             z-index: 45;
             pointer-events: none;
         }
@@ -1095,7 +1077,6 @@
             pointer-events: none;
         }
 
-        /* MEMORY STORAGE */
         .memory-vault {
             display: none;
             flex-direction: column;
@@ -1260,13 +1241,13 @@
             animation: btn-recess-pulse 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
         }
 
-        /* THREE.JS WEBGL 3D CUBE STAGE */
         .cube-stage {
             display: none;
             position: fixed;
             inset: 0;
             width: 100%;
-            height: 100%;
+            height: 100dvh;
+            min-height: -webkit-fill-available;
             flex-direction: column;
             align-items: center;
             justify-content: center;
@@ -1339,7 +1320,6 @@
             -webkit-touch-callout: none;
         }
 
-        /* CHAPTER 1 SCREEN */
         .chapter1-screen {
             width: 100%;
             max-width: var(--card-max-w);
@@ -2219,15 +2199,12 @@
             const w = getEffectiveScreenWidth();
             const sh = getEffectiveScreenHeight();
 
-            // Group 1: Compact smartphones (e.g. iPhone SE / mini: width <= 360px or screen height <= 680px)
             if (w <= 360 || sh <= 680) {
                 return { fontSize: 20, lineHeight: 1.28 };
             }
-            // Group 3: Large smartphones 6.5"–6.9" (Pro Max / Plus / Ultra: width >= 414px) -> 2x (30px)
             if (w >= 414) {
                 return { fontSize: 30, lineHeight: 1.35 };
             }
-            // Group 2: Standard smartphones 6.1"–6.4" (e.g. iPhone 15 Pro, standard & zoomed: 361px–413px) -> 1.8x (26px)
             return { fontSize: 26, lineHeight: 1.32 };
         }
 
