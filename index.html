@@ -7,7 +7,6 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Alan">
-    <meta name="theme-color" content="#163352">
     <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Alan%20the%20Alien%22%2C%22short_name%22%3A%22Alan%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%23163352%22%2C%22theme_color%22%3A%22%23163352%22%7D">
     <title>Alan the Alien — English through stories</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -37,11 +36,10 @@
         }
 
         html, body {
-            position: relative;
             margin: 0;
             padding: 0;
             width: 100%;
-            height: 100%;
+            min-height: 100dvh;
             background-color: var(--story-bg);
             color: var(--ink-dark);
             overflow: hidden;
@@ -50,12 +48,10 @@
 
         .retro-board {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            width: auto;
-            height: auto;
+            inset: 0;
+            width: 100%;
+            height: 100dvh;
+            min-height: -webkit-fill-available;
             background-color: var(--story-bg);
             display: flex;
             flex-direction: column;
@@ -68,19 +64,17 @@
         /* START SPLASH PAGE — FULL BLEED WITHOUT BOTTOM/TOP GAPS */
         .start-splash {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            width: auto;
-            height: auto;
+            inset: 0;
+            width: 100%;
+            height: 100dvh;
+            min-height: -webkit-fill-available;
             z-index: 60;
-            background-color: #163352;
+            background-color: #05060a;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: flex-end;
-            padding: 24px 16px calc(22px + env(safe-area-inset-bottom));
+            padding: 24px 16px calc(18px + env(safe-area-inset-bottom));
             overflow: hidden;
             transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: transform;
@@ -88,14 +82,11 @@
 
         .splash-img-direct {
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
+            inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center center;
+            object-position: center bottom;
             display: block;
             z-index: 0;
             pointer-events: none;
@@ -163,12 +154,10 @@
         /* PROLOGUE & CHAPTER BLACKOUT TITLE CURTAIN */
         .prologue-curtain {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            width: auto;
-            height: auto;
+            inset: 0;
+            width: 100%;
+            height: 100dvh;
+            min-height: -webkit-fill-available;
             z-index: 80;
             background-color: #05060a;
             display: none;
@@ -252,12 +241,10 @@
         /* Background layers */
         .bg-layer {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            width: auto;
-            height: auto;
+            inset: 0;
+            width: 100%;
+            height: 100dvh;
+            min-height: -webkit-fill-available;
             background-color: var(--story-bg);
             background-size: cover;
             background-position: center center;
@@ -1075,12 +1062,10 @@
         .split-webgl-stage {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            width: auto;
-            height: auto;
+            inset: 0;
+            width: 100%;
+            height: 100dvh;
+            min-height: -webkit-fill-available;
             z-index: 45;
             pointer-events: none;
         }
@@ -1259,12 +1244,10 @@
         .cube-stage {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            width: auto;
-            height: auto;
+            inset: 0;
+            width: 100%;
+            height: 100dvh;
+            min-height: -webkit-fill-available;
             flex-direction: column;
             align-items: center;
             justify-content: center;
@@ -2253,34 +2236,11 @@
             document.querySelectorAll('.narrative-text').forEach(fitLargeNarrativeText);
         }
 
-        function syncViewportLayout() {
-            syncResponsiveMetrics();
-            fitVisibleNarrativeText();
-
-            if (catRenderer && document.getElementById('rankVault').style.display === 'flex') {
-                const catSize = getCategoryHolderSize();
-                catRenderer.setSize(catSize, catSize, false);
-            }
-            if (renderer && document.getElementById('cubeStage').style.display === 'flex') {
-                const inspectSize = getInspectHolderSize();
-                renderer.setSize(inspectSize, inspectSize, false);
-            }
-        }
-
-        window.addEventListener('resize', () => requestAnimationFrame(syncViewportLayout));
-        window.addEventListener('pageshow', () => {
-            requestAnimationFrame(syncViewportLayout);
-            setTimeout(syncViewportLayout, 100);
-        });
-        document.addEventListener('visibilitychange', () => {
-            if (document.visibilityState === 'visible') {
-                requestAnimationFrame(syncViewportLayout);
-            }
-        });
+        window.addEventListener('resize', () => requestAnimationFrame(fitVisibleNarrativeText));
         window.addEventListener('load', () => {
-            syncViewportLayout();
-            setTimeout(syncViewportLayout, 120);
-            setTimeout(syncViewportLayout, 400);
+            fitVisibleNarrativeText();
+            setTimeout(fitVisibleNarrativeText, 120);
+            setTimeout(fitVisibleNarrativeText, 400);
         });
         const narrativeResizeObserver = new ResizeObserver(() => requestAnimationFrame(fitVisibleNarrativeText));
         document.querySelectorAll('.narrative-body').forEach(body => narrativeResizeObserver.observe(body));
@@ -4105,6 +4065,18 @@
         function turnRight() { if (isInspectTransitioning) return; targetRotX = 0; targetRotY -= 90; }
         function turnBack() { if (isInspectTransitioning) return; targetRotX = 0; targetRotY += 180; }
 
+        window.addEventListener('resize', () => {
+            syncResponsiveMetrics();
+            if (catRenderer && document.getElementById('rankVault').style.display === 'flex') {
+                const catSize = getCategoryHolderSize();
+                catRenderer.setSize(catSize, catSize, false);
+            }
+            if (renderer && document.getElementById('cubeStage').style.display === 'flex') {
+                const inspectSize = getInspectHolderSize();
+                renderer.setSize(inspectSize, inspectSize, false);
+            }
+        });
+
         document.addEventListener('pointerdown', (e) => {
             const catBtn = e.target.closest('.cat-hit-btn');
             if (catBtn && catBtn.dataset.slot) {
@@ -4127,7 +4099,7 @@
         updateNarrativeView();
         updateScanNarrativeView();
         resetLesson1State();
-        syncViewportLayout();
+        fitVisibleNarrativeText();
     </script>
 </body>
 </html>
