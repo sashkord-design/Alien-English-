@@ -2,11 +2,12 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Alan">
+    <meta name="theme-color" content="#163352">
     <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Alan%20the%20Alien%22%2C%22short_name%22%3A%22Alan%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%23163352%22%2C%22theme_color%22%3A%22%23163352%22%7D">
     <title>Alan the Alien — English through stories</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -36,10 +37,12 @@
         }
 
         html, body {
+            position: fixed;
+            inset: 0;
             margin: 0;
             padding: 0;
             width: 100%;
-            min-height: 100dvh;
+            height: 100%;
             background-color: var(--story-bg);
             color: var(--ink-dark);
             overflow: hidden;
@@ -50,8 +53,7 @@
             position: fixed;
             inset: 0;
             width: 100%;
-            height: 100dvh;
-            min-height: -webkit-fill-available;
+            height: 100%;
             background-color: var(--story-bg);
             display: flex;
             flex-direction: column;
@@ -66,15 +68,14 @@
             position: fixed;
             inset: 0;
             width: 100%;
-            height: 100dvh;
-            min-height: -webkit-fill-available;
+            height: 100%;
             z-index: 60;
-            background-color: #05060a;
+            background-color: #163352;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: flex-end;
-            padding: 24px 16px calc(18px + env(safe-area-inset-bottom));
+            padding: 24px 16px calc(22px + env(safe-area-inset-bottom));
             overflow: hidden;
             transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: transform;
@@ -85,8 +86,10 @@
             inset: 0;
             width: 100%;
             height: 100%;
+            min-width: 100%;
+            min-height: 100%;
             object-fit: cover;
-            object-position: center bottom;
+            object-position: center center;
             display: block;
             z-index: 0;
             pointer-events: none;
@@ -156,8 +159,7 @@
             position: fixed;
             inset: 0;
             width: 100%;
-            height: 100dvh;
-            min-height: -webkit-fill-available;
+            height: 100%;
             z-index: 80;
             background-color: #05060a;
             display: none;
@@ -243,8 +245,7 @@
             position: fixed;
             inset: 0;
             width: 100%;
-            height: 100dvh;
-            min-height: -webkit-fill-available;
+            height: 100%;
             background-color: var(--story-bg);
             background-size: cover;
             background-position: center center;
@@ -1064,8 +1065,7 @@
             position: fixed;
             inset: 0;
             width: 100%;
-            height: 100dvh;
-            min-height: -webkit-fill-available;
+            height: 100%;
             z-index: 45;
             pointer-events: none;
         }
@@ -1246,8 +1246,7 @@
             position: fixed;
             inset: 0;
             width: 100%;
-            height: 100dvh;
-            min-height: -webkit-fill-available;
+            height: 100%;
             flex-direction: column;
             align-items: center;
             justify-content: center;
@@ -2236,11 +2235,40 @@
             document.querySelectorAll('.narrative-text').forEach(fitLargeNarrativeText);
         }
 
-        window.addEventListener('resize', () => requestAnimationFrame(fitVisibleNarrativeText));
-        window.addEventListener('load', () => {
+        function syncViewportLayout() {
+            window.scrollTo(0, 0);
+            syncResponsiveMetrics();
             fitVisibleNarrativeText();
-            setTimeout(fitVisibleNarrativeText, 120);
-            setTimeout(fitVisibleNarrativeText, 400);
+
+            if (catRenderer && document.getElementById('rankVault').style.display === 'flex') {
+                const catSize = getCategoryHolderSize();
+                catRenderer.setSize(catSize, catSize, false);
+            }
+            if (renderer && document.getElementById('cubeStage').style.display === 'flex') {
+                const inspectSize = getInspectHolderSize();
+                renderer.setSize(inspectSize, inspectSize, false);
+            }
+        }
+
+        window.addEventListener('resize', () => requestAnimationFrame(syncViewportLayout));
+        if (window.visualViewport) {
+            window.visualViewport.addEventListener('resize', () => requestAnimationFrame(syncViewportLayout));
+        }
+        window.addEventListener('pageshow', () => {
+            requestAnimationFrame(syncViewportLayout);
+            setTimeout(syncViewportLayout, 80);
+            setTimeout(syncViewportLayout, 260);
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+                requestAnimationFrame(syncViewportLayout);
+                setTimeout(syncViewportLayout, 100);
+            }
+        });
+        window.addEventListener('load', () => {
+            syncViewportLayout();
+            setTimeout(syncViewportLayout, 120);
+            setTimeout(syncViewportLayout, 400);
         });
         const narrativeResizeObserver = new ResizeObserver(() => requestAnimationFrame(fitVisibleNarrativeText));
         document.querySelectorAll('.narrative-body').forEach(body => narrativeResizeObserver.observe(body));
@@ -4065,18 +4093,6 @@
         function turnRight() { if (isInspectTransitioning) return; targetRotX = 0; targetRotY -= 90; }
         function turnBack() { if (isInspectTransitioning) return; targetRotX = 0; targetRotY += 180; }
 
-        window.addEventListener('resize', () => {
-            syncResponsiveMetrics();
-            if (catRenderer && document.getElementById('rankVault').style.display === 'flex') {
-                const catSize = getCategoryHolderSize();
-                catRenderer.setSize(catSize, catSize, false);
-            }
-            if (renderer && document.getElementById('cubeStage').style.display === 'flex') {
-                const inspectSize = getInspectHolderSize();
-                renderer.setSize(inspectSize, inspectSize, false);
-            }
-        });
-
         document.addEventListener('pointerdown', (e) => {
             const catBtn = e.target.closest('.cat-hit-btn');
             if (catBtn && catBtn.dataset.slot) {
@@ -4099,7 +4115,7 @@
         updateNarrativeView();
         updateScanNarrativeView();
         resetLesson1State();
-        fitVisibleNarrativeText();
+        syncViewportLayout();
     </script>
 </body>
 </html>
