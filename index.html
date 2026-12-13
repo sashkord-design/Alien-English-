@@ -10,7 +10,7 @@
     <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Alan%20the%20Alien%22%2C%22short_name%22%3A%22Alan%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%23163352%22%2C%22theme_color%22%3A%22%23163352%22%7D">
     <title>Alan the Alien — English through stories</title>
     <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=excon@300,400,500&display=swap">
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=excon@300,400,500,600&display=swap">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
         :root {
@@ -1706,6 +1706,7 @@
 
     <script>
         const CUBE_FONT_STACK = '"Excon", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        const CUBE_FONT_WEIGHT = 500;
 
         function getEffectiveScreenWidth() {
             return Math.max(window.innerWidth || 0, document.documentElement.clientWidth || 0) || 393;
@@ -3674,7 +3675,7 @@
                     if (!label) return;
                     const basePx = spot.key === 'center' ? 42 : 35;
                     const fontPx = Math.round(basePx * scale);
-                    const fontStr = `400 ${fontPx}px ${CUBE_FONT_STACK}`;
+                    const fontStr = `${CUBE_FONT_WEIGHT} ${fontPx}px ${CUBE_FONT_STACK}`;
 
                     drawCrispText(label, spot.x, spot.y, fontStr, '#111215', 4.5, 1);
                 });
@@ -3683,16 +3684,16 @@
             } else if (options.isMiniWord) {
                 const word = lines[0];
                 const baseFont = word.length > 6 ? 50 : 62;
-                drawCrispText(word, size / 2, size / 2 + 2 * scale, `400 ${Math.round(baseFont * scale)}px ${CUBE_FONT_STACK}`, '#111215', 5);
+                drawCrispText(word, size / 2, size / 2 + 2 * scale, `${CUBE_FONT_WEIGHT} ${Math.round(baseFont * scale)}px ${CUBE_FONT_STACK}`, '#111215', 5);
             } else if (options.isTitle) {
-                drawCrispText(lines[0], size / 2, size / 2 - 20 * scale, `400 ${Math.round(66 * scale)}px ${CUBE_FONT_STACK}`, '#111215', 5);
+                drawCrispText(lines[0], size / 2, size / 2 - 20 * scale, `${CUBE_FONT_WEIGHT} ${Math.round(66 * scale)}px ${CUBE_FONT_STACK}`, '#111215', 5);
                 if (lines[1]) {
-                    drawCrispText(lines[1], size / 2, size / 2 + 42 * scale, `400 ${Math.round(30 * scale)}px ${CUBE_FONT_STACK}`, '#1f2026', 4);
+                    drawCrispText(lines[1], size / 2, size / 2 + 42 * scale, `${CUBE_FONT_WEIGHT} ${Math.round(30 * scale)}px ${CUBE_FONT_STACK}`, '#1f2026', 4);
                 }
             } else {
                 const baseFont = options.fontSize || 34;
                 const fontPx = Math.round(baseFont * scale);
-                const fontStr = `400 ${fontPx}px ${CUBE_FONT_STACK}`;
+                const fontStr = `${CUBE_FONT_WEIGHT} ${fontPx}px ${CUBE_FONT_STACK}`;
                 ctx.font = fontStr;
                 const text = lines.join(' ');
                 const words = text.split(' ');
