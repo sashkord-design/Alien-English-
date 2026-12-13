@@ -873,7 +873,7 @@
             position: relative;
             width: 100%;
             flex: 1 1 auto;
-            min-height: 0;
+            min-height: 260px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -887,6 +887,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            width: min(90vw, 400px);
             max-width: 100%;
             max-height: 100%;
             opacity: 0;
@@ -902,9 +903,8 @@
 
         .reward-composite-img {
             display: block;
-            width: auto;
+            width: 100%;
             height: auto;
-            max-width: 100%;
             max-height: 100%;
             object-fit: contain;
             object-position: center center;
@@ -934,7 +934,7 @@
             position: absolute;
             left: 50%;
             top: 78.2%;
-            width: 86%;
+            width: 78%;
             transform: translate(-50%, -50%);
             display: flex;
             flex-direction: column;
@@ -951,9 +951,10 @@
         .alan-card-subtitle {
             font-family: var(--app-font);
             font-weight: 300;
-            font-size: clamp(13px, 4.5cqi, 21px);
-            line-height: 1.24;
+            font-size: clamp(12px, 4.1cqi, 19px);
+            line-height: 1.22;
             color: #18181b;
+            white-space: normal;
         }
 
         .alan-card-category {
@@ -965,15 +966,17 @@
             text-transform: uppercase;
             color: #18181b;
             margin: clamp(1px, 0.4cqi, 3px) 0;
+            white-space: nowrap;
         }
 
         .alan-card-cta {
             font-family: var(--app-font);
             font-weight: 300;
-            font-size: clamp(13px, 4.5cqi, 21px);
-            line-height: 1.24;
+            font-size: clamp(12px, 4.1cqi, 19px);
+            line-height: 1.22;
             color: #18181b;
             max-width: 92%;
+            white-space: normal;
         }
 
         @keyframes welldone-drop-in {
@@ -1662,8 +1665,6 @@
                                     src="alan_nature.png"
                                     alt="Alan with Nature cube and unlocked category message"
                                     class="reward-composite-img"
-                                    data-fallbacks='["alan_nature_2.png","alan_nature_2.webp","alan_nature.webp"]'
-                                    onerror="cycleImgSrc(this)"
                                 >
                                 <span class="alan-cube-label">NATURE</span>
                                 <div class="alan-card-overlay">
@@ -2010,7 +2011,8 @@
                 'start page.webp',
                 'frame.png',
                 'Background0.jpeg',
-                'nr_i1.webp'
+                'nr_i1.webp',
+                'alan_nature.png'
             ];
             coreAssets.forEach(preloadSingleImage);
         }
