@@ -914,13 +914,13 @@
 
         .alan-cube-label {
             position: absolute;
-            left: 26.8%;
-            top: 33.8%;
+            left: 27.6%;
+            top: 32.8%;
             transform: translate(-50%, -50%) rotate(-1.5deg);
             font-family: var(--app-font);
             font-weight: 600;
-            font-size: clamp(13px, 4.4cqi, 21px);
-            letter-spacing: 0.04em;
+            font-size: clamp(11px, 3.6cqi, 17px);
+            letter-spacing: 0.03em;
             line-height: 1;
             color: #1f1e26;
             text-transform: uppercase;
@@ -934,13 +934,13 @@
             position: absolute;
             left: 50%;
             top: 78.2%;
-            width: 78%;
+            width: 82%;
             transform: translate(-50%, -50%);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: clamp(3px, 1.1cqi, 6px);
+            gap: clamp(4px, 1.3cqi, 8px);
             text-align: center;
             color: #18181b;
             pointer-events: none;
@@ -951,8 +951,8 @@
         .alan-card-subtitle {
             font-family: var(--app-font);
             font-weight: 300;
-            font-size: clamp(12px, 4.1cqi, 19px);
-            line-height: 1.22;
+            font-size: clamp(13.5px, 4.6cqi, 21px);
+            line-height: 1.24;
             color: #18181b;
             white-space: normal;
         }
@@ -960,22 +960,22 @@
         .alan-card-category {
             font-family: var(--app-font);
             font-weight: 600;
-            font-size: clamp(20px, 7.2cqi, 33px);
+            font-size: clamp(23px, 8.2cqi, 37px);
             line-height: 1.12;
             letter-spacing: 0.03em;
             text-transform: uppercase;
             color: #18181b;
-            margin: clamp(1px, 0.4cqi, 3px) 0;
+            margin: clamp(6px, 2.2cqi, 12px) 0;
             white-space: nowrap;
         }
 
         .alan-card-cta {
             font-family: var(--app-font);
             font-weight: 300;
-            font-size: clamp(12px, 4.1cqi, 19px);
-            line-height: 1.22;
+            font-size: clamp(13.5px, 4.6cqi, 21px);
+            line-height: 1.24;
             color: #18181b;
-            max-width: 92%;
+            max-width: 96%;
             white-space: normal;
         }
 
@@ -1790,6 +1790,7 @@
     <script>
         const CUBE_FONT_STACK = '"Excon", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
         const CUBE_FONT_WEIGHT = 500;
+        const STORAGE_KEY = 'alien_memory_cubes_v41';
 
         function getEffectiveScreenWidth() {
             return Math.max(window.innerWidth || 0, document.documentElement.clientWidth || 0) || 393;
@@ -2051,49 +2052,48 @@
             { arcX:  0.22, arcY: -0.14, arcZ:  0.34, spinX:  0.18, spinY:  0.45, spinZ:  0.12, delay: 0.06 }
         ];
 
-        const DEFAULT_WORDS = [
+        const NATURE_VAULT_WORDS = [
             {
-                id: 'orchard',
-                word: 'ORCHARD',
-                phonetic: '/ˈɔː.tʃəd/',
-                definition: 'A piece of land planted with fruit trees',
-                ex1: 'Alan walked slowly into an old orchard.',
-                ex2: 'The apple trees in the orchard were full of fruit.',
-                ex3: 'Autumn is the best season to visit an orchard.',
-                visual: '🌳'
+                id: 'forest',
+                word: 'FOREST',
+                phonetic: '/ˈfɒr.ɪst/',
+                definition: 'A large area covered with many tall trees and plants',
+                ex1: 'Alan walked quietly through the deep forest.',
+                ex2: 'Sunlight filtered between the trees of the forest.',
+                ex3: 'Wild birds sang inside the green forest.',
+                visual: '🌲'
             },
             {
-                id: 'firm',
-                word: 'FIRM',
-                phonetic: '/fɜːm/',
-                definition: 'Hard and solid when pressed, not soft',
-                ex1: 'The red fruit felt smooth and firm.',
-                ex2: 'She picked a firm apple from the basket.',
-                ex3: 'This mattress is comfortable and firm.',
-                visual: '🧱'
+                id: 'horizon',
+                word: 'HORIZON',
+                phonetic: '/həˈraɪ.zən/',
+                definition: 'The distant line where the earth or sea seems to meet the sky',
+                ex1: 'The red sun sank slowly toward the horizon.',
+                ex2: 'A thin line of clouds glowed along the horizon.',
+                ex3: 'Alan looked far across the field to the horizon.',
+                visual: '🌅'
             },
             {
-                id: 'ground',
-                word: 'GROUND',
-                phonetic: '/ɡraʊnd/',
-                definition: 'The solid surface of the earth',
-                ex1: 'Various fruits were lying on the ground.',
-                ex2: 'The ripe apple fell softly onto the ground.',
-                ex3: 'Leaves covered the wet ground after rain.',
-                visual: '🌱'
+                id: 'stone',
+                word: 'STONE',
+                phonetic: '/stəʊn/',
+                definition: 'Hard solid mineral matter from the ground',
+                ex1: 'Alan’s memory cube was carved from cool stone.',
+                ex2: 'Smooth grey stones lay near the water’s edge.',
+                ex3: 'He picked up a flat stone and turned it over.',
+                visual: '🪨'
+            },
+            {
+                id: 'river',
+                word: 'RIVER',
+                phonetic: '/ˈrɪv.ər/',
+                definition: 'A natural wide stream of water flowing toward a sea, lake, or another river',
+                ex1: 'Alan followed the clear sound of the river.',
+                ex2: 'Cool water rushed over rocks in the river.',
+                ex3: 'They stood beside the river in the evening light.',
+                visual: '🌊'
             }
         ];
-
-        const APPLE_WORD = {
-            id: 'apple',
-            word: 'APPLE',
-            phonetic: '/ˈæp.əl/',
-            definition: 'The fruit that fell on Alan’s head',
-            ex1: 'I eat a fresh apple every morning.',
-            ex2: 'She cut the apple into four equal pieces.',
-            ex3: 'This green apple tastes quite sour.',
-            visual: '🍎'
-        };
 
         function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
         function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
@@ -2648,7 +2648,7 @@
 
         function getCategoryWords() {
             try {
-                const raw = localStorage.getItem('alien_memory_cubes_v40');
+                const raw = localStorage.getItem(STORAGE_KEY);
                 if (raw) {
                     const parsed = JSON.parse(raw);
                     if (Array.isArray(parsed) && parsed.length >= CATEGORY_WORD_COUNT) {
@@ -2656,12 +2656,12 @@
                     }
                 }
             } catch (e) {}
-            return [APPLE_WORD, ...DEFAULT_WORDS].slice(0, CATEGORY_WORD_COUNT);
+            return NATURE_VAULT_WORDS.slice(0, CATEGORY_WORD_COUNT);
         }
 
         function saveCategoryWords(words) {
             try {
-                localStorage.setItem('alien_memory_cubes_v40', JSON.stringify(words.slice(0, CATEGORY_WORD_COUNT)));
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(words.slice(0, CATEGORY_WORD_COUNT)));
             } catch (e) {}
         }
 
@@ -3767,10 +3767,10 @@
                 drawCrispText(lines[0], size / 2, size / 2 + 4 * scale, `${Math.round(132 * scale)}px sans-serif`, '#111215', 5);
             } else if (options.isMiniWord) {
                 const word = lines[0];
-                const baseFont = word.length > 6 ? 50 : 62;
+                const baseFont = word.length > 6 ? 48 : 60;
                 drawCrispText(word, size / 2, size / 2 + 2 * scale, `${CUBE_FONT_WEIGHT} ${Math.round(baseFont * scale)}px ${CUBE_FONT_STACK}`, '#111215', 5);
             } else if (options.isTitle) {
-                drawCrispText(lines[0], size / 2, size / 2 - 20 * scale, `${CUBE_FONT_WEIGHT} ${Math.round(66 * scale)}px ${CUBE_FONT_STACK}`, '#111215', 5);
+                drawCrispText(lines[0], size / 2, size / 2 - 20 * scale, `${CUBE_FONT_WEIGHT} ${Math.round(64 * scale)}px ${CUBE_FONT_STACK}`, '#111215', 5);
                 if (lines[1]) {
                     drawCrispText(lines[1], size / 2, size / 2 + 42 * scale, `${CUBE_FONT_WEIGHT} ${Math.round(30 * scale)}px ${CUBE_FONT_STACK}`, '#1f2026', 4);
                 }
