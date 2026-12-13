@@ -779,6 +779,17 @@
             gap: 12px;
         }
 
+        /* Extra breathing room between question and options on medium/large screens only */
+        @media (min-width: 361px) and (min-device-height: 681px) {
+            .lesson1-content {
+                gap: 20px;
+            }
+
+            .lesson1-options-list {
+                margin-top: 12px;
+            }
+        }
+
         .lesson1-option-box {
             position: relative;
             width: 100%;
@@ -914,12 +925,12 @@
 
         .alan-cube-label {
             position: absolute;
-            left: 35.1%;
-            top: 37.6%;
+            left: 35.2%;
+            top: 47.5%;
             transform: translate(-50%, -50%) rotate(2.2deg);
             font-family: var(--app-font);
             font-weight: 600;
-            font-size: clamp(9.5px, 3.1cqi, 14px);
+            font-size: clamp(8.5px, 2.75cqi, 12.5px);
             letter-spacing: 0.03em;
             line-height: 1;
             color: #1f1e26;
