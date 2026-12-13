@@ -671,7 +671,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 14px;
+            gap: 12px;
             transition: opacity 0.35s ease, transform 0.35s ease;
         }
 
@@ -700,6 +700,15 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
+            transform: translateY(-28px);
+            margin-bottom: 14px;
+        }
+
+        @media (display-mode: standalone) {
+            .lesson1-question-box {
+                transform: translateY(-34px);
+                margin-bottom: 16px;
+            }
         }
 
         .lesson1-question-box::before {
@@ -777,18 +786,6 @@
             display: flex;
             flex-direction: column;
             gap: 12px;
-        }
-
-        /* Move the question box upward on medium/large screens while keeping options in place */
-        @media (min-width: 361px) and (min-device-height: 681px) {
-            .lesson1-content {
-                gap: 12px;
-            }
-
-            .lesson1-question-box {
-                transform: translateY(-28px);
-                margin-bottom: 14px;
-            }
         }
 
         .lesson1-option-box {
