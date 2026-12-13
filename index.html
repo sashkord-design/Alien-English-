@@ -923,28 +923,38 @@
             -webkit-user-drag: none;
         }
 
-        .alan-cube-label {
+        /* Clean stone texture patch covering the baked-in NATURE text during zoom, fading out over 0.5s */
+        .alan-cube-cover {
             position: absolute;
-            left: 35.2%;
-            top: 47.5%;
-            transform: translate(-50%, -50%) rotate(2.2deg);
-            font-family: var(--app-font);
-            font-weight: 600;
-            font-size: clamp(8.5px, 2.75cqi, 12.5px);
-            letter-spacing: 0.03em;
-            line-height: 1;
-            color: #1f1e26;
-            text-transform: uppercase;
-            white-space: nowrap;
+            left: 26.8%;
+            top: 43.2%;
+            width: 17.2%;
+            height: 8.2%;
+            transform: rotate(2.2deg);
+            border-radius: 3px;
+            overflow: hidden;
             pointer-events: none;
             user-select: none;
-            opacity: 0;
+            opacity: 1;
             will-change: opacity;
             z-index: 2;
         }
 
-        .lesson1-reward-banner.visible .alan-cube-label {
-            animation: cube-label-fade-in 1s ease-out 0.5s forwards;
+        .alan-cube-cover-img {
+            position: absolute;
+            left: -162%;
+            top: -460%;
+            width: 600%;
+            height: 1200%;
+            max-width: none;
+            max-height: none;
+            object-fit: fill;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        .lesson1-reward-banner.visible .alan-cube-cover {
+            animation: cube-cover-reveal 0.5s ease-out 0.5s forwards;
         }
 
         .alan-card-overlay {
@@ -1007,9 +1017,9 @@
             100% { opacity: 1; transform: scale(1); }
         }
 
-        @keyframes cube-label-fade-in {
-            0% { opacity: 0; }
-            100% { opacity: 1; }
+        @keyframes cube-cover-reveal {
+            0% { opacity: 1; }
+            100% { opacity: 0; }
         }
 
         @keyframes yellow-btn-rise-in {
@@ -1688,7 +1698,13 @@
                                     alt="Alan with Nature cube and unlocked category message"
                                     class="reward-composite-img"
                                 >
-                                <span class="alan-cube-label">NATURE</span>
+                                <div class="alan-cube-cover" aria-hidden="true">
+                                    <img
+                                        src="alan_nature.png"
+                                        alt=""
+                                        class="alan-cube-cover-img"
+                                    >
+                                </div>
                                 <div class="alan-card-overlay">
                                     <span class="alan-card-subtitle">You’ve unlocked the first category:</span>
                                     <span class="alan-card-category">NATURE</span>
