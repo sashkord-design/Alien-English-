@@ -779,14 +779,18 @@
             gap: 12px;
         }
 
-        /* Extra breathing room between question and options on medium/large screens only */
+        /* Push the question box slightly higher on medium and large screens while keeping options in place */
         @media (min-width: 361px) and (min-device-height: 681px) {
             .lesson1-content {
-                gap: 28px;
+                gap: 0;
+            }
+
+            .lesson1-question-box {
+                margin-bottom: 36px;
             }
 
             .lesson1-options-list {
-                margin-top: 24px;
+                margin-top: 0;
             }
         }
 
