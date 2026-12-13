@@ -779,18 +779,15 @@
             gap: 12px;
         }
 
-        /* Push the question box slightly higher on medium and large screens while keeping options in place */
+        /* Move the question box upward on medium/large screens while keeping options in place */
         @media (min-width: 361px) and (min-device-height: 681px) {
             .lesson1-content {
-                gap: 0;
+                gap: 12px;
             }
 
             .lesson1-question-box {
-                margin-bottom: 36px;
-            }
-
-            .lesson1-options-list {
-                margin-top: 0;
+                transform: translateY(-28px);
+                margin-bottom: 14px;
             }
         }
 
