@@ -882,9 +882,27 @@
             pointer-events: none;
         }
 
+        .reward-composite-motion {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 100%;
+            max-height: 100%;
+            opacity: 0;
+            transform: scale(0.01);
+            transform-origin: center center;
+            will-change: transform, opacity;
+            container-type: inline-size;
+        }
+
+        .lesson1-reward-banner.visible .reward-composite-motion {
+            animation: alan-frame-zoom-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
         .reward-composite-img {
             display: block;
-            width: 100%;
+            width: auto;
             height: auto;
             max-width: 100%;
             max-height: 100%;
@@ -892,14 +910,70 @@
             object-position: center center;
             user-select: none;
             -webkit-user-drag: none;
-            opacity: 0;
-            transform: scale(0.01);
-            transform-origin: center center;
-            will-change: transform, opacity;
         }
 
-        .lesson1-reward-banner.visible .reward-composite-img {
-            animation: alan-frame-zoom-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        .alan-cube-label {
+            position: absolute;
+            left: 26.8%;
+            top: 33.8%;
+            transform: translate(-50%, -50%) rotate(-1.5deg);
+            font-family: var(--app-font);
+            font-weight: 600;
+            font-size: clamp(13px, 4.4cqi, 21px);
+            letter-spacing: 0.04em;
+            line-height: 1;
+            color: #1f1e26;
+            text-transform: uppercase;
+            white-space: nowrap;
+            pointer-events: none;
+            user-select: none;
+            z-index: 2;
+        }
+
+        .alan-card-overlay {
+            position: absolute;
+            left: 50%;
+            top: 78.2%;
+            width: 86%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(3px, 1.1cqi, 6px);
+            text-align: center;
+            color: #18181b;
+            pointer-events: none;
+            user-select: none;
+            z-index: 2;
+        }
+
+        .alan-card-subtitle {
+            font-family: var(--app-font);
+            font-weight: 300;
+            font-size: clamp(13px, 4.5cqi, 21px);
+            line-height: 1.24;
+            color: #18181b;
+        }
+
+        .alan-card-category {
+            font-family: var(--app-font);
+            font-weight: 600;
+            font-size: clamp(20px, 7.2cqi, 33px);
+            line-height: 1.12;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            color: #18181b;
+            margin: clamp(1px, 0.4cqi, 3px) 0;
+        }
+
+        .alan-card-cta {
+            font-family: var(--app-font);
+            font-weight: 300;
+            font-size: clamp(13px, 4.5cqi, 21px);
+            line-height: 1.24;
+            color: #18181b;
+            max-width: 92%;
         }
 
         @keyframes welldone-drop-in {
@@ -1583,13 +1657,21 @@
                         </div>
 
                         <div class="reward-composite-stage">
-                            <img
-                                src="alan_nature.png"
-                                alt="Alan with Nature cube and unlocked category message"
-                                class="reward-composite-img"
-                                data-fallbacks='["alan_nature_2.png","alan_nature_2.webp","alan_nature.webp"]'
-                                onerror="cycleImgSrc(this)"
-                            >
+                            <div class="reward-composite-motion">
+                                <img
+                                    src="alan_nature.png"
+                                    alt="Alan with Nature cube and unlocked category message"
+                                    class="reward-composite-img"
+                                    data-fallbacks='["alan_nature_2.png","alan_nature_2.webp","alan_nature.webp"]'
+                                    onerror="cycleImgSrc(this)"
+                                >
+                                <span class="alan-cube-label">NATURE</span>
+                                <div class="alan-card-overlay">
+                                    <span class="alan-card-subtitle">You’ve unlocked the first category:</span>
+                                    <span class="alan-card-category">NATURE</span>
+                                    <span class="alan-card-cta">Go to the memory cube to see new words.</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
