@@ -265,7 +265,7 @@
 
         .bg-first-page {
             background-color: var(--story-bg);
-            background-image: url('Background0.jpeg'), url('Background0.webp'), url('Background0.png');
+            background-image: url('Background0.jpeg');
             background-size: cover;
             background-position: center center;
             background-repeat: no-repeat;
@@ -274,7 +274,7 @@
 
         .bg-clouds-page {
             background-color: #c88d7c;
-            background-image: url('Background3.webp'), url('Background3.png'), url('Background3.jpg'), url('Background3.jpeg');
+            background-image: url('Background3.webp');
             background-size: cover;
             background-position: center center;
             background-repeat: no-repeat;
@@ -376,6 +376,7 @@
             width: 100%;
             flex: 1 1 auto;
             min-height: 0;
+            background-color: #f4efe6;
             background-image: url('frame.png');
             background-size: cover;
             background-position: center;
@@ -1496,6 +1497,7 @@
 
         .chapter1-card {
             width: 100%;
+            background-color: #f4efe6;
             background-image: url('frame.png');
             background-size: cover;
             background-position: center;
@@ -1519,7 +1521,7 @@
             class="splash-img-direct"
             src="start page.webp"
             alt="Alan the Alien"
-            data-fallbacks='["start%20page.webp","start page.png","start%20page.png","start page.jpg","start%20page.jpg"]'
+            data-primary="start page.webp"
             onerror="cycleImgSrc(this)"
         >
         <button class="splash-start-btn" id="splashStartBtn" onclick="enterFromSplash(this)"><span>to start</span></button>
@@ -1533,7 +1535,7 @@
                     src="title_prologue.webp"
                     alt="prologue"
                     class="cutout-title-img"
-                    data-fallbacks='["title_prologue.png","prologue.webp","prologue.png"]'
+                    data-primary="title_prologue.webp"
                     onerror="cycleImgSrc(this)"
                 >
             </div>
@@ -1542,14 +1544,14 @@
                     src="title_chapter.webp"
                     alt="chapter"
                     class="cutout-title-img"
-                    data-fallbacks='["title_chapter.png","chapter.webp","chapter.png"]'
+                    data-primary="title_chapter.webp"
                     onerror="cycleImgSrc(this)"
                 >
                 <img
                     src="num_1.webp"
                     alt="1"
                     class="cutout-num-img"
-                    data-fallbacks='["num_1.png","1.webp","1.png"]'
+                    data-primary="num_1.webp"
                     onerror="cycleImgSrc(this)"
                 >
             </div>
@@ -1571,6 +1573,7 @@
                         src="nr_i1.webp"
                         alt="Prologue scene"
                         class="intro-illustration"
+                        data-primary="nr_i1.webp"
                         onerror="cycleImgSrc(this)"
                     >
                 </div>
@@ -1601,7 +1604,7 @@
                         src="nr_i4.webp"
                         alt="Chapter 1 scene"
                         class="intro-illustration"
-                        data-fallbacks='["nr_i4.png","nr_i4.jpg","nr_i4.jpeg"]'
+                        data-primary="nr_i4.webp"
                         onerror="cycleImgSrc(this)"
                     >
                 </div>
@@ -1645,7 +1648,7 @@
                                 src="title_welldone.png"
                                 alt="Well done!"
                                 class="reward-welldone-img"
-                                data-fallbacks='["title_welldone.webp","welldone.png","welldone.webp"]'
+                                data-primary="title_welldone.png"
                                 onerror="cycleImgSrc(this)"
                             >
                         </div>
@@ -1656,6 +1659,8 @@
                                     src="alan_nature.png"
                                     alt="Alan with Nature cube and unlocked category message"
                                     class="reward-composite-img"
+                                    data-primary="alan_nature.png"
+                                    onerror="cycleImgSrc(this)"
                                 >
                                 <div class="alan-card-overlay">
                                     <span class="alan-card-subtitle">You’ve unlocked the first category:</span>
@@ -1731,14 +1736,14 @@
                             src="title_chapter.webp"
                             alt="chapter"
                             class="cutout-title-img"
-                            data-fallbacks='["title_chapter.png","chapter.webp","chapter.png"]'
+                            data-primary="title_chapter.webp"
                             onerror="cycleImgSrc(this)"
                         >
                         <img
                             src="num_1.webp"
                             alt="1"
                             class="cutout-num-img"
-                            data-fallbacks='["num_1.png","1.webp","1.png"]'
+                            data-primary="num_1.webp"
                             onerror="cycleImgSrc(this)"
                         >
                     </div>
@@ -1861,16 +1866,17 @@
         }
 
         function cycleImgSrc(imgEl) {
-            try {
-                const list = JSON.parse(imgEl.dataset.fallbacks || '[]');
-                const idx = Number(imgEl.dataset.fbIdx || '0');
-                if (idx < list.length) {
-                    imgEl.dataset.fbIdx = String(idx + 1);
-                    imgEl.src = list[idx];
-                } else {
-                    imgEl.style.display = 'none';
-                }
-            } catch (e) {}
+            if (!imgEl) return;
+            imgEl.style.display = 'block';
+            const retries = Number(imgEl.dataset.retries || '0');
+            const primarySrc = imgEl.dataset.primary || imgEl.getAttribute('src');
+            if (retries < 2 && primarySrc) {
+                imgEl.dataset.retries = String(retries + 1);
+                const sep = primarySrc.includes('?') ? '&' : '?';
+                setTimeout(() => {
+                    imgEl.src = `${primarySrc}${sep}retry=${Date.now()}_${retries + 1}`;
+                }, 350 * (retries + 1));
+            }
         }
 
         let isSolved = false;
@@ -1962,18 +1968,15 @@
         const PROLOGUE_SLIDES = [
             {
                 text: "Once, in a galaxy far, far away, there was a wonderful planet, full of life—until corruption and wars caused a big disaster. As a result, almost all of its people had to leave and look for a new home.",
-                img: "nr_i1.webp",
-                fallbacks: ["nr_i1.png", "nr_i1.jpg", "nr_i1.jpeg"]
+                img: "nr_i1.webp"
             },
             {
                 text: "Among them was a young man named Alan, who lost his parents in the disaster and was left all alone. To find a new home, he traveled through space in an escape capsule and—quite by accident—landed on Earth.",
-                img: "nr_i2.webp",
-                fallbacks: ["nr_i2.png", "nr_i2.jpg", "nr_i2.jpeg"]
+                img: "nr_i2.webp"
             },
             {
                 text: "So begins a story of hard but exciting adventures. Will he be able to learn a strange new language and truly belong in this amazing place? It is all in his hands!",
-                img: "nr_i3.webp",
-                fallbacks: ["nr_i3.png", "nr_i3.jpg", "nr_i3.jpeg"]
+                img: "nr_i3.webp"
             }
         ];
 
@@ -2002,7 +2005,16 @@
                 'start page.webp',
                 'frame.png',
                 'Background0.jpeg',
+                'Background2.webp',
+                'Background3.webp',
                 'nr_i1.webp',
+                'nr_i2.webp',
+                'nr_i3.webp',
+                'nr_i4.webp',
+                'title_prologue.webp',
+                'title_chapter.webp',
+                'num_1.webp',
+                'title_welldone.png',
                 'alan_nature.png'
             ];
             coreAssets.forEach(preloadSingleImage);
@@ -2589,8 +2601,8 @@
 
             if (imgEl) {
                 const cached = preloadedImageCache.get(slide.img);
-                imgEl.dataset.fbIdx = '0';
-                imgEl.dataset.fallbacks = JSON.stringify(slide.fallbacks || []);
+                imgEl.dataset.retries = '0';
+                imgEl.dataset.primary = slide.img;
                 imgEl.style.display = 'block';
                 if (cached && cached.complete && cached.naturalWidth > 0) {
                     imgEl.src = cached.src;
