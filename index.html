@@ -676,7 +676,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 12px;
+            gap: 0;
             transform: translateY(-16px);
             transition: opacity 0.35s ease, transform 0.35s ease;
         }
@@ -800,13 +800,21 @@
             transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), color 0.28s ease;
         }
 
-        /* FIXED-POSITION OPTIONS LIST */
+        /* FIXED-POSITION OPTIONS LIST WITH CLEAR BREATHING SPACE BELOW QUESTION */
         .lesson1-options-list {
             width: 100%;
             flex: none;
+            margin-top: clamp(22px, 4.4vh, 34px);
             display: flex;
             flex-direction: column;
             gap: 12px;
+        }
+
+        @media (max-width: 360px), (max-device-height: 680px) {
+            .lesson1-options-list {
+                margin-top: 16px;
+                gap: 10px;
+            }
         }
 
         .lesson1-option-box {
