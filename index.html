@@ -1051,12 +1051,18 @@
             gap: 12px;
         }
 
+        .lesson1-nav-actions .btn-action {
+            position: relative;
+            z-index: 3;
+        }
+
         .lesson1-nav-actions.hidden-step {
             display: none;
         }
 
         .lesson1-cube-badge {
             position: relative;
+            z-index: 1;
             width: 46px;
             height: 46px;
             aspect-ratio: 1 / 1;
@@ -1071,18 +1077,6 @@
             will-change: transform;
         }
 
-        .lesson1-cube-badge::before {
-            content: '';
-            position: absolute;
-            inset: -14px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(254, 240, 138, 0.95) 0%, rgba(250, 204, 21, 0.72) 38%, rgba(74, 222, 128, 0.35) 65%, rgba(250, 204, 21, 0) 76%);
-            opacity: 0;
-            transform: scale(0.5);
-            pointer-events: none;
-            z-index: 0;
-        }
-
         .lesson1-cube-badge canvas {
             position: relative;
             z-index: 1;
@@ -1092,40 +1086,21 @@
             pointer-events: none;
         }
 
-        @keyframes lesson1-cube-aura-flash {
-            0% {
-                opacity: 0;
-                transform: scale(0.5);
-            }
-            28% {
-                opacity: 1;
-                transform: scale(1.22);
-            }
-            65% {
-                opacity: 0.9;
-                transform: scale(1.12);
-            }
-            100% {
-                opacity: 0;
-                transform: scale(0.75);
-            }
-        }
-
         @keyframes lesson1-cube-glow-shake {
             0% {
                 transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1);
             }
             18% {
-                transform: translate3d(-3px, 1.5px, 0) rotate(-8deg) scale(1.15);
+                transform: translate3d(-2px, 1px, 0) rotate(-7deg) scale(1.09);
             }
             38% {
-                transform: translate3d(3px, -1.5px, 0) rotate(8deg) scale(1.18);
+                transform: translate3d(2px, -1px, 0) rotate(7deg) scale(1.11);
             }
             58% {
-                transform: translate3d(-2.5px, -1px, 0) rotate(-6deg) scale(1.14);
+                transform: translate3d(-1.5px, -1px, 0) rotate(-5deg) scale(1.08);
             }
             78% {
-                transform: translate3d(2px, 1px, 0) rotate(5deg) scale(1.07);
+                transform: translate3d(1.5px, 1px, 0) rotate(4deg) scale(1.04);
             }
             100% {
                 transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1);
@@ -1134,10 +1109,6 @@
 
         .lesson1-cube-badge.cube-pulse {
             animation: lesson1-cube-glow-shake 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        .lesson1-cube-badge.cube-pulse::before {
-            animation: lesson1-cube-aura-flash 0.34s ease-out forwards;
         }
 
         .lesson1-go-cube-btn {
@@ -2019,6 +1990,7 @@
         let lesson1CubeScene = null;
         let lesson1CubeCam = null;
         let lesson1CubeMats = [];
+        let lesson1CubeRimMats = [];
         let lesson1CubePulseTimer = null;
         let lesson1CubeGlowRaf = null;
 
@@ -2331,12 +2303,45 @@
                     bumpScale: 0.035,
                     roughness: 0.94,
                     metalness: 0.02,
-                    emissive: new THREE.Color(0xfacc15),
+                    emissive: new THREE.Color(0xfef08a),
                     emissiveIntensity: 0
                 });
             });
 
-            const cubeGroup = createOutlinedStoneCubeGroup(geom, lesson1CubeMats, 1.038);
+            // Thicker black outline matching the yellow buttons' crisp dark ink border
+            const cubeGroup = new THREE.Group();
+            const mainMesh = new THREE.Mesh(geom, lesson1CubeMats);
+            cubeGroup.add(mainMesh);
+
+            const thickOutlineMat = new THREE.MeshBasicMaterial({
+                color: 0x18181b,
+                side: THREE.BackSide
+            });
+            const thickOutlineMesh = new THREE.Mesh(geom, thickOutlineMat);
+            thickOutlineMesh.scale.setScalar(1.088);
+            cubeGroup.add(thickOutlineMesh);
+
+            // Contoured perimeter glow shells hugging the exact edges of the cube (not a circle!)
+            lesson1CubeRimMats = [];
+            const rimConfigs = [
+                { scale: 1.135, color: 0xfef08a, maxOpacity: 0.92 },
+                { scale: 1.185, color: 0xfacc15, maxOpacity: 0.55 }
+            ];
+            rimConfigs.forEach((cfg) => {
+                const rimMat = new THREE.MeshBasicMaterial({
+                    color: cfg.color,
+                    side: THREE.BackSide,
+                    transparent: true,
+                    opacity: 0,
+                    depthWrite: false
+                });
+                rimMat.userData = { maxOpacity: cfg.maxOpacity };
+                const rimMesh = new THREE.Mesh(geom, rimMat);
+                rimMesh.scale.setScalar(cfg.scale);
+                cubeGroup.add(rimMesh);
+                lesson1CubeRimMats.push(rimMat);
+            });
+
             cubeGroup.rotation.set(0, 0, 0);
             lesson1CubeScene.add(cubeGroup);
 
@@ -2368,7 +2373,12 @@
                 const pulse = Math.sin(t * Math.PI);
                 if (lesson1CubeMats && lesson1CubeMats.length) {
                     lesson1CubeMats.forEach((mat) => {
-                        mat.emissiveIntensity = pulse * 0.72;
+                        mat.emissiveIntensity = pulse * 0.48;
+                    });
+                }
+                if (lesson1CubeRimMats && lesson1CubeRimMats.length) {
+                    lesson1CubeRimMats.forEach((rimMat) => {
+                        rimMat.opacity = pulse * (rimMat.userData.maxOpacity || 0.8);
                     });
                 }
                 if (lesson1CubeRenderer && lesson1CubeScene && lesson1CubeCam) {
@@ -2382,6 +2392,11 @@
                     if (lesson1CubeMats && lesson1CubeMats.length) {
                         lesson1CubeMats.forEach((mat) => {
                             mat.emissiveIntensity = 0;
+                        });
+                    }
+                    if (lesson1CubeRimMats && lesson1CubeRimMats.length) {
+                        lesson1CubeRimMats.forEach((rimMat) => {
+                            rimMat.opacity = 0;
                         });
                     }
                     if (lesson1CubeRenderer && lesson1CubeScene && lesson1CubeCam) {
