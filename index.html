@@ -2290,12 +2290,14 @@
             rimLight.position.set(-2.5, -1.5, -2);
             lesson1CubeScene.add(rimLight);
 
-            const geom = createChippedStoneCubeGeometry(1.98, 1);
+            // Slightly smaller base size so the 45-deg Y-rotated corner silhouette fits cleanly inside the badge canvas without clipping
+            const geom = createChippedStoneCubeGeometry(1.74, 1);
             lesson1CubeMats = Array.from({ length: 6 }, (_, faceIdx) => {
+                // Plain stone texture with subtle purple pebbles, NO "Memory Cube" text
                 const stoneSet = createMultiStoneTextures(
-                    ['MEMORY', 'CUBE'],
-                    { isCubeBadgeTitle: true },
-                    100 + faceIdx * 17
+                    [],
+                    { hasPurplePebbles: true },
+                    500 + faceIdx * 19
                 );
                 return new THREE.MeshStandardMaterial({
                     map: stoneSet.map,
@@ -2342,7 +2344,8 @@
                 lesson1CubeRimMats.push(rimMat);
             });
 
-            cubeGroup.rotation.set(0, 0, 0);
+            // Two-face angle: turned 45 degrees around Y so only left and right faces are visible (top face hidden, rotation.x = 0)
+            cubeGroup.rotation.set(0, Math.PI / 4, 0);
             lesson1CubeScene.add(cubeGroup);
 
             lesson1CubeRenderer.render(lesson1CubeScene, lesson1CubeCam);
