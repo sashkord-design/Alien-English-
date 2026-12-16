@@ -963,9 +963,9 @@
         /* 3D Spinning NATURE Cube hovering above Alan's outstretched hand */
         .reward-floating-cube-slot {
             position: absolute;
-            left: 33.5%;
-            top: 34.5%;
-            width: 24.5%;
+            left: 31%;
+            top: 44.5%;
+            width: 22%;
             aspect-ratio: 1 / 1;
             transform: translate(-50%, -50%);
             z-index: 3;
@@ -978,8 +978,8 @@
         }
 
         .reward-floating-cube-slot canvas {
-            width: 132% !important;
-            height: 132% !important;
+            width: 122% !important;
+            height: 122% !important;
             display: block;
             pointer-events: none;
         }
@@ -2427,7 +2427,7 @@
                 rewardCubeGroup = null;
             }
 
-            const geom = createChippedStoneCubeGeometry(1.98, 7);
+            const geom = createChippedStoneCubeGeometry(1.78, 7);
             const mats = Array.from({ length: 6 }, (_, faceIdx) => {
                 const faceSeed = 700 + faceIdx * 23;
                 const stoneSet = createMultiStoneTextures(['NATURE'], { isMiniWord: true }, faceSeed);
@@ -4203,7 +4203,7 @@
                 drawCrispText(lines[0], size / 2, size / 2 + 4 * scale, `${Math.round(132 * scale)}px sans-serif`, '#111215', 5);
             } else if (options.isMiniWord) {
                 const word = lines[0];
-                const baseFont = word.length > 6 ? 48 : 60;
+                const baseFont = word.length > 6 ? 53 : 66;
                 drawCrispText(word, size / 2, size / 2 + 2 * scale, `${CUBE_FONT_WEIGHT} ${Math.round(baseFont * scale)}px ${CUBE_FONT_STACK}`, '#111215', 5);
             } else if (options.isCubeBadgeTitle) {
                 const topWord = lines[0] || 'MEMORY';
