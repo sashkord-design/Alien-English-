@@ -956,6 +956,37 @@
             object-position: center center;
             user-select: none;
             -webkit-user-drag: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 3D Spinning NATURE Cube hovering above Alan's outstretched hand */
+        .reward-floating-cube-slot {
+            position: absolute;
+            left: 33.5%;
+            top: 34.5%;
+            width: 24.5%;
+            aspect-ratio: 1 / 1;
+            transform: translate(-50%, -50%);
+            z-index: 3;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: reward-cube-levitate 3.4s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        .reward-floating-cube-slot canvas {
+            width: 132% !important;
+            height: 132% !important;
+            display: block;
+            pointer-events: none;
+        }
+
+        @keyframes reward-cube-levitate {
+            0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
+            50% { transform: translate(-50%, -50%) translateY(-4.5px); }
         }
 
         .alan-card-overlay {
@@ -1749,12 +1780,13 @@
                         <div class="reward-composite-stage">
                             <div class="reward-composite-motion">
                                 <img
-                                    src="alan_nature.png"
-                                    alt="Alan with Nature cube and unlocked category message"
+                                    src="alan_nature-no-text2.png"
+                                    alt="Alan with unlocked category message"
                                     class="reward-composite-img"
-                                    data-primary="alan_nature.png"
+                                    data-primary="alan_nature-no-text2.png"
                                     onerror="cycleImgSrc(this)"
                                 >
+                                <div class="reward-floating-cube-slot" id="rewardFloatingCubeSlot" aria-hidden="true"></div>
                                 <div class="alan-card-overlay">
                                     <span class="alan-card-subtitle">You’ve unlocked the first category:</span>
                                     <span class="alan-card-category">NATURE</span>
@@ -1994,6 +2026,13 @@
         let lesson1CubePulseTimer = null;
         let lesson1CubeGlowRaf = null;
 
+        let rewardCubeRenderer = null;
+        let rewardCubeScene = null;
+        let rewardCubeCam = null;
+        let rewardCubeGroup = null;
+        let rewardCubeSpinRaf = null;
+        let rewardCubeAngle = 28;
+
         let vaultSpinRaf = null;
         let activePickedSlot = null;
         let activePickedMiniEntry = null;
@@ -2116,7 +2155,7 @@
                 'title_chapter.webp',
                 'num_1.webp',
                 'title_welldone.png',
-                'alan_nature.png'
+                'alan_nature-no-text2.png'
             ];
             coreAssets.forEach(preloadSingleImage);
         }
@@ -2290,10 +2329,8 @@
             rimLight.position.set(-2.5, -1.5, -2);
             lesson1CubeScene.add(rimLight);
 
-            // Slightly smaller base size so the 45-deg Y-rotated corner silhouette fits cleanly inside the badge canvas without clipping
             const geom = createChippedStoneCubeGeometry(1.74, 1);
             lesson1CubeMats = Array.from({ length: 6 }, (_, faceIdx) => {
-                // Plain stone texture with subtle purple pebbles, NO "Memory Cube" text
                 const stoneSet = createMultiStoneTextures(
                     [],
                     { hasPurplePebbles: true },
@@ -2310,7 +2347,6 @@
                 });
             });
 
-            // Thicker black outline matching the yellow buttons' crisp dark ink border
             const cubeGroup = new THREE.Group();
             const mainMesh = new THREE.Mesh(geom, lesson1CubeMats);
             cubeGroup.add(mainMesh);
@@ -2323,7 +2359,6 @@
             thickOutlineMesh.scale.setScalar(1.088);
             cubeGroup.add(thickOutlineMesh);
 
-            // Contoured perimeter glow shells hugging the exact edges of the cube (not a circle!)
             lesson1CubeRimMats = [];
             const rimConfigs = [
                 { scale: 1.135, color: 0xfef08a, maxOpacity: 0.92 },
@@ -2344,11 +2379,89 @@
                 lesson1CubeRimMats.push(rimMat);
             });
 
-            // Two-face angle: turned 45 degrees around Y so only left and right faces are visible (top face hidden, rotation.x = 0)
             cubeGroup.rotation.set(0, Math.PI / 4, 0);
             lesson1CubeScene.add(cubeGroup);
 
             lesson1CubeRenderer.render(lesson1CubeScene, lesson1CubeCam);
+        }
+
+        function stopRewardNatureCube() {
+            if (rewardCubeSpinRaf) {
+                cancelAnimationFrame(rewardCubeSpinRaf);
+                rewardCubeSpinRaf = null;
+            }
+        }
+
+        function initAndStartRewardNatureCube() {
+            const slot = document.getElementById('rewardFloatingCubeSlot');
+            if (!slot || typeof THREE === 'undefined') return;
+
+            stopRewardNatureCube();
+
+            const renderSize = 256;
+            if (!rewardCubeRenderer) {
+                rewardCubeScene = new THREE.Scene();
+                rewardCubeCam = new THREE.PerspectiveCamera(36, 1, 0.1, 50);
+                rewardCubeCam.position.set(0, 0.25, 5.25);
+                rewardCubeCam.lookAt(0, 0, 0);
+
+                rewardCubeRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+                rewardCubeRenderer.setSize(renderSize, renderSize, false);
+                rewardCubeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+                slot.innerHTML = '';
+                slot.appendChild(rewardCubeRenderer.domElement);
+
+                rewardCubeScene.add(new THREE.AmbientLight(0xc8cddc, 0.88));
+                const keyLight = new THREE.DirectionalLight(0xe4e6ed, 0.54);
+                keyLight.position.set(2, 2.5, 4);
+                rewardCubeScene.add(keyLight);
+
+                const rimLight = new THREE.DirectionalLight(0x818cf8, 0.22);
+                rimLight.position.set(-2.5, -1.5, -2);
+                rewardCubeScene.add(rimLight);
+            }
+
+            if (rewardCubeGroup) {
+                rewardCubeScene.remove(rewardCubeGroup);
+                rewardCubeGroup = null;
+            }
+
+            const geom = createChippedStoneCubeGeometry(1.98, 7);
+            const mats = Array.from({ length: 6 }, (_, faceIdx) => {
+                const faceSeed = 700 + faceIdx * 23;
+                const stoneSet = createMultiStoneTextures(['NATURE'], { isMiniWord: true }, faceSeed);
+                return new THREE.MeshStandardMaterial({
+                    map: stoneSet.map,
+                    bumpMap: stoneSet.bumpMap,
+                    bumpScale: 0.035,
+                    roughness: 0.94,
+                    metalness: 0.02
+                });
+            });
+
+            rewardCubeGroup = createOutlinedStoneCubeGroup(geom, mats, 1.042);
+            rewardCubeAngle = 28;
+            rewardCubeGroup.rotation.set(THREE.MathUtils.degToRad(14), THREE.MathUtils.degToRad(rewardCubeAngle), 0);
+            rewardCubeScene.add(rewardCubeGroup);
+            rewardCubeRenderer.render(rewardCubeScene, rewardCubeCam);
+
+            let lastTime = performance.now();
+            function spinStep(now) {
+                const delta = now - lastTime;
+                lastTime = now;
+
+                if (rewardCubeGroup && rewardCubeRenderer && rewardCubeScene && rewardCubeCam) {
+                    rewardCubeAngle = (rewardCubeAngle + delta * 0.014) % 360;
+                    rewardCubeGroup.rotation.x = THREE.MathUtils.degToRad(14);
+                    rewardCubeGroup.rotation.y = THREE.MathUtils.degToRad(rewardCubeAngle);
+                    rewardCubeRenderer.render(rewardCubeScene, rewardCubeCam);
+                }
+
+                rewardCubeSpinRaf = requestAnimationFrame(spinStep);
+            }
+
+            rewardCubeSpinRaf = requestAnimationFrame(spinStep);
         }
 
         function triggerLesson1CubeGlow() {
@@ -2523,6 +2636,7 @@
 
         function renderLesson1Step(stepIdx) {
             clearFlyingGapWords();
+            stopRewardNatureCube();
             lesson1StepIndex = stepIdx;
             lesson1Advancing = false;
             const item = LESSON_1_QUESTIONS[stepIdx];
@@ -2561,6 +2675,7 @@
         function resetLesson1State() {
             clearLesson1Timers();
             clearFlyingGapWords();
+            stopRewardNatureCube();
             lesson1StepIndex = 0;
             lesson1Advancing = false;
             lesson1SolvedSteps.clear();
@@ -2644,6 +2759,7 @@
             if (isTransitioning || lesson1Advancing) return;
             clearLesson1Timers();
             clearFlyingGapWords();
+            stopRewardNatureCube();
 
             if (lesson1StepIndex > 0) {
                 renderLesson1Step(lesson1StepIndex - 1);
@@ -2685,6 +2801,8 @@
                 if (goCubeBtn) goCubeBtn.classList.remove('visible');
                 void banner.offsetWidth;
 
+                initAndStartRewardNatureCube();
+
                 requestAnimationFrame(() => {
                     requestAnimationFrame(() => {
                         banner.classList.add('visible');
@@ -2699,6 +2817,7 @@
             if (isTransitioning) return;
             clearLesson1Timers();
             clearFlyingGapWords();
+            stopRewardNatureCube();
             const lesson1 = document.getElementById('lesson1Screen');
             const rankVault = document.getElementById('rankVault');
             const board = document.getElementById('retroBoard');
@@ -2806,6 +2925,7 @@
             clearPrologueTimers();
             clearLesson1Timers();
             clearFlyingGapWords();
+            stopRewardNatureCube();
             if (transitionTimer) {
                 clearTimeout(transitionTimer);
                 transitionTimer = null;
@@ -4761,6 +4881,9 @@
                     lesson1CubeRenderer.dispose();
                     lesson1CubeRenderer = null;
                     initLesson1CubeBadge();
+                }
+                if (document.getElementById('lesson1RewardBanner')?.classList.contains('visible')) {
+                    initAndStartRewardNatureCube();
                 }
                 if (catCubeGroup) rebuildCategoryCubeMesh();
             });
