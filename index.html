@@ -44,8 +44,9 @@
             margin: 0;
             padding: 0;
             width: 100%;
-            min-height: 100dvh;
-            background-color: var(--story-bg);
+            height: 100%;
+            min-height: 100vh;
+            background-color: #191a1c;
             color: var(--ink-dark);
             overflow: hidden;
             overscroll-behavior: none;
@@ -53,10 +54,12 @@
 
         .retro-board {
             position: fixed;
-            inset: 0;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
             width: 100%;
-            height: 100dvh;
-            min-height: -webkit-fill-available;
+            height: 100%;
             background-color: var(--story-bg);
             display: flex;
             flex-direction: column;
@@ -69,17 +72,19 @@
         /* START SPLASH PAGE — FULL BLEED WITHOUT BOTTOM/TOP GAPS */
         .start-splash {
             position: fixed;
-            inset: 0;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
             width: 100%;
-            height: 100dvh;
-            min-height: -webkit-fill-available;
+            height: 100%;
             z-index: 60;
-            background-color: #05060a;
+            background-color: #191a1c;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: flex-end;
-            padding: 24px 16px calc(18px + env(safe-area-inset-bottom));
+            padding: 24px 16px calc(22px + env(safe-area-inset-bottom));
             overflow: hidden;
             transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: transform;
@@ -1063,45 +1068,76 @@
             user-select: none;
             -webkit-user-select: none;
             overflow: visible;
-            will-change: transform, filter;
+            will-change: transform;
+        }
+
+        .lesson1-cube-badge::before {
+            content: '';
+            position: absolute;
+            inset: -14px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(254, 240, 138, 0.95) 0%, rgba(250, 204, 21, 0.72) 38%, rgba(74, 222, 128, 0.35) 65%, rgba(250, 204, 21, 0) 76%);
+            opacity: 0;
+            transform: scale(0.5);
+            pointer-events: none;
+            z-index: 0;
         }
 
         .lesson1-cube-badge canvas {
+            position: relative;
+            z-index: 1;
             width: 138% !important;
             height: 138% !important;
             display: block;
             pointer-events: none;
         }
 
-        @keyframes lesson1-cube-glow-shake {
+        @keyframes lesson1-cube-aura-flash {
             0% {
-                transform: translate(0px, 0px) rotate(0deg) scale(1);
-                filter: drop-shadow(0 0 0px rgba(253, 224, 71, 0)) brightness(1);
+                opacity: 0;
+                transform: scale(0.5);
             }
-            18% {
-                transform: translate(-3px, 1.5px) rotate(-8deg) scale(1.14);
-                filter: drop-shadow(0 0 11px rgba(253, 224, 71, 0.98)) drop-shadow(0 0 20px rgba(74, 222, 128, 0.85)) brightness(1.42);
+            28% {
+                opacity: 1;
+                transform: scale(1.22);
             }
-            38% {
-                transform: translate(3px, -1.5px) rotate(8deg) scale(1.18);
-                filter: drop-shadow(0 0 14px rgba(253, 224, 71, 1)) drop-shadow(0 0 24px rgba(74, 222, 128, 0.92)) brightness(1.48);
-            }
-            58% {
-                transform: translate(-2.5px, -1px) rotate(-6deg) scale(1.14);
-                filter: drop-shadow(0 0 12px rgba(253, 224, 71, 0.95)) drop-shadow(0 0 20px rgba(74, 222, 128, 0.82)) brightness(1.38);
-            }
-            78% {
-                transform: translate(2px, 1px) rotate(5deg) scale(1.07);
-                filter: drop-shadow(0 0 8px rgba(253, 224, 71, 0.75)) drop-shadow(0 0 14px rgba(74, 222, 128, 0.6)) brightness(1.22);
+            65% {
+                opacity: 0.9;
+                transform: scale(1.12);
             }
             100% {
-                transform: translate(0px, 0px) rotate(0deg) scale(1);
-                filter: drop-shadow(0 0 0px rgba(253, 224, 71, 0)) brightness(1);
+                opacity: 0;
+                transform: scale(0.75);
+            }
+        }
+
+        @keyframes lesson1-cube-glow-shake {
+            0% {
+                transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1);
+            }
+            18% {
+                transform: translate3d(-3px, 1.5px, 0) rotate(-8deg) scale(1.15);
+            }
+            38% {
+                transform: translate3d(3px, -1.5px, 0) rotate(8deg) scale(1.18);
+            }
+            58% {
+                transform: translate3d(-2.5px, -1px, 0) rotate(-6deg) scale(1.14);
+            }
+            78% {
+                transform: translate3d(2px, 1px, 0) rotate(5deg) scale(1.07);
+            }
+            100% {
+                transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1);
             }
         }
 
         .lesson1-cube-badge.cube-pulse {
-            animation: lesson1-cube-glow-shake 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: lesson1-cube-glow-shake 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .lesson1-cube-badge.cube-pulse::before {
+            animation: lesson1-cube-aura-flash 0.34s ease-out forwards;
         }
 
         .lesson1-go-cube-btn {
@@ -1980,7 +2016,11 @@
         let lesson1Advancing = false;
         let lesson1SolvedSteps = new Set();
         let lesson1CubeRenderer = null;
+        let lesson1CubeScene = null;
+        let lesson1CubeCam = null;
+        let lesson1CubeMats = [];
         let lesson1CubePulseTimer = null;
+        let lesson1CubeGlowRaf = null;
 
         let vaultSpinRaf = null;
         let activePickedSlot = null;
@@ -2249,13 +2289,18 @@
             if (!badge || typeof THREE === 'undefined') return;
             syncLesson1CubeBadgeSize();
 
-            if (lesson1CubeRenderer) return;
+            if (lesson1CubeRenderer) {
+                if (lesson1CubeScene && lesson1CubeCam) {
+                    lesson1CubeRenderer.render(lesson1CubeScene, lesson1CubeCam);
+                }
+                return;
+            }
 
-            const size = 112;
-            const badgeScene = new THREE.Scene();
-            const badgeCam = new THREE.PerspectiveCamera(36, 1, 0.1, 50);
-            badgeCam.position.set(0, 0, 5.15);
-            badgeCam.lookAt(0, 0, 0);
+            const size = 128;
+            lesson1CubeScene = new THREE.Scene();
+            lesson1CubeCam = new THREE.PerspectiveCamera(36, 1, 0.1, 50);
+            lesson1CubeCam.position.set(0, 0, 5.15);
+            lesson1CubeCam.lookAt(0, 0, 0);
 
             lesson1CubeRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
             lesson1CubeRenderer.setSize(size, size, false);
@@ -2264,48 +2309,93 @@
             badge.innerHTML = '';
             badge.appendChild(lesson1CubeRenderer.domElement);
 
-            badgeScene.add(new THREE.AmbientLight(0xc8cddc, 0.88));
+            lesson1CubeScene.add(new THREE.AmbientLight(0xc8cddc, 0.88));
             const keyLight = new THREE.DirectionalLight(0xe4e6ed, 0.52);
             keyLight.position.set(2, 2.5, 4);
-            badgeScene.add(keyLight);
+            lesson1CubeScene.add(keyLight);
 
             const rimLight = new THREE.DirectionalLight(0x818cf8, 0.2);
             rimLight.position.set(-2.5, -1.5, -2);
-            badgeScene.add(rimLight);
+            lesson1CubeScene.add(rimLight);
 
             const geom = createChippedStoneCubeGeometry(1.98, 1);
-            const mats = Array.from({ length: 6 }, (_, faceIdx) => {
-                const stoneSet = createMultiStoneTextures([], { isMiniWord: false }, 100 + faceIdx * 17);
+            lesson1CubeMats = Array.from({ length: 6 }, (_, faceIdx) => {
+                const stoneSet = createMultiStoneTextures(
+                    ['MEMORY', 'CUBE'],
+                    { isCubeBadgeTitle: true },
+                    100 + faceIdx * 17
+                );
                 return new THREE.MeshStandardMaterial({
                     map: stoneSet.map,
                     bumpMap: stoneSet.bumpMap,
                     bumpScale: 0.035,
                     roughness: 0.94,
-                    metalness: 0.02
+                    metalness: 0.02,
+                    emissive: new THREE.Color(0xfacc15),
+                    emissiveIntensity: 0
                 });
             });
 
-            const cubeGroup = createOutlinedStoneCubeGroup(geom, mats, 1.038);
+            const cubeGroup = createOutlinedStoneCubeGroup(geom, lesson1CubeMats, 1.038);
             cubeGroup.rotation.set(0, 0, 0);
-            badgeScene.add(cubeGroup);
+            lesson1CubeScene.add(cubeGroup);
 
-            lesson1CubeRenderer.render(badgeScene, badgeCam);
+            lesson1CubeRenderer.render(lesson1CubeScene, lesson1CubeCam);
         }
 
         function triggerLesson1CubeGlow() {
             const badge = document.getElementById('lesson1CubeBadge');
             if (!badge) return;
+
             if (lesson1CubePulseTimer) {
                 clearTimeout(lesson1CubePulseTimer);
                 lesson1CubePulseTimer = null;
             }
+            if (lesson1CubeGlowRaf) {
+                cancelAnimationFrame(lesson1CubeGlowRaf);
+                lesson1CubeGlowRaf = null;
+            }
+
             badge.classList.remove('cube-pulse');
             void badge.offsetWidth;
             badge.classList.add('cube-pulse');
+
+            const duration = 340;
+            const startTime = performance.now();
+
+            function animateCubeEmissive(now) {
+                const t = Math.min(1, (now - startTime) / duration);
+                const pulse = Math.sin(t * Math.PI);
+                if (lesson1CubeMats && lesson1CubeMats.length) {
+                    lesson1CubeMats.forEach((mat) => {
+                        mat.emissiveIntensity = pulse * 0.72;
+                    });
+                }
+                if (lesson1CubeRenderer && lesson1CubeScene && lesson1CubeCam) {
+                    lesson1CubeRenderer.render(lesson1CubeScene, lesson1CubeCam);
+                }
+
+                if (t < 1) {
+                    lesson1CubeGlowRaf = requestAnimationFrame(animateCubeEmissive);
+                } else {
+                    lesson1CubeGlowRaf = null;
+                    if (lesson1CubeMats && lesson1CubeMats.length) {
+                        lesson1CubeMats.forEach((mat) => {
+                            mat.emissiveIntensity = 0;
+                        });
+                    }
+                    if (lesson1CubeRenderer && lesson1CubeScene && lesson1CubeCam) {
+                        lesson1CubeRenderer.render(lesson1CubeScene, lesson1CubeCam);
+                    }
+                }
+            }
+
+            lesson1CubeGlowRaf = requestAnimationFrame(animateCubeEmissive);
+
             lesson1CubePulseTimer = setTimeout(() => {
                 badge.classList.remove('cube-pulse');
                 lesson1CubePulseTimer = null;
-            }, 305);
+            }, duration + 15);
         }
 
         function extractCleanOptionWord(optionText) {
@@ -3977,6 +4067,13 @@
                 const word = lines[0];
                 const baseFont = word.length > 6 ? 48 : 60;
                 drawCrispText(word, size / 2, size / 2 + 2 * scale, `${CUBE_FONT_WEIGHT} ${Math.round(baseFont * scale)}px ${CUBE_FONT_STACK}`, '#111215', 5);
+            } else if (options.isCubeBadgeTitle) {
+                const topWord = lines[0] || 'MEMORY';
+                const bottomWord = lines[1] || 'CUBE';
+                const topPx = Math.round(78 * scale);
+                const botPx = Math.round(78 * scale);
+                drawCrispText(topWord, size / 2, size * 0.39, `600 ${topPx}px ${CUBE_FONT_STACK}`, '#111215', 5.5);
+                drawCrispText(bottomWord, size / 2, size * 0.64, `600 ${botPx}px ${CUBE_FONT_STACK}`, '#111215', 5.5);
             } else if (options.isTitle) {
                 drawCrispText(lines[0], size / 2, size / 2 - 20 * scale, `${CUBE_FONT_WEIGHT} ${Math.round(64 * scale)}px ${CUBE_FONT_STACK}`, '#111215', 5);
                 if (lines[1]) {
@@ -4641,6 +4738,11 @@
                 fitVisibleNarrativeText();
                 if (document.getElementById('lesson1Screen')?.style.display === 'flex' && !document.getElementById('lesson1Content')?.classList.contains('hidden-step')) {
                     renderLesson1Step(lesson1StepIndex);
+                }
+                if (lesson1CubeRenderer) {
+                    lesson1CubeRenderer.dispose();
+                    lesson1CubeRenderer = null;
+                    initLesson1CubeBadge();
                 }
                 if (catCubeGroup) rebuildCategoryCubeMesh();
             });
