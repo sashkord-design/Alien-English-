@@ -1041,12 +1041,67 @@
             width: 100%;
             max-width: 340px;
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+            align-items: center;
             gap: 12px;
         }
 
         .lesson1-nav-actions.hidden-step {
             display: none;
+        }
+
+        .lesson1-cube-badge {
+            position: relative;
+            width: 46px;
+            height: 46px;
+            aspect-ratio: 1 / 1;
+            flex: 0 0 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            user-select: none;
+            -webkit-user-select: none;
+            overflow: visible;
+            will-change: transform, filter;
+        }
+
+        .lesson1-cube-badge canvas {
+            width: 138% !important;
+            height: 138% !important;
+            display: block;
+            pointer-events: none;
+        }
+
+        @keyframes lesson1-cube-glow-shake {
+            0% {
+                transform: translate(0px, 0px) rotate(0deg) scale(1);
+                filter: drop-shadow(0 0 0px rgba(253, 224, 71, 0)) brightness(1);
+            }
+            18% {
+                transform: translate(-3px, 1.5px) rotate(-8deg) scale(1.14);
+                filter: drop-shadow(0 0 11px rgba(253, 224, 71, 0.98)) drop-shadow(0 0 20px rgba(74, 222, 128, 0.85)) brightness(1.42);
+            }
+            38% {
+                transform: translate(3px, -1.5px) rotate(8deg) scale(1.18);
+                filter: drop-shadow(0 0 14px rgba(253, 224, 71, 1)) drop-shadow(0 0 24px rgba(74, 222, 128, 0.92)) brightness(1.48);
+            }
+            58% {
+                transform: translate(-2.5px, -1px) rotate(-6deg) scale(1.14);
+                filter: drop-shadow(0 0 12px rgba(253, 224, 71, 0.95)) drop-shadow(0 0 20px rgba(74, 222, 128, 0.82)) brightness(1.38);
+            }
+            78% {
+                transform: translate(2px, 1px) rotate(5deg) scale(1.07);
+                filter: drop-shadow(0 0 8px rgba(253, 224, 71, 0.75)) drop-shadow(0 0 14px rgba(74, 222, 128, 0.6)) brightness(1.22);
+            }
+            100% {
+                transform: translate(0px, 0px) rotate(0deg) scale(1);
+                filter: drop-shadow(0 0 0px rgba(253, 224, 71, 0)) brightness(1);
+            }
+        }
+
+        .lesson1-cube-badge.cube-pulse {
+            animation: lesson1-cube-glow-shake 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
         .lesson1-go-cube-btn {
@@ -1706,6 +1761,7 @@
                 <div class="lesson1-bottom-slot">
                     <div class="lesson1-nav-actions" id="lesson1NavActions">
                         <button class="btn-action" id="lesson1BackBtn" onclick="prevLesson1Step()"><span>back</span></button>
+                        <div class="lesson1-cube-badge" id="lesson1CubeBadge" aria-hidden="true"></div>
                         <button class="btn-action" id="lesson1NextBtn" onclick="nextLesson1Step()" disabled><span>next</span></button>
                     </div>
                     <button class="btn-action lesson1-go-cube-btn" id="lesson1GoCubeBtn" onclick="openRankVaultFromLesson1()"><span>to memory cube</span></button>
@@ -1923,6 +1979,8 @@
         let lesson1StepIndex = 0;
         let lesson1Advancing = false;
         let lesson1SolvedSteps = new Set();
+        let lesson1CubeRenderer = null;
+        let lesson1CubePulseTimer = null;
 
         let vaultSpinRaf = null;
         let activePickedSlot = null;
@@ -2174,6 +2232,82 @@
             document.querySelectorAll('.flying-gap-word').forEach((el) => el.remove());
         }
 
+        function syncLesson1CubeBadgeSize() {
+            const badge = document.getElementById('lesson1CubeBadge');
+            const refBtn = document.getElementById('lesson1BackBtn') || document.getElementById('lesson1NextBtn');
+            if (!badge || !refBtn) return;
+            const btnH = Math.round(refBtn.getBoundingClientRect().height);
+            if (btnH > 20) {
+                badge.style.width = `${btnH}px`;
+                badge.style.height = `${btnH}px`;
+                badge.style.flex = `0 0 ${btnH}px`;
+            }
+        }
+
+        function initLesson1CubeBadge() {
+            const badge = document.getElementById('lesson1CubeBadge');
+            if (!badge || typeof THREE === 'undefined') return;
+            syncLesson1CubeBadgeSize();
+
+            if (lesson1CubeRenderer) return;
+
+            const size = 112;
+            const badgeScene = new THREE.Scene();
+            const badgeCam = new THREE.PerspectiveCamera(36, 1, 0.1, 50);
+            badgeCam.position.set(0, 0, 5.15);
+            badgeCam.lookAt(0, 0, 0);
+
+            lesson1CubeRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            lesson1CubeRenderer.setSize(size, size, false);
+            lesson1CubeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+            badge.innerHTML = '';
+            badge.appendChild(lesson1CubeRenderer.domElement);
+
+            badgeScene.add(new THREE.AmbientLight(0xc8cddc, 0.88));
+            const keyLight = new THREE.DirectionalLight(0xe4e6ed, 0.52);
+            keyLight.position.set(2, 2.5, 4);
+            badgeScene.add(keyLight);
+
+            const rimLight = new THREE.DirectionalLight(0x818cf8, 0.2);
+            rimLight.position.set(-2.5, -1.5, -2);
+            badgeScene.add(rimLight);
+
+            const geom = createChippedStoneCubeGeometry(1.98, 1);
+            const mats = Array.from({ length: 6 }, (_, faceIdx) => {
+                const stoneSet = createMultiStoneTextures([], { isMiniWord: false }, 100 + faceIdx * 17);
+                return new THREE.MeshStandardMaterial({
+                    map: stoneSet.map,
+                    bumpMap: stoneSet.bumpMap,
+                    bumpScale: 0.035,
+                    roughness: 0.94,
+                    metalness: 0.02
+                });
+            });
+
+            const cubeGroup = createOutlinedStoneCubeGroup(geom, mats, 1.038);
+            cubeGroup.rotation.set(0, 0, 0);
+            badgeScene.add(cubeGroup);
+
+            lesson1CubeRenderer.render(badgeScene, badgeCam);
+        }
+
+        function triggerLesson1CubeGlow() {
+            const badge = document.getElementById('lesson1CubeBadge');
+            if (!badge) return;
+            if (lesson1CubePulseTimer) {
+                clearTimeout(lesson1CubePulseTimer);
+                lesson1CubePulseTimer = null;
+            }
+            badge.classList.remove('cube-pulse');
+            void badge.offsetWidth;
+            badge.classList.add('cube-pulse');
+            lesson1CubePulseTimer = setTimeout(() => {
+                badge.classList.remove('cube-pulse');
+                lesson1CubePulseTimer = null;
+            }, 305);
+        }
+
         function extractCleanOptionWord(optionText) {
             return String(optionText || '').replace(/^[a-zA-Z]\)\s*/, '').trim();
         }
@@ -2312,6 +2446,8 @@
                 const span = btn.querySelector('span');
                 if (span) span.textContent = optText;
             });
+
+            requestAnimationFrame(syncLesson1CubeBadgeSize);
         }
 
         function resetLesson1State() {
@@ -2326,11 +2462,15 @@
             const navActions = document.getElementById('lesson1NavActions');
             const goCubeBtn = document.getElementById('lesson1GoCubeBtn');
 
+            const badge = document.getElementById('lesson1CubeBadge');
+
             if (content) { content.classList.remove('hidden-step'); }
             if (banner) { banner.classList.remove('visible'); }
             if (navActions) { navActions.classList.remove('hidden-step'); }
             if (goCubeBtn) { goCubeBtn.classList.remove('visible'); }
+            if (badge) { badge.classList.remove('cube-pulse'); }
 
+            initLesson1CubeBadge();
             renderLesson1Step(0);
         }
 
@@ -2344,7 +2484,10 @@
             board.classList.remove('vault-bg');
             board.classList.add('clouds-bg');
 
-            transitionPage(scan, lesson1, 'forward');
+            transitionPage(scan, lesson1, 'forward', () => {
+                initLesson1CubeBadge();
+                syncLesson1CubeBadgeSize();
+            });
         }
 
         function selectLesson1Option(optionIdx) {
@@ -2379,11 +2522,13 @@
                     lesson1SolvedSteps.add(lesson1StepIndex);
                     lesson1Advancing = false;
                     if (nextBtn) nextBtn.disabled = false;
+                    triggerLesson1CubeGlow();
                 });
             } else {
                 lesson1SolvedSteps.add(lesson1StepIndex);
                 lesson1Advancing = false;
                 if (nextBtn) nextBtn.disabled = false;
+                triggerLesson1CubeGlow();
             }
         }
 
@@ -2627,12 +2772,14 @@
 
         window.addEventListener('resize', () => {
             requestAnimationFrame(fitVisibleNarrativeText);
+            requestAnimationFrame(syncLesson1CubeBadgeSize);
             if (document.getElementById('lesson1Screen')?.style.display === 'flex' && !document.getElementById('lesson1Content')?.classList.contains('hidden-step')) {
                 renderLesson1Step(lesson1StepIndex);
             }
         });
         window.addEventListener('load', () => {
             fitVisibleNarrativeText();
+            syncLesson1CubeBadgeSize();
             setTimeout(fitVisibleNarrativeText, 120);
             setTimeout(fitVisibleNarrativeText, 400);
         });
