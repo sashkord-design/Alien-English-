@@ -907,7 +907,7 @@
             user-select: none;
             -webkit-user-drag: none;
             opacity: 0;
-            transform: translateY(-120vh) translateY(-12px);
+            transform: translateY(-120vh) translateY(42px);
             will-change: transform, opacity;
         }
 
@@ -1062,7 +1062,7 @@
 
         @keyframes welldone-drop-in {
             0% { opacity: 1; transform: translateY(-120vh); }
-            100% { opacity: 1; transform: translateY(-12px); }
+            100% { opacity: 1; transform: translateY(42px); }
         }
 
         @keyframes alan-frame-zoom-in {
@@ -2867,7 +2867,7 @@
                         const tTypeStart = setTimeout(() => {
                             if (overlay) overlay.classList.add('text-step-2');
                             const chars = Array.from(fullCategoryText);
-                            const totalTypeMs = 1500;
+                            const totalTypeMs = 1000;
                             const stepMs = totalTypeMs / Math.max(1, chars.length);
 
                             chars.forEach((ch, idx) => {
@@ -2882,11 +2882,11 @@
 
                         const tCta = setTimeout(() => {
                             if (overlay) overlay.classList.add('text-step-3');
-                        }, 4050);
+                        }, 3250);
 
                         const tBtn = setTimeout(() => {
                             if (goCubeBtn) goCubeBtn.classList.add('rise-in-active');
-                        }, 5050);
+                        }, 4250);
 
                         lesson1Timers.push(tZoom, tSubtitle, tTypeStart, tCta, tBtn);
                     });
