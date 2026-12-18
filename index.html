@@ -901,13 +901,13 @@
             display: block;
             width: auto;
             height: auto;
-            max-width: 96%;
-            max-height: clamp(68px, 11vh, 108px);
+            max-width: 98%;
+            max-height: clamp(82px, 13.2vh, 130px);
             object-fit: contain;
             user-select: none;
             -webkit-user-drag: none;
             opacity: 0;
-            transform: translateY(-120vh);
+            transform: translateY(-120vh) translateY(-12px);
             will-change: transform, opacity;
         }
 
@@ -937,14 +937,14 @@
             max-width: 100%;
             max-height: 100%;
             opacity: 0;
-            transform: scale(0.01);
+            transform: scale(0.002);
             transform-origin: center center;
             will-change: transform, opacity;
             container-type: inline-size;
         }
 
-        .lesson1-reward-banner.visible .reward-composite-motion {
-            animation: alan-frame-zoom-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        .reward-composite-motion.zoom-in-active {
+            animation: alan-frame-zoom-in 0.55s cubic-bezier(0.08, 0.92, 0.24, 1) forwards;
         }
 
         .reward-composite-img {
@@ -1008,11 +1008,17 @@
         }
 
         .alan-card-subtitle,
-        .alan-card-category,
         .alan-card-cta {
             opacity: 0;
             transform: translateY(6px);
-            transition: opacity 0.22s ease-out, transform 0.22s ease-out;
+            transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+            will-change: opacity, transform;
+        }
+
+        .alan-card-category {
+            opacity: 0;
+            transform: translateY(4px);
+            transition: opacity 0.12s ease-out, transform 0.12s ease-out;
             will-change: opacity, transform;
         }
 
@@ -1056,12 +1062,12 @@
 
         @keyframes welldone-drop-in {
             0% { opacity: 1; transform: translateY(-120vh); }
-            100% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 1; transform: translateY(-12px); }
         }
 
         @keyframes alan-frame-zoom-in {
-            0% { opacity: 0.2; transform: scale(0.01); }
-            15% { opacity: 1; }
+            0% { opacity: 0.15; transform: scale(0.002); }
+            12% { opacity: 1; }
             100% { opacity: 1; transform: scale(1); }
         }
 
@@ -1169,6 +1175,12 @@
 
         .lesson1-go-cube-btn.visible {
             display: flex;
+            opacity: 0;
+            transform: translateY(120vh);
+            pointer-events: none;
+        }
+
+        .lesson1-go-cube-btn.visible.rise-in-active {
             opacity: 1;
             transform: translateY(0);
             pointer-events: auto;
@@ -1805,7 +1817,7 @@
                                 <div class="reward-floating-cube-slot" id="rewardFloatingCubeSlot" aria-hidden="true"></div>
                                 <div class="alan-card-overlay" id="alanCardOverlay">
                                     <span class="alan-card-subtitle">You’ve unlocked the first category:</span>
-                                    <span class="alan-card-category">NATURE</span>
+                                    <span class="alan-card-category" id="alanCardCategory" data-full-text="NATURE"></span>
                                     <span class="alan-card-cta">Go to the memory cube to see new words.</span>
                                 </div>
                             </div>
@@ -2704,11 +2716,15 @@
             const badge = document.getElementById('lesson1CubeBadge');
 
             const overlay = document.getElementById('alanCardOverlay');
+            const motion = document.querySelector('.reward-composite-motion');
+            const catEl = document.getElementById('alanCardCategory');
             if (overlay) { overlay.classList.remove('text-step-1', 'text-step-2', 'text-step-3'); }
+            if (motion) { motion.classList.remove('zoom-in-active'); }
+            if (catEl) { catEl.textContent = ''; }
             if (content) { content.classList.remove('hidden-step'); }
             if (banner) { banner.classList.remove('visible'); }
             if (navActions) { navActions.classList.remove('hidden-step'); }
-            if (goCubeBtn) { goCubeBtn.classList.remove('visible'); }
+            if (goCubeBtn) { goCubeBtn.classList.remove('visible', 'rise-in-active'); }
             if (badge) { badge.classList.remove('cube-pulse'); }
 
             initLesson1CubeBadge();
@@ -2822,23 +2838,57 @@
                 initAndStartRewardNatureCube();
 
                 const overlay = document.getElementById('alanCardOverlay');
+                const motion = document.querySelector('.reward-composite-motion');
+                const catEl = document.getElementById('alanCardCategory');
+                const fullCategoryText = (catEl && catEl.dataset.fullText) || 'NATURE';
+
                 if (overlay) { overlay.classList.remove('text-step-1', 'text-step-2', 'text-step-3'); }
+                if (motion) { motion.classList.remove('zoom-in-active'); }
+                if (catEl) { catEl.textContent = ''; }
+                if (goCubeBtn) { goCubeBtn.classList.remove('visible', 'rise-in-active'); }
 
                 requestAnimationFrame(() => {
                     requestAnimationFrame(() => {
                         banner.classList.add('visible');
                         if (goCubeBtn) goCubeBtn.classList.add('visible');
 
-                        const t1 = setTimeout(() => {
+                        const tZoom = setTimeout(() => {
+                            if (motion) {
+                                motion.classList.remove('zoom-in-active');
+                                void motion.offsetWidth;
+                                motion.classList.add('zoom-in-active');
+                            }
+                        }, 700);
+
+                        const tSubtitle = setTimeout(() => {
                             if (overlay) overlay.classList.add('text-step-1');
-                        }, 520);
-                        const t2 = setTimeout(() => {
+                        }, 1250);
+
+                        const tTypeStart = setTimeout(() => {
                             if (overlay) overlay.classList.add('text-step-2');
-                        }, 820);
-                        const t3 = setTimeout(() => {
+                            const chars = Array.from(fullCategoryText);
+                            const totalTypeMs = 1500;
+                            const stepMs = totalTypeMs / Math.max(1, chars.length);
+
+                            chars.forEach((ch, idx) => {
+                                const tChar = setTimeout(() => {
+                                    if (catEl) {
+                                        catEl.textContent = chars.slice(0, idx + 1).join('');
+                                    }
+                                }, Math.round(idx * stepMs));
+                                lesson1Timers.push(tChar);
+                            });
+                        }, 1550);
+
+                        const tCta = setTimeout(() => {
                             if (overlay) overlay.classList.add('text-step-3');
-                        }, 1120);
-                        lesson1Timers.push(t1, t2, t3);
+                        }, 4050);
+
+                        const tBtn = setTimeout(() => {
+                            if (goCubeBtn) goCubeBtn.classList.add('rise-in-active');
+                        }, 5050);
+
+                        lesson1Timers.push(tZoom, tSubtitle, tTypeStart, tCta, tBtn);
                     });
                 });
             }
