@@ -1010,16 +1010,20 @@
         .alan-card-subtitle,
         .alan-card-cta {
             opacity: 0;
-            transform: translateY(6px);
-            transition: opacity 0.3s ease-out, transform 0.3s ease-out;
-            will-change: opacity, transform;
+            transform: translateY(0);
+            transition: opacity 0.3s ease-out;
+            will-change: opacity;
         }
 
         .alan-card-category {
             opacity: 0;
-            transform: translateY(4px);
-            transition: opacity 0.12s ease-out, transform 0.12s ease-out;
-            will-change: opacity, transform;
+            transform: translateY(0);
+            transition: opacity 0.12s ease-out;
+            will-change: opacity;
+        }
+
+        .alan-card-ghost {
+            visibility: hidden;
         }
 
         .alan-card-overlay.text-step-1 .alan-card-subtitle,
@@ -1817,7 +1821,7 @@
                                 <div class="reward-floating-cube-slot" id="rewardFloatingCubeSlot" aria-hidden="true"></div>
                                 <div class="alan-card-overlay" id="alanCardOverlay">
                                     <span class="alan-card-subtitle">You’ve unlocked the first category:</span>
-                                    <span class="alan-card-category" id="alanCardCategory" data-full-text="NATURE"></span>
+                                    <span class="alan-card-category" id="alanCardCategory" data-full-text="NATURE"><span class="alan-card-ghost">NATURE</span></span>
                                     <span class="alan-card-cta">Go to the memory cube to see new words.</span>
                                 </div>
                             </div>
@@ -2735,7 +2739,7 @@
             const catEl = document.getElementById('alanCardCategory');
             if (overlay) { overlay.classList.remove('text-step-1', 'text-step-2', 'text-step-3'); }
             if (motion) { motion.classList.remove('zoom-in-active'); }
-            if (catEl) { catEl.textContent = ''; }
+            if (catEl) { catEl.innerHTML = '<span class="alan-card-ghost">NATURE</span>'; }
             if (content) { content.classList.remove('hidden-step'); }
             if (banner) { banner.classList.remove('visible'); }
             if (navActions) { navActions.classList.remove('hidden-step'); }
@@ -2859,7 +2863,7 @@
 
                 if (overlay) { overlay.classList.remove('text-step-1', 'text-step-2', 'text-step-3'); }
                 if (motion) { motion.classList.remove('zoom-in-active'); }
-                if (catEl) { catEl.textContent = ''; }
+                if (catEl) { catEl.innerHTML = `<span class="alan-card-ghost">${fullCategoryText}</span>`; }
                 if (goCubeBtn) { goCubeBtn.classList.remove('visible', 'rise-in-active'); }
 
                 requestAnimationFrame(() => {
@@ -2888,7 +2892,9 @@
                             chars.forEach((ch, idx) => {
                                 const tChar = setTimeout(() => {
                                     if (catEl) {
-                                        catEl.textContent = chars.slice(0, idx + 1).join('');
+                                        const shown = chars.slice(0, idx + 1).join('');
+                                        const rest = chars.slice(idx + 1).join('');
+                                        catEl.innerHTML = `${shown}<span class="alan-card-ghost">${rest}</span>`;
                                     }
                                 }, Math.round(idx * stepMs));
                                 lesson1Timers.push(tChar);
