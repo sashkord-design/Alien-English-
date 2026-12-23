@@ -23,7 +23,7 @@
             --cat-cube-size: clamp(368px, 100vw, 540px);
             --inspect-cube-size: clamp(250px, 72vw, 364px);
             --card-max-w: min(94vw, 468px);
-            --story-font-size: 22px;
+            --story-font-size: 20px;
             --story-line-height: 1.32;
             --question-box-h: 154px;
         }
@@ -468,7 +468,7 @@
 
         @media (min-width: 414px) and (min-device-height: 681px) {
             :root {
-                --story-font-size: 24px;
+                --story-font-size: 20px;
                 --story-line-height: 1.35;
                 --question-box-h: 162px;
             }
@@ -2100,7 +2100,7 @@
 
         const LESSON_1_QUESTIONS = [
             {
-                question: "Where did Alan go after he left the capsule?",
+                question: "Where did Mik go after he left the capsule?",
                 options: [
                     "a) into a tall forest",
                     "b) into a big city",
@@ -2118,7 +2118,7 @@
                 correctIndex: 0
             },
             {
-                question: "Alan hid behind a tree because he wanted to __________.",
+                question: "Mik hid behind a tree because he wanted to __________.",
                 options: [
                     "a) swim in the cold water",
                     "b) listen to the father and daughter",
@@ -2127,7 +2127,7 @@
                 correctIndex: 1
             },
             {
-                question: "What did Alan take out of his backpack?",
+                question: "What did Mik take out of his backpack?",
                 options: [
                     "a) a small stone memory cube",
                     "b) a red map",
@@ -2136,7 +2136,7 @@
                 correctIndex: 0
             },
             {
-                question: "Alan heard the sound of the __________ and walked down to the water.",
+                question: "Mik heard the sound of the __________ and walked down to the water.",
                 options: [
                     "a) river",
                     "b) capsule",
@@ -2904,7 +2904,7 @@
                         const tTypeStart = setTimeout(() => {
                             if (overlay) overlay.classList.add('text-step-2');
                             const chars = Array.from(fullCategoryText);
-                            const totalTypeMs = 1000;
+                            const totalTypeMs = 500;
                             const stepMs = totalTypeMs / Math.max(1, chars.length);
 
                             chars.forEach((ch, idx) => {
@@ -3086,7 +3086,7 @@
                 return { fontSize: 20, lineHeight: 1.28 };
             }
             if (w >= 414) {
-                return { fontSize: 24, lineHeight: 1.35 };
+                return { fontSize: 20, lineHeight: 1.32 };
             }
             return { fontSize: 20, lineHeight: 1.32 };
         }
